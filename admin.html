@@ -396,6 +396,28 @@
         }
         .btn-primary:hover { opacity: 0.9; }
 
+        .modal-action-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .btn-modal-thin {
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            -webkit-appearance: none;
+            transition: opacity 0.2s;
+        }
+        .btn-modal-thin:hover { opacity: 0.9; }
+
         .btn-secondary-modern {
             background: var(--accent-purple); color: white; border: none; padding: 12px 16px;
             border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
@@ -544,7 +566,6 @@
         .loading { text-align: center; padding: 20px; color: var(--accent-purple); font-size: 0.88rem; }
         .file-upload-input { font-size: 0.8rem; padding: 6px; background: white; border: 1px dashed var(--accent-purple); border-radius: 8px; cursor: pointer; width: 100%; }
 
-        /* Rodapé discreto para instalar na tela inicial */
         .install-footer {
             margin-top: auto;
             padding-top: 24px;
@@ -903,7 +924,6 @@
                             <span style="font-size: 0.72rem; color: var(--accent-purple); margin-top: 2px;">Dica: Use a câmera traseira do celular na feira ou digite o código e pressione Enter.</span>
                         </div>
 
-                        <!-- Leitor de Câmera Compacto e Elegante -->
                         <div id="cameraScannerWrapper" class="camera-scanner-card">
                             <div class="camera-scanner-header">
                                 <i class="fa-solid fa-camera-rotate"></i> Câmera Traseira
@@ -1090,9 +1110,9 @@
                         <textarea id="modalProdDesc" class="form-textarea" placeholder="Descreva as medidas, capacidade ou detalhes da peça..."></textarea>
                     </div>
 
-                    <div style="display: flex; gap: 8px; margin-top: 14px;">
-                        <button type="button" class="btn-primary" onclick="fecharModalEdicao()" style="background: #e2dfcf; color: var(--primary-purple); margin-top: 0;">Cancelar</button>
-                        <button type="submit" class="btn-primary" style="margin-top: 0;"><i class="fa-solid fa-check"></i> Atualizar Peça</button>
+                    <div class="modal-action-row">
+                        <button type="button" class="btn-modal-thin" onclick="fecharModalEdicao()" style="background: #e2dfcf; color: var(--primary-purple);">Cancelar</button>
+                        <button type="submit" class="btn-modal-thin" style="background: var(--primary-purple); color: var(--white);"><i class="fa-solid fa-check"></i> Atualizar</button>
                     </div>
                 </form>
             </div>
@@ -1197,11 +1217,11 @@
                 `;
             } else {
                 modalBody.innerHTML = `
-                    O navegador não exibiu o prompt automático agora. Para instalar manualmente:
+                    Para instalar este PWA no Android/Chrome:
                     <ol style="padding-left: 18px; margin-top: 8px; line-height: 1.5;">
-                        <li>Verifique se a página está aberta em <strong>HTTPS</strong>.</li>
-                        <li>Toque no menu do navegador (<strong>⋮</strong>) no canto superior.</li>
-                        <li>Selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</li>
+                        <li>A página precisa estar hospedada em <strong>HTTPS</strong> (ex.: GitHub Pages), não apenas <code>file://</code>.</li>
+                        <li>Se um arquivo <code>manifest.webmanifest</code> e <code>sw.js</code> estiverem na mesma pasta, o Chrome libera o prompt nativo automaticamente.</li>
+                        <li>Ou toque no menu <strong>⋮</strong> do navegador e escolha <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</li>
                     </ol>
                 `;
             }
@@ -1257,14 +1277,18 @@
         }
 
         function configurarPWA() {
+            if (window.location.protocol === 'file:') {
+                atualizarEstadoBotaoInstalacao();
+                return;
+            }
+
             const icon192 = gerarIconePngApp(192);
             const icon512 = gerarIconePngApp(512);
+            const baseUrl = window.location.href.split('#')[0].split('?')[0];
 
-            const urlLimpa = window.location.href.split('#')[0].split('?')[0];
             const icons = [];
             if (icon192) {
                 icons.push({ src: icon192, sizes: "192x192", type: "image/png", purpose: "any" });
-                icons.push({ src: icon192, sizes: "192x192", type: "image/png", purpose: "maskable" });
             }
             if (icon512) {
                 icons.push({ src: icon512, sizes: "512x512", type: "image/png", purpose: "any" });
@@ -1273,8 +1297,8 @@
             const manifestObj = {
                 name: "AMOR.IM CERÂMICAS - Administração",
                 short_name: "AMOR.IM Admin",
-                start_url: urlLimpa,
-                scope: urlLimpa.substring(0, urlLimpa.lastIndexOf('/') + 1),
+                id: baseUrl,
+                start_url: baseUrl,
                 display: "standalone",
                 background_color: "#FEFEF0",
                 theme_color: "#4A3A63",
@@ -1282,29 +1306,30 @@
                 icons
             };
 
-            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-            const manifestUrl = URL.createObjectURL(manifestBlob);
-            const manifestLink = document.createElement('link');
-            manifestLink.rel = 'manifest';
-            manifestLink.href = manifestUrl;
-            document.head.appendChild(manifestLink);
+            const manifestDataUrl = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj));
+            let manifestLink = document.querySelector('link[rel="manifest"]');
+            if (!manifestLink) {
+                manifestLink = document.createElement('link');
+                manifestLink.rel = 'manifest';
+                document.head.appendChild(manifestLink);
+            }
+            manifestLink.href = manifestDataUrl;
 
             if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-                const swCode = `
-                    self.addEventListener('install', (event) => {
-                        self.skipWaiting();
+                navigator.serviceWorker.getRegistrations().then((registrations) => {
+                    registrations.forEach((reg) => {
+                        if (reg.active && reg.active.scriptURL && reg.active.scriptURL.startsWith('blob:')) {
+                            reg.unregister().catch(() => {});
+                        }
                     });
-                    self.addEventListener('activate', (event) => {
-                        event.waitUntil(self.clients.claim());
-                    });
-                    self.addEventListener('fetch', (event) => {
-                        if (event.request.method !== 'GET') return;
-                        event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
-                    });
-                `;
-                const swBlob = new Blob([swCode], { type: "application/javascript" });
-                const swUrl = URL.createObjectURL(swBlob);
-                navigator.serviceWorker.register(swUrl, { scope: manifestObj.scope }).catch(() => {});
+                }).catch(() => {});
+
+                const swUrl = new URL('./sw.js', baseUrl).href;
+                fetch(swUrl, { method: 'HEAD' }).then((resp) => {
+                    if (resp.ok) {
+                        navigator.serviceWorker.register(swUrl).catch(() => {});
+                    }
+                }).catch(() => {});
             }
 
             atualizarEstadoBotaoInstalacao();
@@ -2766,7 +2791,6 @@
             const corInput = document.getElementById('adminPhotoBgColor')?.value;
             const photoBg = (globalData && globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
             
-            // Agrupar produtos por Categoria e Subgrupo rigorosamente
             let produtosOrdenados = [];
             let categoriasMap = {};
             
@@ -2785,7 +2809,6 @@
                 categoriasMap[catKey].subgrupos[subKey].items.push(p);
             });
 
-            // Ordenar alfabeticamente categorias e subgrupos
             let chavesCategorias = Object.keys(categoriasMap).sort();
             
             chavesCategorias.forEach(catKey => {
@@ -2794,7 +2817,6 @@
 
                 chavesSubgrupos.forEach(subKey => {
                     let subObj = catObj.subgrupos[subKey];
-                    // Ordena os itens de cada subgrupo alfabeticamente pelo título
                     subObj.items.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
                     produtosOrdenados = produtosOrdenados.concat(subObj.items);
                 });
