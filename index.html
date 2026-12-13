@@ -59,9 +59,16 @@
             background-color: var(--bg-yellow);
             color: var(--text-dark);
             min-height: 100vh;
+            min-height: 100dvh;
             width: 100%;
             margin: 0;
             padding: 0;
+        }
+
+        body.catalog-locked {
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
         }
 
         .container-wrapper {
@@ -69,9 +76,17 @@
             max-width: 100%;
             background: var(--bg-yellow);
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             position: relative;
+        }
+
+        body.catalog-locked .container-wrapper {
+            height: 100vh;
+            height: 100dvh;
+            min-height: 100dvh;
+            overflow: hidden;
         }
 
         #welcomeView {
@@ -80,6 +95,7 @@
             align-items: center;
             justify-content: center;
             min-height: 100vh;
+            min-height: 100dvh;
             padding: 32px 24px;
             text-align: center;
             background: var(--bg-yellow);
@@ -150,12 +166,12 @@
         }
 
         .global-sticky-header {
-            position: sticky;
-            top: 0;
+            position: relative;
+            flex-shrink: 0;
             z-index: 100;
-            background: rgba(254, 254, 240, 0.95);
+            background: rgba(254, 254, 240, 0.96);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(74, 58, 99, 0.1);
+            border-bottom: 1px solid rgba(74, 58, 99, 0.12);
         }
 
         header.compact-header {
@@ -349,8 +365,15 @@
         }
         .sub-btn.active { background: var(--accent-purple); color: white; border-style: solid; }
 
+        #homeView {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
         .products-grid { 
-            padding: 16px; 
+            padding: 16px 16px 28px 16px; 
             display: grid; 
             grid-template-columns: repeat(2, 1fr); 
             gap: 16px; 
@@ -359,7 +382,7 @@
         @media (min-width: 600px) {
             .products-grid {
                 grid-template-columns: repeat(3, 1fr);
-                padding: 24px;
+                padding: 24px 24px 32px 24px;
                 gap: 20px;
             }
         }
@@ -557,7 +580,7 @@
         .card-info p { white-space: pre-wrap; }
 
         .toast-notification {
-            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+            position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%) translateY(100px);
             background: var(--primary-purple); color: var(--white); padding: 12px 22px;
             border-radius: 30px; font-size: 0.9rem; font-weight: 600; box-shadow: var(--shadow);
             z-index: 1200; display: flex; align-items: center; gap: 8px; opacity: 0;
@@ -906,16 +929,29 @@
         .checkout-whatsapp-btn:hover { background: #22bf5b; }
 
         footer { 
-            margin-top: auto; text-align: center; padding: 24px; font-size: 0.78rem; 
-            color: var(--accent-purple); border-top: 1px solid rgba(74, 58, 99, 0.1); 
-            display: flex; flex-direction: column; gap: 8px; align-items: center;
+            flex-shrink: 0;
+            z-index: 100;
+            text-align: center;
+            padding: 14px 20px;
+            font-size: 0.8rem; 
+            color: var(--accent-purple);
+            background: rgba(254, 254, 240, 0.96);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(74, 58, 99, 0.12); 
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
         }
         .footer-info-row {
-            display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+            display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap;
         }
         .footer-social, .footer-whatsapp {
-            display: inline-flex; align-items: center; gap: 4px;
+            display: inline-flex; align-items: center; gap: 5px;
             color: var(--accent-purple); text-decoration: none; font-weight: 600;
+        }
+        .footer-social:hover, .footer-whatsapp:hover {
+            color: var(--primary-purple);
         }
 
         .loading { text-align: center; padding: 40px; color: var(--accent-purple); font-size: 0.9rem; }
@@ -1276,6 +1312,14 @@
             document.getElementById('compactLogo').src = defaultLogo;
         }
 
+        function ativarModoCatalogo() {
+            document.body.classList.add('catalog-locked');
+            document.getElementById('welcomeView').style.display = 'none';
+            document.getElementById('globalHeader').style.display = 'block';
+            document.getElementById('homeView').style.display = 'block';
+            document.getElementById('mainFooter').style.display = 'flex';
+        }
+
         window.mostrarAlerta = function(titulo, mensagem, iconeClass = "fa-solid fa-circle-exclamation") {
             document.getElementById('customAlertTitle').textContent = titulo;
             document.getElementById('customAlertMsg').textContent = mensagem;
@@ -1315,21 +1359,16 @@
             atualizarBadgeCart();
 
             if (sessionStorage.getItem('amorim_visited') === 'true') {
-                document.getElementById('welcomeView').style.display = 'none';
-                document.getElementById('globalHeader').style.display = 'block';
-                document.getElementById('homeView').style.display = 'block';
-                document.getElementById('mainFooter').style.display = 'flex';
+                ativarModoCatalogo();
                 openCatalogNoticeModal();
             }
         });
 
         window.enterCatalog = function() {
             sessionStorage.setItem('amorim_visited', 'true');
-            document.getElementById('welcomeView').style.display = 'none';
-            document.getElementById('globalHeader').style.display = 'block';
-            document.getElementById('homeView').style.display = 'block';
-            document.getElementById('mainFooter').style.display = 'flex';
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            ativarModoCatalogo();
+            const homeView = document.getElementById('homeView');
+            if (homeView) homeView.scrollTop = 0;
             openCatalogNoticeModal();
         }
 
@@ -2118,7 +2157,8 @@
         }
 
         window.goHome = function() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            const homeView = document.getElementById('homeView');
+            if (homeView) homeView.scrollTo({ top: 0, behavior: 'smooth' });
         }
     </script>
 </body>
