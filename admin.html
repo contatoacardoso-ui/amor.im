@@ -2,7 +2,12 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4A3A63">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AMOR.IM Admin">
     <title>AMOR.IM CERÂMICAS - Administração</title>
     
     <link rel="icon" type="image/png" href="https://amorimceramicas-default-rtdb.firebaseio.com/amorim/logo.png">
@@ -539,6 +544,37 @@
         .loading { text-align: center; padding: 20px; color: var(--accent-purple); font-size: 0.88rem; }
         .file-upload-input { font-size: 0.8rem; padding: 6px; background: white; border: 1px dashed var(--accent-purple); border-radius: 8px; cursor: pointer; width: 100%; }
 
+        /* Rodapé discreto para instalar na tela inicial */
+        .install-footer {
+            margin-top: auto;
+            padding-top: 24px;
+            padding-bottom: 14px;
+            text-align: center;
+        }
+        .btn-install-discreto {
+            background: var(--white);
+            border: 1px solid rgba(74, 58, 99, 0.25);
+            color: var(--primary-purple);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: var(--shadow);
+            transition: all 0.2s;
+        }
+        .btn-install-discreto:hover {
+            background: var(--primary-purple);
+            color: var(--white);
+            border-color: var(--primary-purple);
+        }
+        .btn-install-discreto:active {
+            transform: scale(0.97);
+        }
+
         #portfolioPrintContainer { display: none; }
 
         @media print {
@@ -910,10 +946,31 @@
                 </div>
             </div>
 
+            <footer class="install-footer" id="installFooter">
+                <button type="button" class="btn-install-discreto" id="btnInstalarApp" onclick="acaoBotaoInstalar()">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Instalar aplicativo na tela inicial
+                </button>
+            </footer>
         </div>
     </div>
 
     <div id="portfolioPrintContainer"></div>
+
+    <!-- MODAL INSTRUÇÕES DE INSTALAÇÃO PWA -->
+    <div class="custom-modal-overlay" id="installInstructionsModal" onclick="if(event.target===this) fecharModalInstalacao()">
+        <div class="custom-modal-card" style="text-align: left;">
+            <h3 class="custom-modal-title" style="text-align: center;"><i class="fa-solid fa-mobile-screen-button"></i> Instalar no Dispositivo</h3>
+            <div class="custom-modal-msg" id="textoModalInstalacao">
+                Para instalar este aplicativo na tela inicial do celular:
+                <ol style="padding-left: 18px; margin-top: 8px; line-height: 1.5;">
+                    <li>Abra esta página em um link <strong>HTTPS</strong> (ex: GitHub Pages).</li>
+                    <li>Toque no menu do navegador (<strong>⋮</strong> no Chrome ou <strong>Compartilhar</strong> no Safari).</li>
+                    <li>Selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela de início"</strong>.</li>
+                </ol>
+            </div>
+            <button class="btn-primary" onclick="fecharModalInstalacao()" style="margin-top: 6px;">Entendi</button>
+        </div>
+    </div>
 
     <!-- MODAL RANKING PRESENCIAL -->
     <div class="custom-modal-overlay" id="rankingPresencialModal">
@@ -1085,6 +1142,176 @@
             <button class="btn-primary" onclick="document.getElementById('customSelectModal').style.display='none'" style="background: #e2dfcf; color: var(--primary-purple); margin-top: 4px;">Fechar</button>
         </div>
     </div>
+
+    <script>
+        let eventoInstalacaoPendente = null;
+
+        function jaEstaInstalado() {
+            return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+        }
+
+        function atualizarEstadoBotaoInstalacao() {
+            const footer = document.getElementById('installFooter');
+            if (!footer) return;
+            footer.style.display = jaEstaInstalado() ? 'none' : 'block';
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            eventoInstalacaoPendente = e;
+            atualizarEstadoBotaoInstalacao();
+        });
+
+        window.addEventListener('appinstalled', () => {
+            eventoInstalacaoPendente = null;
+            atualizarEstadoBotaoInstalacao();
+        });
+
+        window.acaoBotaoInstalar = async function() {
+            if (jaEstaInstalado()) {
+                atualizarEstadoBotaoInstalacao();
+                return;
+            }
+
+            if (eventoInstalacaoPendente) {
+                const promptEvent = eventoInstalacaoPendente;
+                eventoInstalacaoPendente = null;
+                promptEvent.prompt();
+                const escolha = await promptEvent.userChoice;
+                if (escolha && escolha.outcome === 'accepted') {
+                    atualizarEstadoBotaoInstalacao();
+                }
+                return;
+            }
+
+            const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+            const modalBody = document.getElementById('textoModalInstalacao');
+            if (isIos) {
+                modalBody.innerHTML = `
+                    No iPhone/iPad (Safari):
+                    <ol style="padding-left: 18px; margin-top: 8px; line-height: 1.5;">
+                        <li>Certifique-se de abrir a página em <strong>HTTPS</strong>.</li>
+                        <li>Toque no ícone de <strong>Compartilhar</strong> (quadrado com seta para cima).</li>
+                        <li>Role e toque em <strong>"Adicionar à Tela de Início"</strong>.</li>
+                    </ol>
+                `;
+            } else {
+                modalBody.innerHTML = `
+                    O navegador não exibiu o prompt automático agora. Para instalar manualmente:
+                    <ol style="padding-left: 18px; margin-top: 8px; line-height: 1.5;">
+                        <li>Verifique se a página está aberta em <strong>HTTPS</strong>.</li>
+                        <li>Toque no menu do navegador (<strong>⋮</strong>) no canto superior.</li>
+                        <li>Selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</li>
+                    </ol>
+                `;
+            }
+            document.getElementById('installInstructionsModal').style.display = 'flex';
+        };
+
+        window.fecharModalInstalacao = function() {
+            document.getElementById('installInstructionsModal').style.display = 'none';
+        };
+
+        function gerarIconePngApp(tamanho) {
+            const canvas = document.createElement('canvas');
+            canvas.width = tamanho;
+            canvas.height = tamanho;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return '';
+
+            const s = tamanho / 512;
+            ctx.save();
+            ctx.scale(s, s);
+
+            const r = 96;
+            ctx.beginPath();
+            ctx.moveTo(r, 0);
+            ctx.lineTo(512 - r, 0);
+            ctx.quadraticCurveTo(512, 0, 512, r);
+            ctx.lineTo(512, 512 - r);
+            ctx.quadraticCurveTo(512, 512, 512 - r, 512);
+            ctx.lineTo(r, 512);
+            ctx.quadraticCurveTo(0, 512, 0, 512 - r);
+            ctx.lineTo(0, r);
+            ctx.quadraticCurveTo(0, 0, r, 0);
+            ctx.closePath();
+            ctx.fillStyle = '#4A3A63';
+            ctx.fill();
+
+            ctx.lineWidth = 14;
+            ctx.strokeStyle = '#FEFEF0';
+            ctx.stroke();
+
+            ctx.fillStyle = '#FEFEF0';
+            ctx.font = 'bold 124px Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('AMOR', 256, 218);
+
+            ctx.fillStyle = '#E2A679';
+            ctx.font = 'bold 64px sans-serif';
+            ctx.fillText('.IM', 256, 315);
+
+            ctx.restore();
+            return canvas.toDataURL('image/png');
+        }
+
+        function configurarPWA() {
+            const icon192 = gerarIconePngApp(192);
+            const icon512 = gerarIconePngApp(512);
+
+            const urlLimpa = window.location.href.split('#')[0].split('?')[0];
+            const icons = [];
+            if (icon192) {
+                icons.push({ src: icon192, sizes: "192x192", type: "image/png", purpose: "any" });
+                icons.push({ src: icon192, sizes: "192x192", type: "image/png", purpose: "maskable" });
+            }
+            if (icon512) {
+                icons.push({ src: icon512, sizes: "512x512", type: "image/png", purpose: "any" });
+            }
+
+            const manifestObj = {
+                name: "AMOR.IM CERÂMICAS - Administração",
+                short_name: "AMOR.IM Admin",
+                start_url: urlLimpa,
+                scope: urlLimpa.substring(0, urlLimpa.lastIndexOf('/') + 1),
+                display: "standalone",
+                background_color: "#FEFEF0",
+                theme_color: "#4A3A63",
+                orientation: "portrait",
+                icons
+            };
+
+            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+            const manifestUrl = URL.createObjectURL(manifestBlob);
+            const manifestLink = document.createElement('link');
+            manifestLink.rel = 'manifest';
+            manifestLink.href = manifestUrl;
+            document.head.appendChild(manifestLink);
+
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                const swCode = `
+                    self.addEventListener('install', (event) => {
+                        self.skipWaiting();
+                    });
+                    self.addEventListener('activate', (event) => {
+                        event.waitUntil(self.clients.claim());
+                    });
+                    self.addEventListener('fetch', (event) => {
+                        if (event.request.method !== 'GET') return;
+                        event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
+                    });
+                `;
+                const swBlob = new Blob([swCode], { type: "application/javascript" });
+                const swUrl = URL.createObjectURL(swBlob);
+                navigator.serviceWorker.register(swUrl, { scope: manifestObj.scope }).catch(() => {});
+            }
+
+            atualizarEstadoBotaoInstalacao();
+        }
+
+        configurarPWA();
+    </script>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
