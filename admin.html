@@ -116,6 +116,26 @@
             margin-top: -8px;
         }
 
+        .remember-password-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--primary-purple);
+            cursor: pointer;
+            user-select: none;
+            padding: 2px 2px;
+        }
+
+        .remember-password-row input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary-purple);
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
         #adminPanel { display: none; padding: 16px; flex-grow: 1; width: 100%; max-width: 100%; background: var(--bg-yellow); }
 
         .admin-header {
@@ -663,6 +683,10 @@
                 <p class="login-sub">Painel Administrativo Restrito</p>
                 <div style="max-width: 280px; width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
                     <input type="password" id="inputSenha" class="form-input" placeholder="Digite a senha de acesso" onkeydown="if(event.key === 'Enter') verificarSenha()">
+                    <label class="remember-password-row" for="checkboxLembrarSenha">
+                        <input type="checkbox" id="checkboxLembrarSenha">
+                        <span>Lembrar senha</span>
+                    </label>
                     <button class="btn-primary" onclick="verificarSenha()">Entrar</button>
                 </div>
             </div>
@@ -1164,6 +1188,25 @@
     </div>
 
     <script>
+        const SAVED_PASSWORD_KEY = 'amorim_admin_saved_pass';
+        const REMEMBER_PASSWORD_KEY = 'amorim_admin_remember_pass';
+
+        function carregarSenhaSalva() {
+            const senhaInput = document.getElementById('inputSenha');
+            const rememberCheckbox = document.getElementById('checkboxLembrarSenha');
+            if (!senhaInput || !rememberCheckbox) return;
+
+            const lembrarAtivo = localStorage.getItem(REMEMBER_PASSWORD_KEY) === 'true';
+            const senhaSalva = localStorage.getItem(SAVED_PASSWORD_KEY) || '';
+
+            rememberCheckbox.checked = lembrarAtivo;
+            if (lembrarAtivo && senhaSalva) {
+                senhaInput.value = senhaSalva;
+            }
+        }
+
+        carregarSenhaSalva();
+
         let eventoInstalacaoPendente = null;
 
         function jaEstaInstalado() {
@@ -1455,8 +1498,19 @@
 
         window.verificarSenha = function() {
             const senhaInput = document.getElementById('inputSenha');
+            const rememberCheckbox = document.getElementById('checkboxLembrarSenha');
             const senha = senhaInput ? senhaInput.value : '';
+            const lembrar = rememberCheckbox ? rememberCheckbox.checked : false;
+
             if (senha === 'panqueca8589') {
+                if (lembrar) {
+                    localStorage.setItem(REMEMBER_PASSWORD_KEY, 'true');
+                    localStorage.setItem(SAVED_PASSWORD_KEY, senha);
+                } else {
+                    localStorage.removeItem(REMEMBER_PASSWORD_KEY);
+                    localStorage.removeItem(SAVED_PASSWORD_KEY);
+                }
+
                 sessionStorage.setItem('amorim_admin_logged', 'true');
                 const loginScreen = document.getElementById('loginScreen');
                 const adminPanel = document.getElementById('adminPanel');
