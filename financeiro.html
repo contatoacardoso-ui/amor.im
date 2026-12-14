@@ -75,7 +75,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
-            min-height: 100vh;
+            flex-grow: 1;
             padding: 15vh 24px 24px 24px;
             text-align: center;
             background: var(--bg-yellow);
@@ -781,13 +781,13 @@
                     </div>
                 </div>
             </div>
-
-            <footer class="install-footer" id="installFooter">
-                <button type="button" class="btn-install-discreto" id="btnInstalarApp" onclick="acaoBotaoInstalar()">
-                    <i class="fa-solid fa-mobile-screen-button"></i> Instalar aplicativo na tela inicial
-                </button>
-            </footer>
         </div>
+
+        <footer class="install-footer" id="installFooter">
+            <button type="button" class="btn-install-discreto" id="btnInstalarApp" onclick="acaoBotaoInstalar()">
+                <i class="fa-solid fa-mobile-screen-button"></i> Instalar aplicativo na tela inicial
+            </button>
+        </footer>
     </div>
 
     <div class="custom-modal-overlay" id="installInstructionsModal" onclick="if(event.target===this) fecharModalInstalacao()">
@@ -951,6 +951,7 @@
             }
 
             const urlLimpa = window.location.href.split('#')[0].split('?')[0];
+            const scopeBase = urlLimpa.substring(0, urlLimpa.lastIndexOf('/') + 1);
             const icons = [];
             if (icon192) {
                 icons.push({ src: icon192, sizes: "192x192", type: "image/png", purpose: "any" });
@@ -961,10 +962,11 @@
             }
 
             const manifestObj = {
+                id: urlLimpa,
                 name: "Amor.im Financeiro",
                 short_name: "Amor.im Financeiro",
                 start_url: urlLimpa,
-                scope: urlLimpa.substring(0, urlLimpa.lastIndexOf('/') + 1),
+                scope: scopeBase,
                 display: "standalone",
                 background_color: "#FEFEF0",
                 theme_color: "#4A3A63",
@@ -974,27 +976,32 @@
 
             const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
             const manifestUrl = URL.createObjectURL(manifestBlob);
-            const manifestLink = document.createElement('link');
-            manifestLink.rel = 'manifest';
+            let manifestLink = document.querySelector('link[rel="manifest"]');
+            if (!manifestLink) {
+                manifestLink = document.createElement('link');
+                manifestLink.rel = 'manifest';
+                document.head.appendChild(manifestLink);
+            }
             manifestLink.href = manifestUrl;
-            document.head.appendChild(manifestLink);
 
             if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-                const swCode = `
-                    self.addEventListener('install', (event) => {
-                        self.skipWaiting();
-                    });
-                    self.addEventListener('activate', (event) => {
-                        event.waitUntil(self.clients.claim());
-                    });
-                    self.addEventListener('fetch', (event) => {
-                        if (event.request.method !== 'GET') return;
-                        event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
-                    });
-                `;
-                const swBlob = new Blob([swCode], { type: "application/javascript" });
-                const swUrl = URL.createObjectURL(swBlob);
-                navigator.serviceWorker.register(swUrl, { scope: manifestObj.scope }).catch(() => {});
+                try {
+                    const swCode = `
+                        self.addEventListener('install', (event) => {
+                            self.skipWaiting();
+                        });
+                        self.addEventListener('activate', (event) => {
+                            event.waitUntil(self.clients.claim());
+                        });
+                        self.addEventListener('fetch', (event) => {
+                            if (event.request.method !== 'GET') return;
+                            event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: "application/javascript" });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl, { scope: scopeBase }).catch(() => {});
+                } catch (_) {}
             }
 
             atualizarEstadoBotaoInstalacao();
