@@ -11,7 +11,6 @@
     <title>AMOR.IM CERÂMICAS - Controle Financeiro</title>
 
     <link rel="icon" type="image/png" href="https://amorimceramicas-default-rtdb.firebaseio.com/amorim/logo.png">
-    <link rel="apple-touch-icon" href="https://amorimceramicas-default-rtdb.firebaseio.com/amorim/logo.png">
 
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -795,11 +794,11 @@
         <div class="custom-modal-card" style="text-align: left;">
             <h3 class="custom-modal-title" style="text-align: center;"><i class="fa-solid fa-mobile-screen-button"></i> Instalar Amor.im Financeiro</h3>
             <div class="custom-modal-msg" id="textoModalInstalacao">
-                Para instalar o <strong>Amor.im Financeiro</strong> como aplicativo na tela inicial:
+                Para instalar como aplicativo (sem barra de navegador):
                 <ol style="padding-left: 18px; margin-top: 8px; line-height: 1.5;">
-                    <li>Abra <code>financeiro.html</code> em <strong>HTTPS</strong> (ex: GitHub Pages).</li>
-                    <li>Toque no menu do navegador (<strong>⋮</strong> no Chrome ou <strong>Compartilhar</strong> no Safari).</li>
-                    <li>Selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela de início"</strong>.</li>
+                    <li>Abra este link em <strong>HTTPS</strong> direto no <strong>Google Chrome</strong>.</li>
+                    <li>Se já houver um atalho antigo desse endereço na tela inicial, apague-o primeiro.</li>
+                    <li>Toque no menu <strong>⋮</strong> do Chrome &gt; <strong>Instalar aplicativo</strong>.</li>
                 </ol>
             </div>
             <button class="btn-primary" onclick="fecharModalInstalacao()" style="margin-top: 6px;">Entendi</button>
@@ -872,20 +871,20 @@
             const modalBody = document.getElementById('textoModalInstalacao');
             if (isIos) {
                 modalBody.innerHTML = `
-                    No iPhone/iPad (Safari), para instalar o <strong>Amor.im Financeiro</strong>:
+                    No iPhone/iPad (Safari):
                     <ol style="padding-left: 18px; margin-top: 8px; line-height: 1.5;">
-                        <li>Abra <code>financeiro.html</code> em <strong>HTTPS</strong>.</li>
+                        <li>Certifique-se de abrir a página em <strong>HTTPS</strong>.</li>
                         <li>Toque no ícone de <strong>Compartilhar</strong> (quadrado com seta para cima).</li>
                         <li>Role e toque em <strong>"Adicionar à Tela de Início"</strong>.</li>
                     </ol>
                 `;
             } else {
                 modalBody.innerHTML = `
-                    Para instalar o <strong>Amor.im Financeiro</strong> na tela inicial do Android/Chrome:
+                    O Chrome ainda não liberou o prompt automático para instalar como app. Para instalar como aplicativo:
                     <ol style="padding-left: 18px; margin-top: 8px; line-height: 1.5;">
-                        <li>Certifique-se de abrir <code>financeiro.html</code> em <strong>HTTPS</strong> (GitHub Pages).</li>
-                        <li>Toque no menu <strong>⋮</strong> do navegador.</li>
-                        <li>Escolha <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</li>
+                        <li>Abra o link direto no <strong>Google Chrome</strong> (evite abrir de dentro de outro aplicativo).</li>
+                        <li>Se já existir um atalho antigo desse endereço na tela inicial, exclua-o e em <strong>⋮ &gt; Configurações do site &gt; Apagar e redefinir</strong>, limpe os dados do site.</li>
+                        <li>No menu <strong>⋮</strong> do Chrome, toque em <strong>"Instalar aplicativo"</strong> (e não apenas "Adicionar à tela inicial").</li>
                     </ol>
                 `;
             }
@@ -940,32 +939,32 @@
             return canvas.toDataURL('image/png');
         }
 
-        function jsonParaBase64Utf8(obj) {
-            const jsonStr = JSON.stringify(obj);
-            const bytes = new TextEncoder().encode(jsonStr);
-            let bin = '';
-            for (let i = 0; i < bytes.length; i++) {
-                bin += String.fromCharCode(bytes[i]);
-            }
-            return btoa(bin);
-        }
-
         function configurarPWA() {
             const icon192 = gerarIconePngApp(192);
             const icon512 = gerarIconePngApp(512);
-            const baseUrl = window.location.href.split('#')[0].split('?')[0];
-            const financeiroUrl = new URL('./financeiro.html', baseUrl).href;
 
+            if (icon192) {
+                const appleLink = document.createElement('link');
+                appleLink.rel = 'apple-touch-icon';
+                appleLink.href = icon192;
+                document.head.appendChild(appleLink);
+            }
+
+            const urlLimpa = window.location.href.split('#')[0].split('?')[0];
             const icons = [];
-            if (icon192) icons.push({ src: icon192, sizes: "192x192", type: "image/png", purpose: "any" });
-            if (icon512) icons.push({ src: icon512, sizes: "512x512", type: "image/png", purpose: "any" });
+            if (icon192) {
+                icons.push({ src: icon192, sizes: "192x192", type: "image/png", purpose: "any" });
+                icons.push({ src: icon192, sizes: "192x192", type: "image/png", purpose: "maskable" });
+            }
+            if (icon512) {
+                icons.push({ src: icon512, sizes: "512x512", type: "image/png", purpose: "any" });
+            }
 
             const manifestObj = {
                 name: "Amor.im Financeiro",
                 short_name: "Amor.im Financeiro",
-                id: "./financeiro.html",
-                start_url: financeiroUrl,
-                scope: "./",
+                start_url: urlLimpa,
+                scope: urlLimpa.substring(0, urlLimpa.lastIndexOf('/') + 1),
                 display: "standalone",
                 background_color: "#FEFEF0",
                 theme_color: "#4A3A63",
@@ -973,16 +972,30 @@
                 icons
             };
 
-            const manifestBase64 = jsonParaBase64Utf8(manifestObj);
-            const manifestHref = `data:application/manifest+json;base64,${manifestBase64}`;
+            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+            const manifestUrl = URL.createObjectURL(manifestBlob);
+            const manifestLink = document.createElement('link');
+            manifestLink.rel = 'manifest';
+            manifestLink.href = manifestUrl;
+            document.head.appendChild(manifestLink);
 
-            let manifestLink = document.querySelector('link[rel="manifest"]');
-            if (!manifestLink) {
-                manifestLink = document.createElement('link');
-                manifestLink.rel = 'manifest';
-                document.head.appendChild(manifestLink);
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                const swCode = `
+                    self.addEventListener('install', (event) => {
+                        self.skipWaiting();
+                    });
+                    self.addEventListener('activate', (event) => {
+                        event.waitUntil(self.clients.claim());
+                    });
+                    self.addEventListener('fetch', (event) => {
+                        if (event.request.method !== 'GET') return;
+                        event.respondWith(fetch(event.request).catch(() => caches.match(event.request)));
+                    });
+                `;
+                const swBlob = new Blob([swCode], { type: "application/javascript" });
+                const swUrl = URL.createObjectURL(swBlob);
+                navigator.serviceWorker.register(swUrl, { scope: manifestObj.scope }).catch(() => {});
             }
-            manifestLink.href = manifestHref;
 
             atualizarEstadoBotaoInstalacao();
         }
