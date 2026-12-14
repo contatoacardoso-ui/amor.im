@@ -1413,7 +1413,7 @@
                             </div>
 
                             <button type="button" class="btn-primary" onclick="confirmarVendaPresencialCalculadora('painel')" style="margin-top: 2px;">
-                                <i class="fa-solid fa-check-double"></i> Confirmar e Lançar Venda Presencial
+                                <i class="fa-solid fa-check-double"></i> Confirmar Venda
                             </button>
                         </div>
 
@@ -2473,7 +2473,7 @@
                 });
             }
 
-            definListaCalculadora(alvo, listaAtual);
+            definirListaCalculadora(alvo, listaAtual);
             if (inputEl) {
                 inputEl.value = '';
                 inputEl.focus();
@@ -2489,18 +2489,18 @@
                 return item;
             }).filter(item => item.qtd > 0);
 
-            definListaCalculadora(alvo, lista);
+            definirListaCalculadora(alvo, lista);
             atualizarResumoCalculadoraPresencial(alvo);
         }
 
         window.removerItemCalculadora = function(alvo, uid) {
             const lista = obterListaCalculadora(alvo).filter(item => item.uid !== uid);
-            definListaCalculadora(alvo, lista);
+            definirListaCalculadora(alvo, lista);
             atualizarResumoCalculadoraPresencial(alvo);
         }
 
         window.limparCalculadoraPresencial = function(alvo) {
-            definListaCalculadora(alvo, []);
+            definirListaCalculadora(alvo, []);
             const chk = document.getElementById(alvo === 'rapido' ? 'chkPixDinheiroRapido' : 'chkPixDinheiroPainel');
             if (chk) chk.checked = false;
             atualizarResumoCalculadoraPresencial(alvo);
@@ -4600,36 +4600,35 @@
         }
 
         window.gerarPortfolioPDF = function() {
-            if (allProducts.length === 0) { mostrarAvisoModal('Atenção', 'Não há peças no catálogo.'); return; }
-            const printContainer = document.getElementById('portfolioPrintContainer');
-            const corInput = document.getElementById('adminPhotoBgColor')?.value;
-            const bgCorFinal = (globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
+            const container = document.getElementById('portfolioPrintContainer');
+            if(!container) return;
+            if (allProducts.length === 0) { mostrarAvisoModal('Atenção', 'Não há peças cadastradas para gerar o portfólio.'); return; }
 
-            let html = `<div class="pdf-page"><div class="pdf-cover">`;
-            if (logoUrl) html += `<img src="${logoUrl}" style="width: 110px; height: 110px; object-fit: contain; margin-bottom: 16px;">`;
-            html += `<h1 style="font-family:'Playfair Display',serif; font-size:24pt; color:#2D2438;">AMOR.IM CERÂMICAS</h1>
-                     <p style="font-size:12pt; color:#6B548E;">Catálogo Autoral & Portfólio Corporativo</p>
-                     <p style="font-size:9pt; color:#6B548E; margin-top:24px;">Gerado em ${new Date().toLocaleDateString('pt-BR')}</p></div></div>`;
+            const dateStr = new Date().toLocaleDateString('pt-BR');
+            const brandPhone = globalData.brandPhone || '(21) 99477-8733';
+            const corInput = document.getElementById('adminPhotoBgColor')?.value;
+            const corPdfFundo = (globalData && globalData.photoBgColor === 'transparent') ? 'transparent' : (corInput || '#E2A679');
+
+            let html = `<div class="pdf-page"><div class="pdf-cover">${logoUrl ? `<img src="${logoUrl}" style="max-width: 140px; height: auto; object-fit: contain; background: transparent;">` : ''}<h1 style="font-family: 'Playfair Display', serif; font-size: 26pt; color: #2D2438;">AMOR.IM CERÂMICAS</h1><div style="font-size: 11pt; font-weight: 700; color: #6B548E; text-transform: uppercase; letter-spacing: 2px;">Portfólio de Cerâmicas Autorais</div><p style="font-size: 10pt; color: #555555; max-width: 450px; line-height: 1.5; margin-top: 10px;">Peças feitas à mão com atenção aos detalhes, calor e memória.</p><div style="margin-top: 24px; font-size: 9.5pt; color: #2D2438; border-top: 1.5px solid #2D2438; padding-top: 16px;"><div><b>Atendimento:</b> ${brandPhone}</div><div style="margin-top: 4px;"><b>Emissão:</b> ${dateStr}</div></div></div></div>`;
 
             const itemsPerPage = 6;
-            for (let i = 0; i < allProducts.length; i += itemsPerPage) {
-                const pageItems = allProducts.slice(i, i + itemsPerPage);
-                html += `<div class="pdf-page">
-                    <div class="pdf-header"><span style="font-family:'Playfair Display',serif; font-weight:700; color:#2D2438;">AMOR.IM CERÂMICAS</span><span style="font-size:8pt; color:#6B548E;">Portfólio</span></div>
-                    <div class="pdf-grid">`;
-                pageItems.forEach(p => {
-                    const subTexto = p.subgroup ? ` - ${p.subgroup}` : '';
-                    html += `<div class="pdf-item">
-                        <div class="pdf-tag-group">${p.category}${subTexto}</div>
-                        <div class="pdf-item-img-container" style="background-color: ${bgCorFinal};"><img src="${p.image || ''}" alt="${p.title}"></div>
-                        <div class="pdf-item-title">${p.title}</div>
-                        <div class="pdf-item-price">${p.price}</div>
-                        ${p.description ? `<div class="pdf-item-desc">${p.description}</div>` : ''}
-                    </div>`;
+            const totalPages = Math.ceil(allProducts.length / itemsPerPage);
+
+            for (let page = 0; page < totalPages; page++) {
+                const startIdx = page * itemsPerPage;
+                const pageProducts = allProducts.slice(startIdx, startIdx + itemsPerPage);
+
+                html += `<div class="pdf-page"><div class="pdf-header"><div style="display:flex; align-items:center; gap:8px;">${logoUrl ? `<img src="${logoUrl}" style="width: 24px; height: 24px; object-fit: contain; background: transparent;">` : ''}<span style="font-family:'Playfair Display', serif; font-weight:700; font-size:11pt; color:#2D2438;">AMOR.IM CERÂMICAS</span></div><div style="font-size: 8pt; color: #6B548E;">Catálogo Autorais</div></div><div class="pdf-grid">`;
+
+                pageProducts.forEach(p => {
+                    const subText = p.subgroup ? ` - ${p.subgroup}` : '';
+                    html += `<div class="pdf-item"><div class="pdf-tag-group">${p.category}${subText}</div><div class="pdf-item-img-container" style="background-color: ${corPdfFundo};"><img src="${p.image || ''}" alt="${p.title}"></div><div><div class="pdf-item-title">[${p.code || 'S/C'}] ${p.title}</div><div class="pdf-item-price">${p.price}</div></div><div class="pdf-item-desc">${p.description || 'Peça artesanal exclusiva.'}</div></div>`;
                 });
-                html += `</div><div class="pdf-footer"><span>Amor.Im Cerâmicas</span><span>Página ${Math.floor(i / itemsPerPage) + 2}</span></div></div>`;
+
+                html += `</div><div class="pdf-footer"><span><b>WhatsApp:</b> ${brandPhone}</span><span>Página ${page + 1} de ${totalPages}</span></div></div>`;
             }
-            printContainer.innerHTML = html;
+
+            container.innerHTML = html;
             window.print();
         }
     </script>
