@@ -140,6 +140,30 @@
             border-radius: 4px;
         }
 
+        .btn-quick-presencial {
+            background: var(--white);
+            color: var(--primary-purple);
+            border: 1.5px solid rgba(74, 58, 99, 0.28);
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 6px;
+            box-shadow: var(--shadow);
+            transition: all 0.2s;
+        }
+        .btn-quick-presencial:hover {
+            background: var(--accent-purple);
+            color: var(--white);
+            border-color: var(--accent-purple);
+        }
+
         #adminPanel { display: none; padding: 16px; flex-grow: 1; width: 100%; max-width: 100%; background: var(--bg-yellow); }
 
         .admin-header {
@@ -771,7 +795,7 @@
             justify-content: center;
             gap: 6px;
         }
-        #reader {
+        #reader, #readerQuick {
             width: 100% !important;
             max-width: 280px !important;
             margin: 0 auto !important;
@@ -780,12 +804,12 @@
             border: 1px solid rgba(74, 58, 99, 0.15) !important;
             background: #000 !important;
         }
-        #reader__dashboard_section_csr { display: none !important; }
-        #reader__dashboard_section_swaplink { display: none !important; }
-        #reader img { display: none !important; }
-        #reader select { display: none !important; }
+        #reader__dashboard_section_csr, #readerQuick__dashboard_section_csr { display: none !important; }
+        #reader__dashboard_section_swaplink, #readerQuick__dashboard_section_swaplink { display: none !important; }
+        #reader img, #readerQuick img { display: none !important; }
+        #reader select, #readerQuick select { display: none !important; }
         
-        #reader button {
+        #reader button, #readerQuick button {
             background: var(--primary-purple) !important;
             color: white !important;
             border: none !important;
@@ -942,7 +966,10 @@
                         <input type="checkbox" id="checkboxLembrarSenha">
                         <span>Lembrar senha</span>
                     </label>
-                    <button class="btn-primary" onclick="verificarSenha()">Entrar</button>
+                    <button type="button" class="btn-primary" onclick="verificarSenha()">Entrar</button>
+                    <button type="button" class="btn-quick-presencial" onclick="abrirModalVendaPresencialRapida()">
+                        <i class="fa-solid fa-store"></i> Lançar venda presencial
+                    </button>
                 </div>
             </div>
         </div>
@@ -1547,6 +1574,37 @@
 
     <div id="portfolioPrintContainer"></div>
 
+    <!-- MODAL LANÇAMENTO RÁPIDO DE VENDA PRESENCIAL (TELA DE LOGIN) -->
+    <div class="custom-modal-overlay" id="quickPresencialModal" onclick="if(event.target===this) fecharModalVendaPresencialRapida()">
+        <div class="custom-modal-card" style="text-align: left;">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(74, 58, 99, 0.12); padding-bottom: 8px;">
+                <h3 class="custom-modal-title" style="margin-bottom: 0; font-size: 1.1rem;"><i class="fa-solid fa-store"></i> Lançar Venda Presencial</h3>
+                <button type="button" onclick="fecharModalVendaPresencialRapida()" style="background: none; border: none; font-size: 1.15rem; color: var(--accent-purple); cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="custom-modal-msg" style="font-size: 0.8rem; color: var(--accent-purple);">
+                Lançamento direto no balanço mensal sem abrir o painel administrativo.
+            </p>
+            <div class="form-group" style="margin-bottom: 4px;">
+                <label class="form-label">Código da Peça / Código de Barras:</label>
+                <div style="display: flex; gap: 6px;">
+                    <input type="text" id="inputCodigoPresencialRapido" class="form-input" placeholder="Ex: #AMR-1234" onkeydown="if(event.key==='Enter') lancarVendaPresencialRapida()" style="flex: 1;">
+                    <button type="button" class="btn-primary" onclick="abrirLeitorCameraRapido()" style="margin-top: 0; width: auto; padding: 0 12px; background: var(--accent-purple);" title="Ler pela câmera"><i class="fa-solid fa-camera"></i></button>
+                </div>
+            </div>
+            <div id="cameraScannerRapidoWrapper" class="camera-scanner-card" style="margin-top: 8px;">
+                <div class="camera-scanner-header">
+                    <i class="fa-solid fa-camera-rotate"></i> Câmera Traseira
+                </div>
+                <div id="readerQuick"></div>
+                <button type="button" class="btn-primary" onclick="fecharLeitorCameraRapido()" style="background: #d9534f; margin: 8px auto 0 auto; width: auto; display: inline-flex; padding: 4px 10px; font-size: 0.75rem;"><i class="fa-solid fa-xmark"></i> Fechar Câmera</button>
+            </div>
+            <div class="modal-action-row" style="margin-top: 6px;">
+                <button type="button" class="btn-modal-thin" onclick="fecharModalVendaPresencialRapida()" style="background: #e2dfcf; color: var(--primary-purple);">Fechar</button>
+                <button type="button" class="btn-modal-thin" onclick="lancarVendaPresencialRapida()" style="background: var(--primary-purple); color: var(--white);"><i class="fa-solid fa-check"></i> Lançar Venda</button>
+            </div>
+        </div>
+    </div>
+
     <!-- MODAL INSTRUÇÕES DE INSTALAÇÃO PWA -->
     <div class="custom-modal-overlay" id="installInstructionsModal" onclick="if(event.target===this) fecharModalInstalacao()">
         <div class="custom-modal-card" style="text-align: left;">
@@ -1960,6 +2018,7 @@
         let currentFinanceSubTab = sessionStorage.getItem('amorim_fin_subtab') || 'resumo';
         let modoFiltroPresencial = 'mes';
         let html5QrCodeScanner = null;
+        let html5QrCodeScannerQuick = null;
         let chartVendasInstance = null;
         let chartFinanceInstance = null;
 
@@ -2189,7 +2248,95 @@
             modalInputCallback = null;
         }
 
+        window.abrirModalVendaPresencialRapida = function() {
+            const modalEl = document.getElementById('quickPresencialModal');
+            const inputEl = document.getElementById('inputCodigoPresencialRapido');
+            if (modalEl) modalEl.style.display = 'flex';
+            if (inputEl) {
+                inputEl.value = '';
+                setTimeout(() => inputEl.focus(), 120);
+            }
+        }
+
+        window.fecharModalVendaPresencialRapida = function() {
+            fecharLeitorCameraRapido();
+            const modalEl = document.getElementById('quickPresencialModal');
+            if (modalEl) modalEl.style.display = 'none';
+        }
+
+        window.abrirLeitorCameraRapido = function() {
+            const wrapper = document.getElementById('cameraScannerRapidoWrapper');
+            if (wrapper) wrapper.style.display = 'block';
+
+            if (!html5QrCodeScannerQuick) {
+                html5QrCodeScannerQuick = new Html5QrcodeScanner(
+                    "readerQuick",
+                    {
+                        fps: 10,
+                        qrbox: { width: 200, height: 120 },
+                        facingMode: "environment"
+                    },
+                    false
+                );
+            }
+
+            html5QrCodeScannerQuick.render((decodedText) => {
+                fecharLeitorCameraRapido();
+                const codeInput = document.getElementById('inputCodigoPresencialRapido');
+                if (codeInput) codeInput.value = decodedText;
+                lancarVendaPresencialRapida();
+            }, (error) => {});
+        }
+
+        window.fecharLeitorCameraRapido = function() {
+            const wrapper = document.getElementById('cameraScannerRapidoWrapper');
+            if (wrapper) wrapper.style.display = 'none';
+            if (html5QrCodeScannerQuick) {
+                html5QrCodeScannerQuick.clear().catch(err => console.error(err));
+            }
+        }
+
+        window.lancarVendaPresencialRapida = function() {
+            const inputEl = document.getElementById('inputCodigoPresencialRapido');
+            const codeInput = (inputEl?.value || '').trim().toUpperCase().replace('#', '');
+            if (!codeInput) {
+                mostrarAvisoModal('Atenção', 'Digite ou escaneie o código da peça.');
+                return;
+            }
+
+            const foundProd = allProducts.find(p => {
+                const pCode = (p.code || '').toUpperCase().replace('#', '');
+                return pCode === codeInput || pCode.endsWith(codeInput);
+            });
+
+            if (!foundProd) {
+                mostrarAvisoModal('Não Encontrada', `Nenhuma peça cadastrada com o código "${codeInput}".`);
+                return;
+            }
+
+            const now = new Date();
+            const saleData = {
+                productId: foundProd.id,
+                title: foundProd.title,
+                code: foundProd.code || ('#' + codeInput),
+                price: foundProd.price,
+                timestamp: now.getTime(),
+                dateStr: now.toLocaleDateString('pt-BR'),
+                monthYear: `${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`,
+                year: String(now.getFullYear())
+            };
+
+            set(push(ref(db, 'amorim/presencial_sales')), saleData).then(() => {
+                if (inputEl) {
+                    inputEl.value = '';
+                    inputEl.focus();
+                }
+                mostrarAvisoModal('Venda Presencial Registrada', `Venda de "${foundProd.title}" (${foundProd.price}) lançada no balanço mensal!`);
+            });
+        }
+
         window.verificarSenha = function() {
+            fecharModalVendaPresencialRapida();
             const senhaInput = document.getElementById('inputSenha');
             const rememberCheckbox = document.getElementById('checkboxLembrarSenha');
             const senha = senhaInput ? senhaInput.value : '';
@@ -4159,4 +4306,4 @@
         }
     </script>
 </body>
-</html>
+</html
