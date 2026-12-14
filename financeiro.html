@@ -7,8 +7,8 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="AMOR.IM Financeiro">
-    <title>AMOR.IM CERÂMICAS - Financeiro</title>
+    <meta name="apple-mobile-web-app-title" content="Amor.im Financeiro">
+    <title>AMOR.IM CERÂMICAS - Controle Financeiro</title>
 
     <link rel="icon" type="image/png" href="https://amorimceramicas-default-rtdb.firebaseio.com/amorim/logo.png">
     <link rel="apple-touch-icon" href="https://amorimceramicas-default-rtdb.firebaseio.com/amorim/logo.png">
@@ -148,18 +148,12 @@
 
         .finance-header {
             text-align: center;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
             border-bottom: 1px solid rgba(74, 58, 99, 0.1);
             padding-bottom: 14px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .header-brand {
-            display: flex;
-            align-items: center;
+            justify-content: center;
             gap: 14px;
         }
 
@@ -179,13 +173,13 @@
 
         .finance-title {
             font-family: 'Playfair Display', serif;
-            font-size: 1.35rem;
+            font-size: 1.4rem;
             color: var(--primary-purple);
             white-space: nowrap;
         }
 
         .finance-subtitle {
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             color: var(--accent-purple);
             font-weight: 600;
             text-transform: uppercase;
@@ -413,24 +407,6 @@
 
         .btn-primary:hover { opacity: 0.9; }
 
-        .btn-secondary {
-            background: var(--accent-purple);
-            color: white;
-            border: none;
-            padding: 9px 14px;
-            border-radius: 8px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            transition: opacity 0.2s;
-        }
-
-        .btn-secondary:hover { opacity: 0.9; }
-
         .entry-list {
             display: flex;
             flex-direction: column;
@@ -587,7 +563,7 @@
             <div class="login-content-box">
                 <img id="loginLogoImg" src="" class="login-logo" alt="Logo" style="display: none;">
                 <h1 class="login-title">AMOR.IM CERÂMICAS</h1>
-                <p class="login-sub">Gestão Financeira Restrita</p>
+                <p class="login-sub">Controle Financeiro</p>
                 <div style="max-width: 280px; width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
                     <input type="password" id="inputSenha" class="form-input" placeholder="Digite a senha de acesso" onkeydown="if(event.key === 'Enter') verificarSenha()">
                     <label class="remember-password-row" for="checkboxLembrarSenha">
@@ -601,16 +577,11 @@
 
         <div id="financePanel">
             <div class="finance-header">
-                <div class="header-brand">
-                    <img id="headerLogoImg" src="" class="header-logo" alt="Logo" style="display: none;">
-                    <div class="header-text-box">
-                        <h1 class="finance-title">AMOR.IM CERÂMICAS</h1>
-                        <p class="finance-subtitle">Controle Financeiro & Ponto de Equilíbrio</p>
-                    </div>
+                <img id="headerLogoImg" src="" class="header-logo" alt="Logo" style="display: none;">
+                <div class="header-text-box">
+                    <h1 class="finance-title">AMOR.IM CERÂMICAS</h1>
+                    <p class="finance-subtitle">Controle Financeiro</p>
                 </div>
-                <button type="button" class="btn-secondary" onclick="sairPainel()" title="Sair">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                </button>
             </div>
 
             <div class="period-bar">
@@ -822,11 +793,11 @@
 
     <div class="custom-modal-overlay" id="installInstructionsModal" onclick="if(event.target===this) fecharModalInstalacao()">
         <div class="custom-modal-card" style="text-align: left;">
-            <h3 class="custom-modal-title" style="text-align: center;"><i class="fa-solid fa-mobile-screen-button"></i> Instalar no Dispositivo</h3>
+            <h3 class="custom-modal-title" style="text-align: center;"><i class="fa-solid fa-mobile-screen-button"></i> Instalar Amor.im Financeiro</h3>
             <div class="custom-modal-msg" id="textoModalInstalacao">
-                Para instalar este aplicativo na tela inicial do celular:
+                Para instalar o <strong>Amor.im Financeiro</strong> como aplicativo na tela inicial:
                 <ol style="padding-left: 18px; margin-top: 8px; line-height: 1.5;">
-                    <li>Abra esta página em um link <strong>HTTPS</strong> (ex: GitHub Pages).</li>
+                    <li>Abra <code>financeiro.html</code> em <strong>HTTPS</strong> (ex: GitHub Pages).</li>
                     <li>Toque no menu do navegador (<strong>⋮</strong> no Chrome ou <strong>Compartilhar</strong> no Safari).</li>
                     <li>Selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela de início"</strong>.</li>
                 </ol>
@@ -844,8 +815,8 @@
     </div>
 
     <script>
-        const SAVED_PASSWORD_KEY = 'amorim_admin_saved_pass';
-        const REMEMBER_PASSWORD_KEY = 'amorim_admin_remember_pass';
+        const SAVED_PASSWORD_KEY = 'amorim_finance_saved_pass';
+        const REMEMBER_PASSWORD_KEY = 'amorim_finance_remember_pass';
         let eventoInstalacaoPendente = null;
 
         function carregarSenhaSalva() {
@@ -901,20 +872,20 @@
             const modalBody = document.getElementById('textoModalInstalacao');
             if (isIos) {
                 modalBody.innerHTML = `
-                    No iPhone/iPad (Safari):
+                    No iPhone/iPad (Safari), para instalar o <strong>Amor.im Financeiro</strong>:
                     <ol style="padding-left: 18px; margin-top: 8px; line-height: 1.5;">
-                        <li>Certifique-se de abrir a página em <strong>HTTPS</strong>.</li>
+                        <li>Abra <code>financeiro.html</code> em <strong>HTTPS</strong>.</li>
                         <li>Toque no ícone de <strong>Compartilhar</strong> (quadrado com seta para cima).</li>
                         <li>Role e toque em <strong>"Adicionar à Tela de Início"</strong>.</li>
                     </ol>
                 `;
             } else {
                 modalBody.innerHTML = `
-                    Para instalar este PWA no Android/Chrome:
+                    Para instalar o <strong>Amor.im Financeiro</strong> na tela inicial do Android/Chrome:
                     <ol style="padding-left: 18px; margin-top: 8px; line-height: 1.5;">
-                        <li>A página precisa estar hospedada em <strong>HTTPS</strong> (ex.: GitHub Pages), não apenas <code>file://</code>.</li>
-                        <li>Se um arquivo <code>manifest.webmanifest</code> e <code>sw.js</code> estiverem na mesma pasta, o Chrome libera o prompt nativo automaticamente.</li>
-                        <li>Ou toque no menu <strong>⋮</strong> do navegador e escolha <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</li>
+                        <li>Certifique-se de abrir <code>financeiro.html</code> em <strong>HTTPS</strong> (GitHub Pages).</li>
+                        <li>Toque no menu <strong>⋮</strong> do navegador.</li>
+                        <li>Escolha <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</li>
                     </ol>
                 `;
             }
@@ -956,14 +927,14 @@
             ctx.stroke();
 
             ctx.fillStyle = '#FEFEF0';
-            ctx.font = 'bold 124px Georgia, serif';
+            ctx.font = 'bold 118px Georgia, serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText('AMOR', 256, 218);
+            ctx.fillText('AMOR', 256, 200);
 
             ctx.fillStyle = '#E2A679';
-            ctx.font = 'bold 64px sans-serif';
-            ctx.fillText('.IM', 256, 315);
+            ctx.font = 'bold 54px sans-serif';
+            ctx.fillText('FINANÇAS', 256, 305);
 
             ctx.restore();
             return canvas.toDataURL('image/png');
@@ -985,10 +956,11 @@
             if (icon512) icons.push({ src: icon512, sizes: "512x512", type: "image/png", purpose: "any" });
 
             const manifestObj = {
-                name: "AMOR.IM CERÂMICAS - Financeiro",
-                short_name: "AMOR.IM Finanças",
+                name: "Amor.im Financeiro",
+                short_name: "Amor.im Financeiro",
                 id: financeiroUrl,
                 start_url: financeiroUrl,
+                scope: financeiroUrl,
                 display: "standalone",
                 background_color: "#FEFEF0",
                 theme_color: "#4A3A63",
@@ -1004,23 +976,6 @@
                 document.head.appendChild(manifestLink);
             }
             manifestLink.href = manifestDataUrl;
-
-            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-                navigator.serviceWorker.getRegistrations().then((registrations) => {
-                    registrations.forEach((reg) => {
-                        if (reg.active && reg.active.scriptURL && reg.active.scriptURL.startsWith('blob:')) {
-                            reg.unregister().catch(() => {});
-                        }
-                    });
-                }).catch(() => {});
-
-                const swUrl = new URL('./sw.js', baseUrl).href;
-                fetch(swUrl, { method: 'HEAD' }).then((resp) => {
-                    if (resp.ok) {
-                        navigator.serviceWorker.register(swUrl).catch(() => {});
-                    }
-                }).catch(() => {});
-            }
 
             atualizarEstadoBotaoInstalacao();
         }
@@ -1145,12 +1100,6 @@
             document.getElementById('financePanel').style.display = 'block';
             atualizarPainelFinanceiro();
         }
-
-        window.sairPainel = function() {
-            sessionStorage.removeItem('amorim_finance_logged');
-            document.getElementById('financePanel').style.display = 'none';
-            document.getElementById('loginScreen').style.display = 'flex';
-        };
 
         window.switchFinanceTab = function(tab) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
