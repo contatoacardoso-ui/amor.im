@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -19,6 +20,7 @@
     <!-- Bibliotecas para Câmera e Gráficos -->
     <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 
     <style>
         :root {
@@ -732,10 +734,11 @@
         }
         .section-title {
             font-family: 'Playfair Display', serif;
-            font-size: 1.1rem;
+            font-size: clamp(0.95rem, 3.6vw, 1.05rem);
             color: var(--primary-purple);
             margin-bottom: 12px;
             display: flex; align-items: center; gap: 8px;
+            text-align: left;
         }
 
         .section-accordion-btn {
@@ -743,18 +746,30 @@
             background: var(--white);
             border: 1.5px solid rgba(74, 58, 99, 0.2);
             border-radius: var(--radius);
-            padding: 14px 18px;
+            padding: 13px 16px;
             font-family: 'Playfair Display', serif;
-            font-size: 1.1rem;
+            font-size: clamp(0.93rem, 3.5vw, 1.03rem);
             font-weight: 700;
             color: var(--primary-purple);
+            text-align: left;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
             cursor: pointer;
             margin-bottom: 12px;
             box-shadow: var(--shadow);
             transition: all 0.2s ease;
+        }
+        .section-accordion-btn > span {
+            display: inline-flex;
+            align-items: center;
+            text-align: left;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+            flex: 1;
         }
         .section-accordion-btn:hover {
             border-color: var(--primary-purple);
@@ -836,9 +851,70 @@
             padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.2);
             background: var(--white); font-size: 0.85rem; color: var(--text-dark);
             width: 100%; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, background-color 0.2s;
+            gap: 8px;
         }
-        .select-modern-trigger:hover { border-color: var(--primary-purple); }
+        .select-modern-trigger:hover { border-color: var(--primary-purple); background: #fdfcf4; }
+
+        .catalogo-picker-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+            max-height: 52vh;
+            padding-right: 2px;
+        }
+        .catalogo-picker-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--bg-yellow);
+            border: 1.5px solid rgba(74, 58, 99, 0.12);
+            border-radius: 12px;
+            padding: 10px 12px;
+            cursor: pointer;
+            text-align: left;
+            width: 100%;
+            transition: all 0.18s ease;
+        }
+        .catalogo-picker-item:hover {
+            border-color: var(--accent-purple);
+            background: #f5f2e2;
+            transform: translateY(-1px);
+        }
+        .catalogo-picker-item.selected {
+            border-color: var(--primary-purple);
+            background: #efebf7;
+            box-shadow: 0 4px 12px rgba(74, 58, 99, 0.12);
+        }
+        .catalogo-picker-thumb {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            border: 1px solid rgba(74, 58, 99, 0.12);
+            background-color: var(--bg-yellow);
+        }
+        .catalogo-picker-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .catalogo-picker-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            background: var(--white);
+            border: 1px solid rgba(74, 58, 99, 0.15);
+            padding: 3px 8px;
+            border-radius: 99px;
+            white-space: nowrap;
+        }
 
         .btn-primary {
             background: var(--primary-purple); color: white; border: none; padding: 12px 18px;
@@ -1140,12 +1216,146 @@
             transform: scale(0.97);
         }
 
-        #portfolioPrintContainer { display: none; }
+        .barcode-config-box {
+            background: #f8f6ea;
+            border: 1px solid rgba(74, 58, 99, 0.16);
+            border-left: 4px solid var(--accent-purple);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+        .barcode-products-list {
+            max-height: 270px;
+            overflow-y: auto;
+            border: 1px solid rgba(74, 58, 99, 0.15);
+            border-radius: 12px;
+            background: var(--white);
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .barcode-product-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(74, 58, 99, 0.1);
+            background: var(--bg-yellow);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .barcode-product-item.selected {
+            background: #f1ecf9;
+            border-color: var(--primary-purple);
+        }
+        .barcode-product-item input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--primary-purple);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .barcode-product-thumb {
+            width: 36px;
+            height: 36px;
+            border-radius: 7px;
+            object-fit: contain;
+            background: var(--white);
+            border: 1px solid rgba(74, 58, 99, 0.12);
+            flex-shrink: 0;
+        }
+        .barcode-preview-wrapper {
+            margin-top: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: center;
+            overflow-x: auto;
+            padding: 10px;
+            background: #f5f3e8;
+            border-radius: 12px;
+            border: 1px dashed rgba(74, 58, 99, 0.28);
+        }
+        .barcode-preview-sheet-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            max-width: 100%;
+        }
+        .barcode-preview-sheet-label {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+        }
+        .barcode-sheet {
+            background: #ffffff;
+            box-shadow: 0 4px 16px rgba(45, 36, 56, 0.14);
+            box-sizing: border-box;
+            display: grid;
+            align-content: start;
+            justify-content: start;
+            overflow: hidden;
+        }
+        .barcode-label-cell {
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            padding: 0.8mm 1mm;
+            background: #ffffff;
+        }
+        .barcode-label-cell.with-cut-border {
+            border: 0.25mm dashed rgba(74, 58, 99, 0.35);
+        }
+        .barcode-label-title {
+            font-size: 6.5pt;
+            font-weight: 700;
+            color: #2D2438;
+            line-height: 1.1;
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 0.4mm;
+        }
+        .barcode-label-svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        .barcode-label-price {
+            font-size: 6.5pt;
+            font-weight: 700;
+            color: #4A3A63;
+            line-height: 1.1;
+            margin-top: 0.3mm;
+        }
+
+        #portfolioPrintContainer, #barcodePrintContainer { display: none; }
 
         @media print {
             body { background: white !important; color: #2D2438 !important; }
             .admin-wrapper { display: none !important; }
             #portfolioPrintContainer { display: block !important; width: 100%; }
+            body.printing-labels #portfolioPrintContainer { display: none !important; }
+            body.printing-labels #barcodePrintContainer { display: block !important; width: 100%; margin: 0; padding: 0; }
+            body.printing-labels .barcode-sheet {
+                box-shadow: none !important;
+                page-break-after: always;
+                break-after: page;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            body.printing-labels .barcode-sheet:last-child {
+                page-break-after: avoid;
+                break-after: avoid;
+            }
             @page { size: A4; margin: 10mm 12mm; }
             .pdf-page {
                 page-break-after: always; break-after: page; height: 277mm; max-height: 277mm;
@@ -1390,6 +1600,136 @@
                     </div>
                 </div>
 
+                <button class="section-accordion-btn" onclick="toggleSection('etiquetasBarcodeContent', this)">
+                    <span><i class="fa-solid fa-barcode" style="margin-right: 8px;"></i> Etiquetas (Código de Barras)</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s;"></i>
+                </button>
+                <div id="etiquetasBarcodeContent" class="section-accordion-content">
+                    <div class="section-box" style="margin-bottom: 0;">
+                        <h2 class="section-title"><i class="fa-solid fa-barcode"></i> Gerador de Etiquetas com Código de Barras</h2>
+                        <p class="field-helper" style="margin-bottom: 12px;">
+                            Informe as dimensões que vêm na embalagem da sua folha de etiquetas e selecione as peças. A sequência continua sem repetir entre folhas e só repete se sobrar espaço em branco na última folha.
+                        </p>
+
+                        <div class="barcode-config-box">
+                            <div class="form-group" style="margin-bottom: 10px;">
+                                <label class="form-label">Modelo / Medidas da Embalagem:</label>
+                                <select id="barcodePresetSelect" class="form-select" onchange="aplicarPresetEtiqueta()">
+                                    <option value="custom">Personalizado (informar medidas da embalagem)</option>
+                                    <option value="pimaco_a4351">Pimaco A4351 (38,1 × 21,2 mm • 5 col × 13 lin = 65/folha)</option>
+                                    <option value="pimaco_a4255">Pimaco A4255 (63,5 × 31,0 mm • 3 col × 9 lin = 27/folha)</option>
+                                    <option value="pimaco_a4356">Pimaco A4356 (63,5 × 38,1 mm • 3 col × 7 lin = 21/folha)</option>
+                                    <option value="padrao_50x25">Etiqueta 50 × 25 mm (3 col × 10 lin = 30/folha)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-grid-2" style="margin-bottom: 8px;">
+                                <div class="form-group" style="margin-bottom: 4px;">
+                                    <label class="form-label">Tamanho da Folha:</label>
+                                    <select id="barcodeSheetSize" class="form-select" onchange="atualizarCalculoGradeEtiquetas(true)">
+                                        <option value="A4">A4 (210 × 297 mm)</option>
+                                        <option value="letter">Carta (215,9 × 279,4 mm)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 4px;">
+                                    <label class="form-label">Capacidade da Folha:</label>
+                                    <div id="barcodeCapacidadeBadge" style="padding: 10px 12px; background: var(--white); border: 1.5px solid rgba(74, 58, 99, 0.2); border-radius: 10px; font-size: 0.82rem; font-weight: 700; color: var(--primary-purple);">
+                                        30 etiquetas / folha
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2" style="margin-bottom: 8px;">
+                                <div class="form-group" style="margin-bottom: 4px;">
+                                    <label class="form-label">Largura da Etiqueta (mm):</label>
+                                    <input type="number" id="barcodeLabelWidth" class="form-input" step="0.1" min="15" max="200" value="50" oninput="onAlterarDimensaoEtiqueta(true)">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 4px;">
+                                    <label class="form-label">Altura da Etiqueta (mm):</label>
+                                    <input type="number" id="barcodeLabelHeight" class="form-input" step="0.1" min="10" max="200" value="25" oninput="onAlterarDimensaoEtiqueta(true)">
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2" style="margin-bottom: 8px;">
+                                <div class="form-group" style="margin-bottom: 4px;">
+                                    <label class="form-label">Colunas por Folha:</label>
+                                    <input type="number" id="barcodeCols" class="form-input" step="1" min="1" max="15" value="3" oninput="onAlterarGradeManual()">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 4px;">
+                                    <label class="form-label">Linhas por Folha:</label>
+                                    <input type="number" id="barcodeRows" class="form-input" step="1" min="1" max="40" value="10" oninput="onAlterarGradeManual()">
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2" style="margin-bottom: 8px;">
+                                <div class="form-group" style="margin-bottom: 4px;">
+                                    <label class="form-label">Margem Superior (mm):</label>
+                                    <input type="number" id="barcodeMarginTop" class="form-input" step="0.1" min="0" max="50" value="12" oninput="onAlterarDimensaoEtiqueta(true)">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 4px;">
+                                    <label class="form-label">Margem Esquerda (mm):</label>
+                                    <input type="number" id="barcodeMarginLeft" class="form-input" step="0.1" min="0" max="50" value="10" oninput="onAlterarDimensaoEtiqueta(true)">
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2" style="margin-bottom: 10px;">
+                                <div class="form-group" style="margin-bottom: 4px;">
+                                    <label class="form-label">Espaço Horizontal (mm):</label>
+                                    <input type="number" id="barcodeGapX" class="form-input" step="0.1" min="0" max="30" value="5" oninput="onAlterarDimensaoEtiqueta(true)">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 4px;">
+                                    <label class="form-label">Espaço Vertical (mm):</label>
+                                    <input type="number" id="barcodeGapY" class="form-input" step="0.1" min="0" max="30" value="2" oninput="onAlterarDimensaoEtiqueta(true)">
+                                </div>
+                            </div>
+
+                            <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; font-weight: 600; color: var(--primary-purple);">
+                                <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+                                    <input type="checkbox" id="barcodeShowTitle" checked onchange="atualizarPreviewSeVisivel()" style="accent-color: var(--primary-purple);"> Nome da peça
+                                </label>
+                                <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+                                    <input type="checkbox" id="barcodeShowPrice" checked onchange="atualizarPreviewSeVisivel()" style="accent-color: var(--primary-purple);"> Preço
+                                </label>
+                                <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer;">
+                                    <input type="checkbox" id="barcodeShowCutBorder" onchange="atualizarPreviewSeVisivel()" style="accent-color: var(--primary-purple);"> Borda de corte (papel comum)
+                                </label>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+                            <label class="form-label" style="margin-bottom: 0;">Selecionar Peças para Etiqueta (<span id="barcodeSelectedCount">0</span> selecionada(s)):</label>
+                            <div style="display: flex; gap: 6px;">
+                                <button type="button" class="btn-mini-action" onclick="selecionarTodasPecasEtiqueta(true)">Selecionar Visíveis</button>
+                                <button type="button" class="btn-mini-action" onclick="selecionarTodasPecasEtiqueta(false)">Limpar</button>
+                            </div>
+                        </div>
+
+                        <div class="search-box-wrapper" style="margin-bottom: 8px;">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="inputBuscaEtiquetaPeca" class="search-input" placeholder="Filtrar peças por nome, categoria ou código..." oninput="renderBarcodeProductList()">
+                        </div>
+
+                        <div id="barcodeProductsList" class="barcode-products-list">
+                            <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> Carregando peças...</div>
+                        </div>
+
+                        <div id="barcodeSequenceInfo" style="margin-top: 10px; font-size: 0.78rem; font-weight: 600; color: var(--accent-purple); background: #f8f6ea; border-radius: 8px; padding: 8px 10px;">
+                            Selecione uma ou mais peças para gerar as etiquetas.
+                        </div>
+
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
+                            <button type="button" class="btn-secondary-modern" onclick="gerarPreviewEtiquetas()" style="flex: 1; min-width: 170px;">
+                                <i class="fa-solid fa-eye"></i> Pré-visualizar Folhas
+                            </button>
+                            <button type="button" class="btn-primary" onclick="imprimirEtiquetasCodigoBarras()" style="flex: 1; min-width: 170px; margin-top: 0;">
+                                <i class="fa-solid fa-print"></i> Imprimir Etiquetas
+                            </button>
+                        </div>
+
+                        <div id="barcodePreviewContainer" class="barcode-preview-wrapper" style="display: none;"></div>
+                    </div>
+                </div>
+
             </div>
 
             <div id="tab-encomendas" class="tab-content">
@@ -1526,67 +1866,8 @@
                             </button>
                         </div>
 
-                        <h2 class="section-title"><i class="fa-solid fa-calculator"></i> Calculadora de Venda Presencial</h2>
-                        <div class="form-group">
-                            <label class="form-label">Nome ou Código da Peça / Código de Barras:</label>
-                            <div class="calc-search-wrapper">
-                                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                                    <input type="text" id="inputCodigoPresencial" class="form-input" autocomplete="off" placeholder="Digite qualquer parte do nome ou código (ex: xícara, #AMR-1234)" oninput="filtrarSugestoesPresencial('painel')" onfocus="filtrarSugestoesPresencial('painel')" onkeydown="if(event.key==='Enter') { event.preventDefault(); adicionarItemCalculadoraPresencial('painel'); }" style="flex: 1; min-width: 180px;">
-                                    <button type="button" class="btn-primary" onclick="adicionarItemCalculadoraPresencial('painel')" style="margin-top: 0; width: auto; padding: 0 14px;"><i class="fa-solid fa-plus"></i> Adicionar</button>
-                                    <button type="button" class="btn-primary" onclick="abrirLeitorCamera('painel')" style="margin-top: 0; width: auto; padding: 0 14px; background: var(--accent-purple);"><i class="fa-solid fa-camera"></i> Câmera</button>
-                                </div>
-                                <div id="sugestoesPresencialPainel" class="calc-suggestions-list"></div>
-                            </div>
-                        </div>
-
-                        <div id="cameraScannerWrapper" class="camera-scanner-card">
-                            <div class="camera-scanner-header">
-                                <i class="fa-solid fa-camera-rotate"></i> Leitor de Código de Barras
-                            </div>
-                            <div class="camera-preview-box">
-                                <video id="cameraVideoPainel" class="camera-video-el" autoplay playsinline muted></video>
-                                <div id="reader" style="display: none;"></div>
-                            </div>
-                            <div id="cameraStatusPainel" class="camera-status-msg">Aponte a câmera para o código de barras ou QR code da peça.</div>
-                            <button type="button" class="btn-primary" onclick="fecharLeitorCamera()" style="background: #d9534f; margin: 8px auto 0 auto; width: auto; display: inline-flex; padding: 5px 12px; font-size: 0.76rem;"><i class="fa-solid fa-xmark"></i> Fechar Câmera</button>
-                        </div>
-
-                        <div class="calc-box">
-                            <div style="display: flex; justify-content: space-between; align-items: center;">
-                                <span style="font-size: 0.78rem; font-weight: 700; color: var(--primary-purple);">Itens da Venda Atual:</span>
-                                <button type="button" onclick="limparCalculadoraPresencial('painel')" style="background: none; border: none; color: #d9534f; font-size: 0.74rem; font-weight: 700; cursor: pointer;">Limpar</button>
-                            </div>
-                            <div id="calcItemsPainel" class="calc-items-list">
-                                <div style="text-align: center; padding: 10px; color: var(--accent-purple); font-size: 0.78rem;">Busque pelo nome ou código, ou use a câmera.</div>
-                            </div>
-
-                            <label class="pix-cash-toggle-row" for="chkPixDinheiroPainel">
-                                <span><i class="fa-solid fa-money-bill-wave"></i> Desconto por Pix ou dinheiro (<span id="labelPctPixPainel">5%</span>)</span>
-                                <input type="checkbox" id="chkPixDinheiroPainel" onchange="atualizarResumoCalculadoraPresencial('painel')">
-                            </label>
-
-                            <div class="calc-summary-panel">
-                                <div class="calc-summary-line">
-                                    <span>Subtotal presencial (<span id="labelPctAjustePainel">0%</span>):</span>
-                                    <strong id="calcSubtotalPainel">R$ 0,00</strong>
-                                </div>
-                                <div class="calc-summary-line" style="color: var(--success-text);">
-                                    <span>Desconto Pix / dinheiro:</span>
-                                    <strong id="calcDescontoPainel">- R$ 0,00</strong>
-                                </div>
-                                <div class="calc-summary-total">
-                                    <span>Total a cobrar:</span>
-                                    <span id="calcTotalPainel">R$ 0,00</span>
-                                </div>
-                            </div>
-
-                            <button type="button" class="btn-primary" onclick="confirmarVendaPresencialCalculadora('painel')" style="margin-top: 2px;">
-                                <i class="fa-solid fa-check-double"></i> Confirmar Venda
-                            </button>
-                        </div>
-
                         <!-- LISTA DE LANÇAMENTOS PRESENCIAIS COM EXCLUSÃO -->
-                        <div style="margin-top: 16px; border-top: 1px solid rgba(74, 58, 99, 0.12); padding-top: 14px;">
+                        <div style="margin-top: 6px; padding-top: 4px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
                                 <h3 class="section-title" style="margin-bottom: 0; font-size: 0.98rem;"><i class="fa-solid fa-list-check"></i> Vendas Presenciais Lançadas</h3>
                                 <div style="display: flex; gap: 6px; align-items: center;">
@@ -1814,9 +2095,11 @@
                             <div class="form-grid-2">
                                 <div class="form-group">
                                     <label class="form-label">Vincular Peça do Catálogo (Opcional):</label>
-                                    <select id="selectCatalogoPeca" class="form-select" onchange="preencherDoCatalogo()">
-                                        <option value="">-- Peça avulsa / Manual --</option>
-                                    </select>
+                                    <div class="select-modern-trigger" onclick="abrirSeletorCatalogoPeca()">
+                                        <span id="catalogoPecaDisplay" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">-- Peça avulsa / Manual --</span>
+                                        <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; color: var(--accent-purple); flex-shrink: 0;"></i>
+                                    </div>
+                                    <input type="hidden" id="selectCatalogoPeca" value="">
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Nome da Peça:</label>
@@ -1924,6 +2207,8 @@
     </div>
 
     <div id="portfolioPrintContainer"></div>
+    <div id="barcodePrintContainer"></div>
+    <style id="barcodePrintPageStyle"></style>
 
     <!-- MODAL CALCULADORA RÁPIDA DE VENDA PRESENCIAL (TELA DE LOGIN) -->
     <div class="custom-modal-overlay" id="quickPresencialModal" onclick="if(event.target===this) fecharModalVendaPresencialRapida()">
@@ -2184,6 +2469,24 @@
             </div>
             <p id="modalSelectSubtext" style="font-size: 0.78rem; color: var(--accent-purple); text-align: left;">Clique no item para selecionar.</p>
             <div id="modalSelectList" style="display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-height: 45vh; margin-top: 2px;"></div>
+        </div>
+    </div>
+
+    <!-- MODAL MODERNO DE SELEÇÃO DE PEÇA DO CATÁLOGO PARA PRECIFICAÇÃO -->
+    <div class="custom-modal-overlay" id="catalogoPecaModal" onclick="if(event.target===this) fecharSeletorCatalogoPeca()">
+        <div class="modern-report-modal" style="max-width: 540px;">
+            <div class="modal-header-modern">
+                <h3 class="custom-modal-title" style="margin-bottom: 0;"><i class="fa-solid fa-mug-hot"></i> Selecionar Peça para Precificar</h3>
+                <button type="button" class="modal-close-modern" onclick="fecharSeletorCatalogoPeca()" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p style="font-size: 0.78rem; color: var(--accent-purple); margin-bottom: 10px;">
+                Escolha uma peça já cadastrada no catálogo para vincular à ficha de custo ou selecione o modo avulso/manual.
+            </p>
+            <div class="search-box-wrapper" style="margin-bottom: 10px;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="inputBuscaCatalogoPecaModal" class="search-input" placeholder="Buscar por nome, categoria ou código..." oninput="renderizarListaCatalogoPecaModal()">
+            </div>
+            <div id="catalogoPecaModalList" class="catalogo-picker-list"></div>
         </div>
     </div>
 
@@ -2795,7 +3098,8 @@
             const codeUpper = rawInput.toUpperCase().replace(/^#/, '');
             const exatoPorCodigo = allProducts.find(p => {
                 const pCode = String(p.code || '').toUpperCase().replace(/^#/, '');
-                return pCode === codeUpper || pCode.endsWith(codeUpper);
+                const pId = String(p.id || '').toUpperCase();
+                return (pCode && (pCode === codeUpper || pCode.endsWith(codeUpper))) || (pId && pId === codeUpper);
             });
 
             if (exatoPorCodigo) {
@@ -2981,14 +3285,33 @@
             }
         }
 
+        function processarCodigoLidoCamera(alvo, codigoLido) {
+            const isRapido = alvo === 'rapido';
+            if (navigator.vibrate) {
+                try { navigator.vibrate(80); } catch (e) {}
+            }
+            if (isRapido) fecharLeitorCameraRapido();
+            else fecharLeitorCamera();
+
+            const inputEl = document.getElementById(isRapido ? 'inputCodigoPresencialRapido' : 'inputCodigoPresencial');
+            if (inputEl) inputEl.value = codigoLido;
+            adicionarItemCalculadoraPresencial(alvo);
+        }
+
         async function iniciarCameraComCodigo(alvo) {
             const isRapido = alvo === 'rapido';
             const wrapper = document.getElementById(isRapido ? 'cameraScannerRapidoWrapper' : 'cameraScannerWrapper');
             const videoEl = document.getElementById(isRapido ? 'cameraVideoRapido' : 'cameraVideoPainel');
+            const readerEl = document.getElementById(isRapido ? 'readerQuick' : 'reader');
             const statusEl = document.getElementById(isRapido ? 'cameraStatusRapido' : 'cameraStatusPainel');
 
             pararTodosStreamsCamera();
             if (wrapper) wrapper.style.display = 'block';
+            if (videoEl) videoEl.style.display = 'block';
+            if (readerEl) {
+                readerEl.style.display = 'none';
+                readerEl.innerHTML = '';
+            }
             if (statusEl) statusEl.textContent = 'Solicitando permissão da câmera...';
 
             if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -3000,74 +3323,89 @@
                 return;
             }
 
-            let stream = null;
-            const tentativas = [
-                { video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
-                { video: { facingMode: 'environment' }, audio: false },
-                { video: true, audio: false }
-            ];
-
-            for (const constraints of tentativas) {
-                try {
-                    stream = await navigator.mediaDevices.getUserMedia(constraints);
-                    if (stream) break;
-                } catch (err) {
-                    // tenta próximo constraint
-                }
-            }
-
-            if (!stream) {
-                const msg = 'Não foi possível abrir a câmera. Verifique se a permissão da câmera está permitida nas configurações do navegador.';
-                if (statusEl) statusEl.textContent = msg;
-                mostrarAvisoModal('Erro na Câmera', msg);
-                return;
-            }
-
-            activeCameraStream = stream;
-            if (videoEl) {
-                videoEl.srcObject = stream;
-                try {
-                    await videoEl.play();
-                } catch (e) {}
-            }
-
-            if (statusEl) {
-                statusEl.textContent = 'Câmera ativa! Aponte para o código de barras ou QR code.';
-            }
-
             if ('BarcodeDetector' in window) {
-                try {
-                    const formats = ['ean_13', 'ean_8', 'code_128', 'code_39', 'upc_a', 'upc_e', 'qr_code', 'itf', 'codabar'];
-                    const detector = new window.BarcodeDetector({ formats });
+                let stream = null;
+                const tentativas = [
+                    { video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
+                    { video: { facingMode: 'environment' }, audio: false },
+                    { video: true, audio: false }
+                ];
 
-                    const tick = async () => {
-                        if (!activeCameraStream || !videoEl) return;
-                        if (videoEl.readyState >= 2 && videoEl.videoWidth > 0) {
-                            try {
-                                const barcodes = await detector.detect(videoEl);
-                                if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
-                                    const codigoLido = String(barcodes[0].rawValue).trim();
-                                    if (isRapido) fecharLeitorCameraRapido();
-                                    else fecharLeitorCamera();
+                for (const constraints of tentativas) {
+                    try {
+                        stream = await navigator.mediaDevices.getUserMedia(constraints);
+                        if (stream) break;
+                    } catch (err) {}
+                }
 
-                                    const inputEl = document.getElementById(isRapido ? 'inputCodigoPresencialRapido' : 'inputCodigoPresencial');
-                                    if (inputEl) inputEl.value = codigoLido;
-                                    adicionarItemCalculadoraPresencial(alvo);
-                                    return;
-                                }
-                            } catch (e) {}
-                        }
+                if (stream) {
+                    activeCameraStream = stream;
+                    if (videoEl) {
+                        videoEl.srcObject = stream;
+                        try { await videoEl.play(); } catch (e) {}
+                    }
+                    if (statusEl) statusEl.textContent = 'Câmera ativa! Aponte para o código de barras da peça.';
+
+                    try {
+                        const formats = ['code_128', 'ean_13', 'ean_8', 'code_39', 'upc_a', 'upc_e', 'qr_code', 'itf', 'codabar'];
+                        const detector = new window.BarcodeDetector({ formats });
+                        const tick = async () => {
+                            if (!activeCameraStream || !videoEl) return;
+                            if (videoEl.readyState >= 2 && videoEl.videoWidth > 0) {
+                                try {
+                                    const barcodes = await detector.detect(videoEl);
+                                    if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+                                        processarCodigoLidoCamera(alvo, String(barcodes[0].rawValue).trim());
+                                        return;
+                                    }
+                                } catch (e) {}
+                            }
+                            cameraScanLoopId = requestAnimationFrame(tick);
+                        };
                         cameraScanLoopId = requestAnimationFrame(tick);
-                    };
-                    cameraScanLoopId = requestAnimationFrame(tick);
-                } catch (e) {
-                    if (statusEl) {
-                        statusEl.textContent = 'Câmera aberta. Caso não leia automaticamente, digite o código ou nome da peça ao lado.';
+                        return;
+                    } catch (e) {
+                        pararTodosStreamsCamera();
                     }
                 }
-            } else if (statusEl) {
-                statusEl.textContent = 'Câmera aberta! Se precisar, digite o código ou nome da peça no campo ao lado.';
             }
+
+            // Fallback universal via Html5Qrcode (iPhone / Safari / Firefox)
+            if (typeof Html5Qrcode !== 'undefined' && readerEl) {
+                if (videoEl) videoEl.style.display = 'none';
+                readerEl.style.display = 'block';
+                const readerId = readerEl.id;
+                try {
+                    const formats = typeof Html5QrcodeSupportedFormats !== 'undefined'
+                        ? [
+                            Html5QrcodeSupportedFormats.CODE_128,
+                            Html5QrcodeSupportedFormats.EAN_13,
+                            Html5QrcodeSupportedFormats.EAN_8,
+                            Html5QrcodeSupportedFormats.CODE_39,
+                            Html5QrcodeSupportedFormats.QR_CODE
+                        ]
+                        : undefined;
+                    html5QrCodeFallback = new Html5Qrcode(readerId, formats ? { formatsToSupport: formats, verbose: false } : false);
+                    await html5QrCodeFallback.start(
+                        { facingMode: 'environment' },
+                        { fps: 10, qrbox: { width: 250, height: 130 } },
+                        (decodedText) => {
+                            if (decodedText) {
+                                processarCodigoLidoCamera(alvo, String(decodedText).trim());
+                            }
+                        },
+                        () => {}
+                    );
+                    if (statusEl) statusEl.textContent = 'Câmera ativa! Centralize o código de barras na área marcada.';
+                    return;
+                } catch (err) {
+                    html5QrCodeFallback = null;
+                }
+            }
+
+            const msg = 'Não foi possível iniciar o leitor de código de barras na câmera. Verifique a permissão ou digite o código ao lado.';
+            if (statusEl) statusEl.textContent = msg;
+            mostrarAvisoModal('Erro na Câmera', msg);
         }
 
         window.abrirLeitorCamera = function() {
@@ -3309,6 +3647,7 @@
                 el.style.backgroundColor = val;
             });
             renderAdminProductsList();
+            if (typeof renderBarcodeProductList === "function") renderBarcodeProductList();
         }
 
         window.mascaraMoeda = function(input) {
@@ -3583,6 +3922,7 @@
                 allProducts = data.products ? Object.keys(data.products).map(key => ({ id: key, ...data.products[key] })) : [];
 
                 renderAdminProductsList();
+            if (typeof renderBarcodeProductList === "function") renderBarcodeProductList();
                 preencherSelectCatalogo();
                 atualizarResumoCalculadoraPresencial('rapido');
                 atualizarResumoCalculadoraPresencial('painel');
@@ -4109,11 +4449,113 @@
 
         function preencherSelectCatalogo() {
             const sel = document.getElementById('selectCatalogoPeca');
-            if (!sel) return;
-            const atual = sel.value;
-            sel.innerHTML = '<option value="">-- Peça avulsa / Manual --</option>' +
-                allProducts.map(p => `<option value="${p.id}">${p.title || 'Sem título'} (${p.code || ''})</option>`).join('');
-            sel.value = atual;
+            const disp = document.getElementById('catalogoPecaDisplay');
+            if (sel && sel.value) {
+                const prod = allProducts.find(p => p.id === sel.value);
+                if (prod) {
+                    if (disp) disp.textContent = `${prod.title || 'Sem título'} (${prod.code || 'S/C'})`;
+                } else {
+                    sel.value = '';
+                    if (disp) disp.textContent = '-- Peça avulsa / Manual --';
+                }
+            }
+            const modalEl = document.getElementById('catalogoPecaModal');
+            if (modalEl && modalEl.style.display === 'flex') {
+                renderizarListaCatalogoPecaModal();
+            }
+        }
+
+        window.abrirSeletorCatalogoPeca = function() {
+            const modalEl = document.getElementById('catalogoPecaModal');
+            const buscaEl = document.getElementById('inputBuscaCatalogoPecaModal');
+            if (buscaEl) buscaEl.value = '';
+            renderizarListaCatalogoPecaModal();
+            if (modalEl) modalEl.style.display = 'flex';
+            setTimeout(() => buscaEl?.focus(), 100);
+        }
+
+        window.fecharSeletorCatalogoPeca = function() {
+            const modalEl = document.getElementById('catalogoPecaModal');
+            if (modalEl) modalEl.style.display = 'none';
+        }
+
+        window.renderizarListaCatalogoPecaModal = function() {
+            const listEl = document.getElementById('catalogoPecaModalList');
+            if (!listEl) return;
+
+            const termo = (document.getElementById('inputBuscaCatalogoPecaModal')?.value || '').trim();
+            const selecionadoId = document.getElementById('selectCatalogoPeca')?.value || '';
+            const corInput = document.getElementById('adminPhotoBgColor')?.value;
+            const bgAplicado = (globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
+
+            let html = `
+                <button type="button" class="catalogo-picker-item ${selecionadoId === '' ? 'selected' : ''}" onclick="selecionarCatalogoPecaModal('')">
+                    <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;">
+                        <div class="catalogo-picker-thumb" style="background: var(--white); color: var(--primary-purple); font-size: 1.05rem;">
+                            <i class="fa-solid fa-pen-ruler"></i>
+                        </div>
+                        <div style="min-width: 0; flex: 1;">
+                            <div style="font-weight: 700; font-size: 0.86rem; color: var(--primary-purple);">Peça avulsa / Manual</div>
+                            <div style="font-size: 0.74rem; color: var(--accent-purple);">Preencher o nome manualmente sem vincular ao catálogo</div>
+                        </div>
+                    </div>
+                    <span class="catalogo-picker-badge">Manual</span>
+                </button>
+            `;
+
+            const filtrados = termo ? buscarProdutosPorTermo(termo) : allProducts;
+
+            if (!allProducts.length) {
+                html += `<div style="text-align: center; padding: 14px; font-size: 0.82rem; color: var(--accent-purple);">Nenhuma peça cadastrada no catálogo ainda.</div>`;
+            } else if (!filtrados.length) {
+                html += `<div style="text-align: center; padding: 14px; font-size: 0.82rem; color: var(--accent-purple);">Nenhuma peça encontrada para "${termo}".</div>`;
+            } else {
+                filtrados.forEach(p => {
+                    const isSel = p.id === selecionadoId;
+                    const subText = p.subgroup ? ` > ${p.subgroup}` : '';
+                    const thumbHtml = p.image
+                        ? `<img src="${p.image}" alt="">`
+                        : `<i class="fa-solid fa-mug-hot" style="color: var(--accent-purple);"></i>`;
+                    html += `
+                        <button type="button" class="catalogo-picker-item ${isSel ? 'selected' : ''}" onclick="selecionarCatalogoPecaModal('${p.id}')">
+                            <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;">
+                                <div class="catalogo-picker-thumb" style="background-color: ${bgAplicado};">
+                                    ${thumbHtml}
+                                </div>
+                                <div style="min-width: 0; flex: 1;">
+                                    <div style="font-weight: 700; font-size: 0.86rem; color: var(--primary-purple); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.title || 'Sem título'}</div>
+                                    <div style="font-size: 0.73rem; color: var(--accent-purple);">${p.category || 'Cerâmica'}${subText} • <strong>${p.code || 'S/C'}</strong></div>
+                                </div>
+                            </div>
+                            <span class="catalogo-picker-badge">${p.price || 'R$ 0,00'}</span>
+                        </button>
+                    `;
+                });
+            }
+
+            listEl.innerHTML = html;
+        }
+
+        window.selecionarCatalogoPecaModal = function(productId) {
+            const sel = document.getElementById('selectCatalogoPeca');
+            const disp = document.getElementById('catalogoPecaDisplay');
+            const nomeInput = document.getElementById('pecaNome');
+
+            if (!productId) {
+                if (sel) sel.value = '';
+                if (disp) disp.textContent = '-- Peça avulsa / Manual --';
+                fecharSeletorCatalogoPeca();
+                setTimeout(() => nomeInput?.focus(), 80);
+                return;
+            }
+
+            const prod = allProducts.find(p => p.id === productId);
+            if (prod) {
+                if (sel) sel.value = prod.id;
+                if (disp) disp.textContent = `${prod.title || 'Sem título'} (${prod.code || 'S/C'})`;
+                if (nomeInput && prod.title) nomeInput.value = prod.title;
+            }
+            fecharSeletorCatalogoPeca();
         }
 
         window.preencherDoCatalogo = function() {
@@ -4212,6 +4654,8 @@
                 createdAt: Date.now()
             }).then(() => {
                 document.getElementById('custoPecaForm').reset();
+                document.getElementById('selectCatalogoPeca').value = '';
+                document.getElementById('catalogoPecaDisplay').textContent = '-- Peça avulsa / Manual --';
                 document.getElementById('pecaMargem').value = '50';
                 calcularSimulacaoPeca();
                 mostrarAvisoModal('Salvo', `Ficha de custo de "${nome}" salva!`);
@@ -5108,6 +5552,361 @@
             printContainer.innerHTML = html;
             window.print();
         }
+
+        // ==========================================
+        // GERADOR DE ETIQUETAS COM CÓDIGO DE BARRAS
+        // ==========================================
+        let selectedBarcodeProductIds = new Set();
+        const BARCODE_CONFIG_KEY = 'amorim_barcode_config_v1';
+
+        const BARCODE_PRESETS = {
+            pimaco_a4351: { sheet: 'A4', w: 38.1, h: 21.2, cols: 5, rows: 13, mt: 10.7, ml: 4.7, gx: 2.5, gy: 0 },
+            pimaco_a4255: { sheet: 'A4', w: 63.5, h: 31.0, cols: 3, rows: 9, mt: 9.0, ml: 7.2, gx: 2.5, gy: 0 },
+            pimaco_a4356: { sheet: 'A4', w: 63.5, h: 38.1, cols: 3, rows: 7, mt: 15.1, ml: 7.2, gx: 2.5, gy: 0 },
+            padrao_50x25: { sheet: 'A4', w: 50.0, h: 25.0, cols: 3, rows: 10, mt: 12.0, ml: 10.0, gx: 5.0, gy: 2.0 }
+        };
+
+        function obterDimensoesFolha(sheetType) {
+            return sheetType === 'letter'
+                ? { width: 215.9, height: 279.4, cssSize: 'letter portrait' }
+                : { width: 210.0, height: 297.0, cssSize: 'A4 portrait' };
+        }
+
+        function lerConfigEtiquetas() {
+            const sheet = document.getElementById('barcodeSheetSize')?.value || 'A4';
+            const w = Math.max(15, parseFloat(document.getElementById('barcodeLabelWidth')?.value) || 50);
+            const h = Math.max(10, parseFloat(document.getElementById('barcodeLabelHeight')?.value) || 25);
+            const cols = Math.max(1, parseInt(document.getElementById('barcodeCols')?.value, 10) || 1);
+            const rows = Math.max(1, parseInt(document.getElementById('barcodeRows')?.value, 10) || 1);
+            const mt = Math.max(0, parseFloat(document.getElementById('barcodeMarginTop')?.value) || 0);
+            const ml = Math.max(0, parseFloat(document.getElementById('barcodeMarginLeft')?.value) || 0);
+            const gx = Math.max(0, parseFloat(document.getElementById('barcodeGapX')?.value) || 0);
+            const gy = Math.max(0, parseFloat(document.getElementById('barcodeGapY')?.value) || 0);
+            const showTitle = Boolean(document.getElementById('barcodeShowTitle')?.checked);
+            const showPrice = Boolean(document.getElementById('barcodeShowPrice')?.checked);
+            const showCutBorder = Boolean(document.getElementById('barcodeShowCutBorder')?.checked);
+            return { sheet, w, h, cols, rows, mt, ml, gx, gy, showTitle, showPrice, showCutBorder };
+        }
+
+        function salvarConfigEtiquetasLocal() {
+            try {
+                const cfg = lerConfigEtiquetas();
+                localStorage.setItem(BARCODE_CONFIG_KEY, JSON.stringify({
+                    preset: document.getElementById('barcodePresetSelect')?.value || 'custom',
+                    ...cfg
+                }));
+            } catch (e) {}
+        }
+
+        function carregarConfigEtiquetasLocal() {
+            try {
+                const raw = localStorage.getItem(BARCODE_CONFIG_KEY);
+                if (!raw) {
+                    atualizarCalculoGradeEtiquetas(false);
+                    return;
+                }
+                const cfg = JSON.parse(raw);
+                if (cfg.preset && document.getElementById('barcodePresetSelect')) document.getElementById('barcodePresetSelect').value = cfg.preset;
+                if (cfg.sheet && document.getElementById('barcodeSheetSize')) document.getElementById('barcodeSheetSize').value = cfg.sheet;
+                if (cfg.w != null && document.getElementById('barcodeLabelWidth')) document.getElementById('barcodeLabelWidth').value = cfg.w;
+                if (cfg.h != null && document.getElementById('barcodeLabelHeight')) document.getElementById('barcodeLabelHeight').value = cfg.h;
+                if (cfg.cols != null && document.getElementById('barcodeCols')) document.getElementById('barcodeCols').value = cfg.cols;
+                if (cfg.rows != null && document.getElementById('barcodeRows')) document.getElementById('barcodeRows').value = cfg.rows;
+                if (cfg.mt != null && document.getElementById('barcodeMarginTop')) document.getElementById('barcodeMarginTop').value = cfg.mt;
+                if (cfg.ml != null && document.getElementById('barcodeMarginLeft')) document.getElementById('barcodeMarginLeft').value = cfg.ml;
+                if (cfg.gx != null && document.getElementById('barcodeGapX')) document.getElementById('barcodeGapX').value = cfg.gx;
+                if (cfg.gy != null && document.getElementById('barcodeGapY')) document.getElementById('barcodeGapY').value = cfg.gy;
+                if (typeof cfg.showTitle === 'boolean' && document.getElementById('barcodeShowTitle')) document.getElementById('barcodeShowTitle').checked = cfg.showTitle;
+                if (typeof cfg.showPrice === 'boolean' && document.getElementById('barcodeShowPrice')) document.getElementById('barcodeShowPrice').checked = cfg.showPrice;
+                if (typeof cfg.showCutBorder === 'boolean' && document.getElementById('barcodeShowCutBorder')) document.getElementById('barcodeShowCutBorder').checked = cfg.showCutBorder;
+                atualizarBadgeCapacidadeEtiquetas();
+            } catch (e) {}
+        }
+
+        function atualizarBadgeCapacidadeEtiquetas() {
+            const cfg = lerConfigEtiquetas();
+            const totalPorFolha = cfg.cols * cfg.rows;
+            const badge = document.getElementById('barcodeCapacidadeBadge');
+            if (badge) badge.textContent = `${totalPorFolha} etiqueta(s) / folha (${cfg.cols} × ${cfg.rows})`;
+            atualizarResumoSequenciaEtiquetas();
+        }
+
+        window.aplicarPresetEtiqueta = function() {
+            const key = document.getElementById('barcodePresetSelect')?.value;
+            const p = BARCODE_PRESETS[key];
+            if (!p) return;
+            document.getElementById('barcodeSheetSize').value = p.sheet;
+            document.getElementById('barcodeLabelWidth').value = p.w;
+            document.getElementById('barcodeLabelHeight').value = p.h;
+            document.getElementById('barcodeCols').value = p.cols;
+            document.getElementById('barcodeRows').value = p.rows;
+            document.getElementById('barcodeMarginTop').value = p.mt;
+            document.getElementById('barcodeMarginLeft').value = p.ml;
+            document.getElementById('barcodeGapX').value = p.gx;
+            document.getElementById('barcodeGapY').value = p.gy;
+            atualizarBadgeCapacidadeEtiquetas();
+            salvarConfigEtiquetasLocal();
+            atualizarPreviewSeVisivel();
+        };
+
+        window.atualizarCalculoGradeEtiquetas = function(autoRecalc = true) {
+            const cfg = lerConfigEtiquetas();
+            if (autoRecalc) {
+                const folha = obterDimensoesFolha(cfg.sheet);
+                const availW = Math.max(cfg.w, folha.width - cfg.ml);
+                const availH = Math.max(cfg.h, folha.height - cfg.mt);
+                const cols = Math.max(1, Math.floor((availW + cfg.gx) / (cfg.w + cfg.gx)));
+                const rows = Math.max(1, Math.floor((availH + cfg.gy) / (cfg.h + cfg.gy)));
+                document.getElementById('barcodeCols').value = cols;
+                document.getElementById('barcodeRows').value = rows;
+            }
+            atualizarBadgeCapacidadeEtiquetas();
+            salvarConfigEtiquetasLocal();
+            atualizarPreviewSeVisivel();
+        };
+
+        window.onAlterarDimensaoEtiqueta = function(autoRecalc) {
+            const sel = document.getElementById('barcodePresetSelect');
+            if (sel) sel.value = 'custom';
+            atualizarCalculoGradeEtiquetas(autoRecalc);
+        };
+
+        window.onAlterarGradeManual = function() {
+            const sel = document.getElementById('barcodePresetSelect');
+            if (sel) sel.value = 'custom';
+            atualizarBadgeCapacidadeEtiquetas();
+            salvarConfigEtiquetasLocal();
+            atualizarPreviewSeVisivel();
+        };
+
+        window.atualizarPreviewSeVisivel = function() {
+            const previewEl = document.getElementById('barcodePreviewContainer');
+            if (previewEl && previewEl.style.display !== 'none') {
+                gerarPreviewEtiquetas();
+            }
+        };
+
+        function obterPecasFiltradasEtiqueta() {
+            const termo = (document.getElementById('inputBuscaEtiquetaPeca')?.value || '').trim();
+            if (!termo) return allProducts;
+            return buscarProdutosPorTermo(termo);
+        }
+
+        function obterPecasSelecionadasEtiqueta() {
+            return allProducts.filter(p => selectedBarcodeProductIds.has(p.id));
+        }
+
+        function atualizarResumoSequenciaEtiquetas() {
+            const selected = obterPecasSelecionadasEtiqueta();
+            const countEl = document.getElementById('barcodeSelectedCount');
+            const infoEl = document.getElementById('barcodeSequenceInfo');
+            if (countEl) countEl.textContent = selected.length;
+            if (!infoEl) return;
+
+            if (!selected.length) {
+                infoEl.textContent = 'Selecione uma ou mais peças para gerar as etiquetas.';
+                return;
+            }
+
+            const cfg = lerConfigEtiquetas();
+            const perSheet = Math.max(1, cfg.cols * cfg.rows);
+            const n = selected.length;
+            const totalSlots = Math.ceil(n / perSheet) * perSheet;
+            const totalSheets = totalSlots / perSheet;
+            const repeated = totalSlots - n;
+
+            if (n === 1) {
+                infoEl.textContent = `1 peça selecionada → 1 folha completa com ${perSheet} etiquetas iguais (${selected[0].code || selected[0].id}).`;
+            } else if (repeated === 0) {
+                infoEl.textContent = `${n} peças selecionadas • ${perSheet}/folha → ${totalSheets} folha(s) exata(s), sem repetições.`;
+            } else {
+                infoEl.textContent = `${n} peças selecionadas • ${perSheet}/folha → ${totalSheets} folha(s). Os ${repeated} espaço(s) restante(s) da última folha serão preenchidos repetindo a sequência.`;
+            }
+        }
+
+        window.renderBarcodeProductList = function() {
+            const listEl = document.getElementById('barcodeProductsList');
+            if (!listEl) return;
+
+            const lista = obterPecasFiltradasEtiqueta();
+            if (!lista.length) {
+                listEl.innerHTML = '<div style="text-align: center; padding: 14px; font-size: 0.8rem; color: var(--accent-purple);">Nenhuma peça encontrada.</div>';
+                atualizarResumoSequenciaEtiquetas();
+                return;
+            }
+
+            listEl.innerHTML = lista.map(p => {
+                const checked = selectedBarcodeProductIds.has(p.id);
+                const thumb = p.image || logoUrl || '';
+                const codeDisplay = p.code || p.id;
+                return `
+                    <label class="barcode-product-item ${checked ? 'selected' : ''}" for="chkBarcode_${p.id}">
+                        <input type="checkbox" id="chkBarcode_${p.id}" ${checked ? 'checked' : ''} onchange="togglePecaEtiqueta('${p.id}', this.checked)">
+                        ${thumb ? `<img src="${thumb}" class="barcode-product-thumb" alt="">` : ''}
+                        <div style="flex: 1; min-width: 0;">
+                            <div style="font-size: 0.82rem; font-weight: 700; color: var(--primary-purple); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.title || 'Peça'}</div>
+                            <div style="font-size: 0.72rem; color: var(--accent-purple);">${codeDisplay} • ${p.category || 'Cerâmica'}</div>
+                        </div>
+                        <span style="font-size: 0.78rem; font-weight: 700; color: var(--primary-purple); white-space: nowrap;">${p.price || ''}</span>
+                    </label>
+                `;
+            }).join('');
+
+            atualizarResumoSequenciaEtiquetas();
+        };
+
+        window.togglePecaEtiqueta = function(productId, isChecked) {
+            if (isChecked) selectedBarcodeProductIds.add(productId);
+            else selectedBarcodeProductIds.delete(productId);
+            renderBarcodeProductList();
+            atualizarPreviewSeVisivel();
+        };
+
+        window.selecionarTodasPecasEtiqueta = function(selecionar) {
+            const filtradas = obterPecasFiltradasEtiqueta();
+            filtradas.forEach(p => {
+                if (selecionar) selectedBarcodeProductIds.add(p.id);
+                else selectedBarcodeProductIds.delete(p.id);
+            });
+            renderBarcodeProductList();
+            atualizarPreviewSeVisivel();
+        };
+
+        function construirSequenciaEtiquetas(selected, perSheet) {
+            const n = selected.length;
+            if (!n) return [];
+            const totalSlots = Math.ceil(n / perSheet) * perSheet;
+            const slots = [];
+            for (let i = 0; i < totalSlots; i++) {
+                slots.push(selected[i % n]);
+            }
+            return slots;
+        }
+
+        function gerarHtmlFolhasEtiquetas(containerEl, cfg, selected, isPreview = false) {
+            const folha = obterDimensoesFolha(cfg.sheet);
+            const perSheet = Math.max(1, cfg.cols * cfg.rows);
+            const slots = construirSequenciaEtiquetas(selected, perSheet);
+            const totalSheets = Math.ceil(slots.length / perSheet);
+            const borderClass = cfg.showCutBorder ? 'with-cut-border' : '';
+
+            const svgHeightPx = Math.max(18, Math.round((cfg.h - (cfg.showTitle ? 5 : 0) - (cfg.showPrice ? 5 : 0) - 5) * 2.2));
+            const fontSizePx = Math.max(8, Math.min(11, Math.round(cfg.h * 0.32)));
+
+            let html = '';
+            for (let s = 0; s < totalSheets; s++) {
+                const slice = slots.slice(s * perSheet, (s + 1) * perSheet);
+                const cellsHtml = slice.map((prod, idx) => {
+                    const uid = `bc_${isPreview ? 'prev' : 'prt'}_${s}_${idx}`;
+                    const codeVal = String(prod.code || prod.id || '').trim();
+                    const titleHtml = cfg.showTitle ? `<div class="barcode-label-title">${prod.title || 'Peça'}</div>` : '';
+                    const priceHtml = (cfg.showPrice && prod.price) ? `<div class="barcode-label-price">${prod.price}</div>` : '';
+                    return `
+                        <div class="barcode-label-cell ${borderClass}" style="width: ${cfg.w}mm; height: ${cfg.h}mm;">
+                            ${titleHtml}
+                            <svg id="${uid}" class="barcode-label-svg" data-barcode-val="${codeVal.replace(/"/g, '&quot;')}"></svg>
+                            ${priceHtml}
+                        </div>
+                    `;
+                }).join('');
+
+                const sheetStyle = `width: ${folha.width}mm; height: ${folha.height}mm; padding-top: ${cfg.mt}mm; padding-left: ${cfg.ml}mm; grid-template-columns: repeat(${cfg.cols}, ${cfg.w}mm); grid-auto-rows: ${cfg.h}mm; column-gap: ${cfg.gx}mm; row-gap: ${cfg.gy}mm;`;
+
+                if (isPreview) {
+                    const maxPreviewWidth = Math.min(540, Math.max(260, (containerEl.clientWidth || 340) - 24));
+                    const scale = Math.min(1, maxPreviewWidth / (folha.width * 3.7795));
+                    const scaledW = Math.round(folha.width * 3.7795 * scale);
+                    const scaledH = Math.round(folha.height * 3.7795 * scale);
+                    html += `
+                        <div class="barcode-preview-sheet-wrap">
+                            <div class="barcode-preview-sheet-label">Folha ${s + 1} de ${totalSheets}</div>
+                            <div style="width: ${scaledW}px; height: ${scaledH}px; overflow: hidden;">
+                                <div class="barcode-sheet" style="${sheetStyle} transform: scale(${scale}); transform-origin: top left;">
+                                    ${cellsHtml}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    html += `<div class="barcode-sheet" style="${sheetStyle}">${cellsHtml}</div>`;
+                }
+            }
+
+            containerEl.innerHTML = html;
+
+            if (typeof JsBarcode !== 'undefined') {
+                containerEl.querySelectorAll('svg[data-barcode-val]').forEach(svgEl => {
+                    const val = svgEl.getAttribute('data-barcode-val') || 'AMR';
+                    try {
+                        JsBarcode(svgEl, val, {
+                            format: 'CODE128',
+                            width: 1.4,
+                            height: svgHeightPx,
+                            displayValue: true,
+                            fontSize: fontSizePx,
+                            textMargin: 1,
+                            margin: 0,
+                            background: 'transparent',
+                            lineColor: '#2D2438'
+                        });
+                    } catch (err) {
+                        svgEl.outerHTML = `<div style="font-size:7pt;font-weight:700;">${val}</div>`;
+                    }
+                });
+            }
+        }
+
+        window.gerarPreviewEtiquetas = function() {
+            const selected = obterPecasSelecionadasEtiqueta();
+            if (!selected.length) {
+                mostrarAvisoModal('Nenhuma Peça Selecionada', 'Selecione ao menos uma peça para gerar as etiquetas.');
+                return;
+            }
+            const cfg = lerConfigEtiquetas();
+            salvarConfigEtiquetasLocal();
+            const previewEl = document.getElementById('barcodePreviewContainer');
+            if (!previewEl) return;
+            previewEl.style.display = 'flex';
+            gerarHtmlFolhasEtiquetas(previewEl, cfg, selected, true);
+        };
+
+        window.imprimirEtiquetasCodigoBarras = function() {
+            const selected = obterPecasSelecionadasEtiqueta();
+            if (!selected.length) {
+                mostrarAvisoModal('Nenhuma Peça Selecionada', 'Selecione ao menos uma peça para imprimir as etiquetas.');
+                return;
+            }
+            const cfg = lerConfigEtiquetas();
+            salvarConfigEtiquetasLocal();
+            const folha = obterDimensoesFolha(cfg.sheet);
+            const printContainer = document.getElementById('barcodePrintContainer');
+            const pageStyleEl = document.getElementById('barcodePrintPageStyle');
+            if (!printContainer) return;
+
+            if (pageStyleEl) {
+                pageStyleEl.textContent = `@media print { @page { size: ${folha.cssSize}; margin: 0 !important; } }`;
+            }
+
+            gerarHtmlFolhasEtiquetas(printContainer, cfg, selected, false);
+            document.body.classList.add('printing-labels');
+
+            const limparEstadoImpressao = () => {
+                document.body.classList.remove('printing-labels');
+                if (pageStyleEl) pageStyleEl.textContent = '';
+            };
+
+            window.addEventListener('afterprint', limparEstadoImpressao, { once: true });
+            setTimeout(() => {
+                window.print();
+                setTimeout(limparEstadoImpressao, 1500);
+            }, 120);
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            carregarConfigEtiquetasLocal();
+            renderBarcodeProductList();
+        });
+
     </script>
 </body>
 </html>
