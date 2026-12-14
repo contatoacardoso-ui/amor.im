@@ -968,14 +968,29 @@
                 icons
             };
 
-            const manifestDataUrl = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj));
+            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+            const manifestBlobUrl = URL.createObjectURL(manifestBlob);
+
             let manifestLink = document.querySelector('link[rel="manifest"]');
             if (!manifestLink) {
                 manifestLink = document.createElement('link');
                 manifestLink.rel = 'manifest';
                 document.head.appendChild(manifestLink);
             }
-            manifestLink.href = manifestDataUrl;
+            manifestLink.href = manifestBlobUrl;
+
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                const swCode = `
+                    self.addEventListener('install', (e) => self.skipWaiting());
+                    self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+                    self.addEventListener('fetch', (e) => {
+                        e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+                    });
+                `;
+                const swBlob = new Blob([swCode], { type: "application/javascript" });
+                const swBlobUrl = URL.createObjectURL(swBlob);
+                navigator.serviceWorker.register(swBlobUrl, { scope: './financeiro.html' }).catch(() => {});
+            }
 
             atualizarEstadoBotaoInstalacao();
         }
