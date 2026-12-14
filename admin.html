@@ -262,6 +262,54 @@
             outline: none;
         }
 
+        .didactic-guide-box {
+            background: #f8f6ea;
+            border: 1px solid rgba(74, 58, 99, 0.18);
+            border-left: 4px solid var(--primary-purple);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: var(--text-dark);
+        }
+        .didactic-guide-title {
+            font-weight: 700;
+            color: var(--primary-purple);
+            font-size: 0.86rem;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .didactic-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        @media (min-width: 650px) {
+            .didactic-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .didactic-pill {
+            background: var(--white);
+            border: 1px solid rgba(74, 58, 99, 0.12);
+            border-radius: 8px;
+            padding: 8px 10px;
+        }
+        .didactic-pill strong {
+            color: var(--primary-purple);
+            display: block;
+            margin-bottom: 2px;
+        }
+        .field-helper {
+            font-size: 0.72rem;
+            color: var(--accent-purple);
+            line-height: 1.35;
+        }
+
         .kpi-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -568,7 +616,7 @@
         input:checked + .slider { background-color: var(--primary-purple); }
         input:checked + .slider:before { transform: translateX(22px); }
 
-        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; width: 100%; }
+        .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; width: 100%; }
         .form-label { font-size: 0.8rem; font-weight: 600; color: var(--primary-purple); }
         .form-input, .form-select, .form-textarea {
             padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.2);
@@ -1185,7 +1233,7 @@
                 </div>
             </div>
 
-            <!-- NOVA ABA FINANCEIRO -->
+            <!-- ABA FINANCEIRO -->
             <div id="tab-financeiro" class="tab-content">
                 <h2 style="font-size: 1.15rem; color: var(--primary-purple); margin-bottom: 12px;"><i class="fa-solid fa-wallet"></i> Controle Financeiro</h2>
 
@@ -1270,6 +1318,21 @@
                 </div>
 
                 <div id="fin-sub-lancamentos" class="finance-sub-content">
+                    <div class="didactic-guide-box">
+                        <div class="didactic-guide-title"><i class="fa-solid fa-circle-info"></i> Como funcionam os lançamentos do mês</div>
+                        <div>As <strong>vendas presenciais</strong> e <strong>pedidos online pagos</strong> já entram automaticamente na lista do mês (<code>MM/AAAA</code>). Aqui no formulário você lança apenas o que não vem direto das vendas:</div>
+                        <div class="didactic-grid">
+                            <div class="didactic-pill">
+                                <strong>1. Custos / Despesas (o que sai)</strong>
+                                Materiais e gastos do ateliê: pacotes de argila, queimas de biscoito e esmalte, esmaltes, embalagens, frete, aluguel, luz ou internet. Objetivo: mostrar o gasto real do mês e calcular o lucro líquido.
+                            </div>
+                            <div class="didactic-pill">
+                                <strong>2. Receitas Extras (o que entra fora das vendas)</strong>
+                                Entradas pontuais que não passam pelo fluxo padrão de vendas: workshops, aulas, encomendas sob medida ou ajustes extras. Objetivo: somar ao faturamento do mês.
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="section-box">
                         <h2 class="section-title"><i class="fa-solid fa-plus-circle"></i> Novo Lançamento Financeiro</h2>
                         <form id="lancamentoForm" onsubmit="salvarLancamento(event)">
@@ -1280,10 +1343,12 @@
                                         <option value="custo">Custo / Despesa (Produção / Fixo)</option>
                                         <option value="receita">Receita Extra (Workshop / Outras Entradas)</option>
                                     </select>
+                                    <span id="helperTipo" class="field-helper">Use para registrar gastos com produção ou contas do mês.</span>
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Categoria:</label>
-                                    <select id="lancCategoria" class="form-select"></select>
+                                    <select id="lancCategoria" class="form-select" onchange="atualizarExplicacaoCampo()"></select>
+                                    <span id="helperCategoria" class="field-helper">Agrupa o lançamento nos relatórios para você ver onde o dinheiro atua.</span>
                                 </div>
                             </div>
 
@@ -1291,10 +1356,12 @@
                                 <div class="form-group">
                                     <label class="form-label">Descrição:</label>
                                     <input type="text" id="lancDescricao" class="form-input" required placeholder="Ex: 10kg argila grês / Workshop / Frete">
+                                    <span class="field-helper">Objetivo: identificar o item com clareza na lista do mês (ex.: "10kg argila grês", "Fornada esmalte").</span>
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Valor (R$):</label>
                                     <input type="text" id="lancValor" class="form-input" required placeholder="R$ 0,00" oninput="mascaraMoeda(this)">
+                                    <span class="field-helper">Objetivo: informar o valor total pago ou recebido neste lançamento.</span>
                                 </div>
                             </div>
 
@@ -1302,13 +1369,15 @@
                                 <div class="form-group">
                                     <label class="form-label">Data:</label>
                                     <input type="date" id="lancData" class="form-input" required>
+                                    <span class="field-helper">Objetivo: define em qual mês/ano (<code>MM/AAAA</code>) o lançamento será contado.</span>
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Classificação para Ponto de Equilíbrio:</label>
-                                    <select id="lancClassificacaoPE" class="form-select">
+                                    <select id="lancClassificacaoPE" class="form-select" onchange="atualizarExplicacaoCampo()">
                                         <option value="variavel">Variável (depende da produção/venda)</option>
                                         <option value="fixo">Fixo (aluguel, luz, internet, assinatura)</option>
                                     </select>
+                                    <span id="helperPE" class="field-helper"><strong>Variável:</strong> acompanha o volume de peças feitas/vendidas. <strong>Fixo:</strong> ocorre todo mês mesmo sem venda e define o ponto de equilíbrio.</span>
                                 </div>
                             </div>
 
@@ -1319,7 +1388,7 @@
                     <div class="section-box">
                         <h2 class="section-title"><i class="fa-solid fa-list"></i> Lançamentos do Período Selecionado</h2>
                         <p style="font-size: 0.76rem; color: var(--accent-purple); margin-bottom: 8px;">
-                            As vendas presenciais e pedidos online pagos entram automaticamente aqui no mês correspondente.
+                            Linhas tracejadas (<strong>VENDA AUTO</strong>) vêm automaticamente das vendas presenciais e pedidos online pagos no mês escolhido; linhas contínuas são os lançamentos manuais feitos aqui.
                         </p>
                         <div id="listaLancamentos" class="entry-list">
                             <div style="text-align: center; padding: 16px; color: var(--accent-purple); font-size: 0.85rem;">Carregando lançamentos...</div>
@@ -1328,6 +1397,11 @@
                 </div>
 
                 <div id="fin-sub-custos-peca" class="finance-sub-content">
+                    <div class="didactic-guide-box">
+                        <div class="didactic-guide-title"><i class="fa-solid fa-mug-hot"></i> Para que serve a Ficha de Custo por Peça</div>
+                        <div>Ajuda a descobrir quanto custa produzir <strong>uma única peça</strong> somando argila, queimas e insumos/embalagem, e sugere um preço de venda com a margem de lucro desejada. (Não altera o caixa mensal sozinha; serve para precificar e orientar o catálogo).</div>
+                    </div>
+
                     <div class="section-box">
                         <h2 class="section-title"><i class="fa-solid fa-calculator"></i> Ficha de Custo & Preço Sugerido por Peça</h2>
                         <form id="custoPecaForm" onsubmit="salvarFichaPeca(event)">
@@ -1348,10 +1422,12 @@
                                 <div class="form-group">
                                     <label class="form-label">Argila / Massa (R$):</label>
                                     <input type="text" id="pecaArgila" class="form-input" placeholder="R$ 0,00" oninput="mascaraMoeda(this); calcularSimulacaoPeca()">
+                                    <span class="field-helper">Custo proporcional da massa usada na peça.</span>
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Queimas (Biscoito + Esmalte) (R$):</label>
                                     <input type="text" id="pecaQueima" class="form-input" placeholder="R$ 0,00" oninput="mascaraMoeda(this); calcularSimulacaoPeca()">
+                                    <span class="field-helper">Rateio do custo das fornadas por peça.</span>
                                 </div>
                             </div>
 
@@ -1359,10 +1435,12 @@
                                 <div class="form-group">
                                     <label class="form-label">Esmaltes, Engobes & Embalagem (R$):</label>
                                     <input type="text" id="pecaInsumos" class="form-input" placeholder="R$ 0,00" oninput="mascaraMoeda(this); calcularSimulacaoPeca()">
+                                    <span class="field-helper">Esmaltes, pigmentos, lixas, caixa e proteção de envio.</span>
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Margem de Lucro Desejada (%):</label>
                                     <input type="number" id="pecaMargem" class="form-input" value="50" min="0" max="500" oninput="calcularSimulacaoPeca()">
+                                    <span class="field-helper">Percentual aplicado sobre o custo unitário da peça.</span>
                                 </div>
                             </div>
 
@@ -1823,6 +1901,17 @@
 
         const categoriasReceitaExtra = ['Workshop / Aula', 'Encomenda Sob Medida', 'Outras Receitas'];
         const categoriasCusto = ['Argila / Massa', 'Queima Biscoito / Esmalte', 'Esmaltes / Pigmentos', 'Embalagem / Frete', 'Fixo / Ateliê'];
+
+        const explicacoesCategoria = {
+            'Argila / Massa': 'Pacotes de argila, barbotina ou massa cerâmica comprados para modelagem.',
+            'Queima Biscoito / Esmalte': 'Gastos com fornadas, energia elétrica do forno ou terceirização de queima.',
+            'Esmaltes / Pigmentos': 'Esmaltes, engobes, óxidos, pincéis e matérias-primas de acabamento.',
+            'Embalagem / Frete': 'Caixas, plástico bolha, palha, fitas ou envios não cobrados do cliente.',
+            'Fixo / Ateliê': 'Despesas recorrentes do espaço/operação como aluguel, luz, água, internet ou ferramentas fixas.',
+            'Workshop / Aula': 'Valor recebido por oficinas, aulas de cerâmica ou encontros presenciais/online.',
+            'Encomenda Sob Medida': 'Receitas de projetos especiais ou encomendas fora do fluxo comum.',
+            'Outras Receitas': 'Qualquer outra entrada legítima no mês que não seja venda comum já lançada.'
+        };
 
         function parseMoeda(str) {
             if (!str) return 0;
@@ -2561,12 +2650,47 @@
             if(elFatFin) elFatFin.textContent = `Receitas Extras: ${formatMoeda(totalReceitasExtras)}`;
         }
 
+        window.atualizarExplicacaoCampo = function() {
+            const tipo = document.getElementById('lancTipo')?.value || 'custo';
+            const categoria = document.getElementById('lancCategoria')?.value || '';
+            const classPE = document.getElementById('lancClassificacaoPE')?.value || 'variavel';
+
+            const helperTipo = document.getElementById('helperTipo');
+            const helperCategoria = document.getElementById('helperCategoria');
+            const helperPE = document.getElementById('helperPE');
+
+            if (helperTipo) {
+                helperTipo.textContent = tipo === 'receita'
+                    ? 'Use para entradas extras (workshops, aulas ou encomendas fora do fluxo normal).'
+                    : 'Use para registrar gastos com argila, queimas, insumos, embalagem ou contas do mês.';
+            }
+
+            if (helperCategoria) {
+                helperCategoria.textContent = explicacoesCategoria[categoria] || 'Agrupa o lançamento para facilitar a leitura do mês.';
+            }
+
+            if (helperPE) {
+                if (tipo === 'receita') {
+                    helperPE.innerHTML = 'Em receitas extras, ajuda a identificar se a entrada é pontual (<strong>Variável</strong>) ou recorrente (<strong>Fixo</strong>).';
+                } else if (classPE === 'fixo') {
+                    helperPE.innerHTML = '<strong>Fixo:</strong> custo contínuo do mês (ex.: aluguel, luz, internet). Entra no cálculo do <strong>Ponto de Equilíbrio</strong>.';
+                } else {
+                    helperPE.innerHTML = '<strong>Variável:</strong> acompanha a produção ou venda (ex.: argila, esmalte, embalagem).';
+                }
+            }
+        }
+
         window.atualizarCategoriasLancamento = function() {
             const tipo = document.getElementById('lancTipo')?.value || 'custo';
             const select = document.getElementById('lancCategoria');
+            const classPE = document.getElementById('lancClassificacaoPE');
             if (!select) return;
             const lista = tipo === 'receita' ? categoriasReceitaExtra : categoriasCusto;
             select.innerHTML = lista.map(c => `<option value="${c}">${c}</option>`).join('');
+            if (classPE && tipo === 'receita') {
+                classPE.value = 'variavel';
+            }
+            atualizarExplicacaoCampo();
         }
 
         window.salvarLancamento = function(e) {
