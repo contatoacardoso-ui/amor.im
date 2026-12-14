@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4A3A63">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="AMOR.IM Financeiro">
+    <title>AMOR.IM CERÂMICAS - Financeiro</title>
+
+    <link rel="icon" type="image/png" href="https://amorimceramicas-default-rtdb.firebaseio.com/amorim/logo.png">
+    <link rel="apple-touch-icon" href="https://amorimceramicas-default-rtdb.firebaseio.com/amorim/logo.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bg-yellow: #FEFEF0;
+            --primary-purple: #4A3A63;
+            --accent-purple: #6B548E;
+            --text-dark: #2D2438;
+            --white: #FFFFFF;
+            --shadow: 0 8px 24px rgba(74, 58, 99, 0.08);
+            --radius: 16px;
+            --success-bg: #e2f0d9;
+            --success-text: #274e13;
+            --danger-bg: #f4cccc;
+            --danger-text: #660000;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background-color: var(--bg-yellow);
+            color: var(--text-dark);
+            min-height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            overflow-x: hidden;
+            background-image:
+                linear-gradient(45deg, rgba(240, 235, 210, 0.3) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(240, 235, 210, 0.3) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(240, 235, 210, 0.3) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(240, 235, 210, 0.3) 75%);
+            background-size: 40px 40px;
+            background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+        }
+
+        .finance-wrapper {
+            width: 100%;
+            max-width: 100%;
+            min-height: 100vh;
+            background: var(--bg-yellow);
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        @media (min-width: 900px) {
+            .finance-wrapper {
+                max-width: 900px;
+                margin: 0 auto;
+                border-left: 1px solid rgba(74, 58, 99, 0.1);
+                border-right: 1px solid rgba(74, 58, 99, 0.1);
+            }
+        }
+
+        #loginScreen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            padding: 15vh 24px 24px 24px;
+            text-align: center;
+            background: var(--bg-yellow);
+        }
+
+        .login-content-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-width: 380px;
+            width: 100%;
+            gap: 16px;
+        }
+
+        .login-logo {
+            max-width: 140px;
+            height: auto;
+            border-radius: 12px;
+            object-fit: contain;
+            background: transparent;
+            box-shadow: none;
+            margin-bottom: 4px;
+        }
+
+        .login-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            color: var(--primary-purple);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .login-sub {
+            font-size: 0.95rem;
+            color: var(--accent-purple);
+            font-weight: 500;
+            margin-top: -8px;
+        }
+
+        .remember-password-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--primary-purple);
+            cursor: pointer;
+            user-select: none;
+            padding: 2px 2px;
+        }
+
+        .remember-password-row input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary-purple);
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        #financePanel {
+            display: none;
+            padding: 16px;
+            flex-grow: 1;
+            width: 100%;
+            max-width: 100%;
+            background: var(--bg-yellow);
+        }
+
+        .finance-header {
+            text-align: center;
+            margin-bottom: 18px;
+            border-bottom: 1px solid rgba(74, 58, 99, 0.1);
+            padding-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .header-logo {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            background: transparent;
+        }
+
+        .header-text-box {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .finance-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            color: var(--primary-purple);
+            white-space: nowrap;
+        }
+
+        .finance-subtitle {
+            font-size: 0.78rem;
+            color: var(--accent-purple);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .period-bar {
+            background: var(--white);
+            border: 1px solid rgba(74, 58, 99, 0.14);
+            border-radius: var(--radius);
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .period-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .period-select {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(74, 58, 99, 0.25);
+            background: var(--bg-yellow);
+            color: var(--primary-purple);
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .finance-nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(74, 58, 99, 0.1);
+            margin-bottom: 18px;
+            padding-bottom: 8px;
+            gap: 8px;
+        }
+
+        .finance-tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            width: 100%;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 8px 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--accent-purple);
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-purple);
+            color: var(--white);
+        }
+
+        .tab-content { display: none; width: 100%; }
+        .tab-content.active { display: block; }
+
+        .section-box {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(74, 58, 99, 0.1);
+            width: 100%;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--primary-purple);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 600px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 820px) {
+            .kpi-grid-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .kpi-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 14px;
+            border: 1px solid rgba(74, 58, 99, 0.12);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .kpi-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-purple);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .kpi-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+        }
+
+        .kpi-sub {
+            font-size: 0.74rem;
+            color: var(--text-dark);
+            opacity: 0.8;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 12px;
+            background: #ece8d5;
+            border-radius: 99px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-purple);
+            border-radius: 99px;
+            transition: width 0.35s ease;
+        }
+
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 600px) {
+            .form-grid-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+            width: 100%;
+        }
+
+        .form-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-purple);
+        }
+
+        .form-input, .form-select, .form-textarea {
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(74, 58, 99, 0.2);
+            background: var(--white);
+            font-size: 0.88rem;
+            outline: none;
+            color: var(--text-dark);
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--primary-purple);
+        }
+
+        .btn-primary {
+            background: var(--primary-purple);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 6px;
+            -webkit-appearance: none;
+            transition: opacity 0.2s;
+        }
+
+        .btn-primary:hover { opacity: 0.9; }
+
+        .btn-secondary {
+            background: var(--accent-purple);
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-secondary:hover { opacity: 0.9; }
+
+        .entry-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 380px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+
+        .entry-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-yellow);
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.83rem;
+            border: 1px solid rgba(74, 58, 99, 0.1);
+            gap: 10px;
+        }
+
+        .entry-main {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            flex-grow: 1;
+        }
+
+        .entry-title {
+            font-weight: 700;
+            color: var(--primary-purple);
+        }
+
+        .entry-meta {
+            font-size: 0.74rem;
+            color: var(--accent-purple);
+        }
+
+        .entry-badge {
+            font-size: 0.72rem;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-weight: 700;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .badge-receita {
+            background: var(--success-bg);
+            color: var(--success-text);
+        }
+
+        .badge-custo {
+            background: var(--danger-bg);
+            color: var(--danger-text);
+        }
+
+        .entry-amount {
+            font-weight: 700;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .amount-receita { color: var(--success-text); }
+        .amount-custo { color: var(--danger-text); }
+
+        .delete-btn {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 4px;
+            color: #d9534f;
+        }
+
+        .custom-modal-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(45, 36, 56, 0.65);
+            backdrop-filter: blur(5px);
+            z-index: 1100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .custom-modal-card {
+            background: var(--bg-yellow);
+            width: 100%;
+            max-width: 420px;
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            border: 1px solid rgba(74, 58, 99, 0.15);
+        }
+
+        .custom-modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--primary-purple);
+            font-weight: 700;
+        }
+
+        .custom-modal-msg {
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        .install-footer {
+            margin-top: auto;
+            padding-top: 24px;
+            padding-bottom: 14px;
+            text-align: center;
+        }
+
+        .btn-install-discreto {
+            background: var(--white);
+            border: 1px solid rgba(74, 58, 99, 0.25);
+            color: var(--primary-purple);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: var(--shadow);
+            transition: all 0.2s;
+        }
+
+        .btn-install-discreto:hover {
+            background: var(--primary-purple);
+            color: var(--white);
+            border-color: var(--primary-purple);
+        }
+
+        .btn-install-discreto:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="finance-wrapper">
+        <div id="loginScreen">
+            <div class="login-content-box">
+                <img id="loginLogoImg" src="" class="login-logo" alt="Logo" style="display: none;">
+                <h1 class="login-title">AMOR.IM CERÂMICAS</h1>
+                <p class="login-sub">Gestão Financeira Restrita</p>
+                <div style="max-width: 280px; width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+                    <input type="password" id="inputSenha" class="form-input" placeholder="Digite a senha de acesso" onkeydown="if(event.key === 'Enter') verificarSenha()">
+                    <label class="remember-password-row" for="checkboxLembrarSenha">
+                        <input type="checkbox" id="checkboxLembrarSenha">
+                        <span>Lembrar senha</span>
+                    </label>
+                    <button class="btn-primary" onclick="verificarSenha()">Entrar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="financePanel">
+            <div class="finance-header">
+                <div class="header-brand">
+                    <img id="headerLogoImg" src="" class="header-logo" alt="Logo" style="display: none;">
+                    <div class="header-text-box">
+                        <h1 class="finance-title">AMOR.IM CERÂMICAS</h1>
+                        <p class="finance-subtitle">Controle Financeiro & Ponto de Equilíbrio</p>
+                    </div>
+                </div>
+                <button type="button" class="btn-secondary" onclick="sairPainel()" title="Sair">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+
+            <div class="period-bar">
+                <div>
+                    <div style="font-size: 0.75rem; font-weight: 700; color: var(--accent-purple); text-transform: uppercase;">Período de Análise</div>
+                    <div id="periodoLabel" style="font-size: 0.95rem; font-weight: 700; color: var(--primary-purple);">Carregando...</div>
+                </div>
+                <div class="period-controls">
+                    <select id="selectMes" class="period-select" onchange="atualizarPainelFinanceiro()">
+                        <option value="01">Janeiro</option>
+                        <option value="02">Fevereiro</option>
+                        <option value="03">Março</option>
+                        <option value="04">Abril</option>
+                        <option value="05">Maio</option>
+                        <option value="06">Junho</option>
+                        <option value="07">Julho</option>
+                        <option value="08">Agosto</option>
+                        <option value="09">Setembro</option>
+                        <option value="10">Outubro</option>
+                        <option value="11">Novembro</option>
+                        <option value="12">Dezembro</option>
+                    </select>
+                    <select id="selectAno" class="period-select" onchange="atualizarPainelFinanceiro()">
+                        <option value="2025">2025</option>
+                        <option value="2026" selected>2026</option>
+                        <option value="2027">2027</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="finance-nav-bar">
+                <div class="finance-tabs">
+                    <button class="tab-btn active" onclick="switchFinanceTab('resumo')"><i class="fa-solid fa-scale-balanced"></i> Resumo & Equilíbrio</button>
+                    <button class="tab-btn" onclick="switchFinanceTab('lancamentos')"><i class="fa-solid fa-receipt"></i> Lançamentos</button>
+                    <button class="tab-btn" onclick="switchFinanceTab('custos-peca')"><i class="fa-solid fa-mug-hot"></i> Custos por Peça</button>
+                </div>
+            </div>
+
+            <div id="tab-resumo" class="tab-content active">
+                <div class="kpi-grid kpi-grid-4">
+                    <div class="kpi-card">
+                        <span class="kpi-label">Receita Mensal</span>
+                        <span id="kpiReceita" class="kpi-value">R$ 0,00</span>
+                        <span id="kpiReceitaDetalhe" class="kpi-sub">Lançamentos + Vendas</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Custos & Despesas</span>
+                        <span id="kpiCustos" class="kpi-value">R$ 0,00</span>
+                        <span id="kpiCustosDetalhe" class="kpi-sub">Produção + Fixos</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Lucro Líquido</span>
+                        <span id="kpiLucro" class="kpi-value">R$ 0,00</span>
+                        <span id="kpiMargem" class="kpi-sub">Margem: 0,0%</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Ponto de Equilíbrio</span>
+                        <span id="kpiPEValor" class="kpi-value">R$ 0,00</span>
+                        <span id="kpiPEUnidades" class="kpi-sub">~0 peças no ticket médio</span>
+                    </div>
+                </div>
+
+                <div class="section-box">
+                    <h2 class="section-title"><i class="fa-solid fa-bullseye"></i> Progresso do Ponto de Equilíbrio Mensal</h2>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; color: var(--primary-purple);">
+                        <span id="peStatusTexto">Calculando...</span>
+                        <span id="pePercentualTexto">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div id="peProgressBar" class="progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <p id="peExplicacao" style="font-size: 0.78rem; color: var(--accent-purple); margin-top: 6px;">
+                        O ponto de equilíbrio indica quanto você precisa faturar no mês para cobrir todos os custos e despesas sem prejuízo.
+                    </p>
+                </div>
+
+                <div class="section-box">
+                    <h2 class="section-title"><i class="fa-solid fa-chart-column"></i> Comparativo Mensal (Receita vs. Custos vs. Lucro)</h2>
+                    <div style="height: 240px; width: 100%;">
+                        <canvas id="financeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-lancamentos" class="tab-content">
+                <div class="section-box">
+                    <h2 class="section-title"><i class="fa-solid fa-plus-circle"></i> Novo Lançamento Financeiro</h2>
+                    <form id="lancamentoForm" onsubmit="salvarLancamento(event)">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Tipo:</label>
+                                <select id="lancTipo" class="form-select" onchange="atualizarCategoriasLancamento()">
+                                    <option value="receita">Receita (Venda / Entrada)</option>
+                                    <option value="custo">Custo / Despesa (Produção / Fixo)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Categoria:</label>
+                                <select id="lancCategoria" class="form-select"></select>
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Descrição:</label>
+                                <input type="text" id="lancDescricao" class="form-input" required placeholder="Ex: 10kg argila grês / Feira de domingo">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Valor (R$):</label>
+                                <input type="text" id="lancValor" class="form-input" required placeholder="R$ 0,00" oninput="mascaraMoeda(this)">
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Data:</label>
+                                <input type="date" id="lancData" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Classificação para Ponto de Equilíbrio:</label>
+                                <select id="lancClassificacaoPE" class="form-select">
+                                    <option value="variavel">Variável (depende da produção/venda)</option>
+                                    <option value="fixo">Fixo (aluguel, luz, internet, assinatura)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary"><i class="fa-solid fa-check"></i> Salvar Lançamento</button>
+                    </form>
+                </div>
+
+                <div class="section-box">
+                    <h2 class="section-title"><i class="fa-solid fa-list"></i> Lançamentos do Período Selecionado</h2>
+                    <div id="listaLancamentos" class="entry-list">
+                        <div style="text-align: center; padding: 16px; color: var(--accent-purple); font-size: 0.85rem;">Carregando lançamentos...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-custos-peca" class="tab-content">
+                <div class="section-box">
+                    <h2 class="section-title"><i class="fa-solid fa-calculator"></i> Ficha de Custo & Preço Sugerido por Peça</h2>
+                    <form id="custoPecaForm" onsubmit="salvarFichaPeca(event)">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Vincular Peça do Catálogo (Opcional):</label>
+                                <select id="selectCatalogoPeca" class="form-select" onchange="preencherDoCatalogo()">
+                                    <option value="">-- Peça avulsa / Manual --</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Nome da Peça:</label>
+                                <input type="text" id="pecaNome" class="form-input" required placeholder="Ex: Caneca Orgânica 300ml">
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Argila / Massa (R$):</label>
+                                <input type="text" id="pecaArgila" class="form-input" placeholder="R$ 0,00" oninput="mascaraMoeda(this); calcularSimulacaoPeca()">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Queimas (Biscoito + Esmalte) (R$):</label>
+                                <input type="text" id="pecaQueima" class="form-input" placeholder="R$ 0,00" oninput="mascaraMoeda(this); calcularSimulacaoPeca()">
+                            </div>
+                        </div>
+
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Esmaltes, Engobes & Embalagem (R$):</label>
+                                <input type="text" id="pecaInsumos" class="form-input" placeholder="R$ 0,00" oninput="mascaraMoeda(this); calcularSimulacaoPeca()">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Margem de Lucro Desejada (%):</label>
+                                <input type="number" id="pecaMargem" class="form-input" value="50" min="0" max="500" oninput="calcularSimulacaoPeca()">
+                            </div>
+                        </div>
+
+                        <div id="simuladorBox" style="background: var(--bg-yellow); padding: 12px; border-radius: 10px; border: 1px solid rgba(74,58,99,0.12); margin-bottom: 10px; font-size: 0.84rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                                <span>Custo Unitário Total:</span>
+                                <strong id="simCustoTotal" style="color: var(--primary-purple);">R$ 0,00</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>Preço de Venda Sugerido:</span>
+                                <strong id="simPrecoSugerido" style="color: var(--success-text);">R$ 0,00</strong>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Salvar Ficha de Custo</button>
+                    </form>
+                </div>
+
+                <div class="section-box">
+                    <h2 class="section-title"><i class="fa-solid fa-mug-saucer"></i> Fichas de Custo Salvas</h2>
+                    <div id="listaFichasPeca" class="entry-list">
+                        <div style="text-align: center; padding: 16px; color: var(--accent-purple); font-size: 0.85rem;">Nenhuma ficha salva ainda.</div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="install-footer" id="installFooter">
+                <button type="button" class="btn-install-discreto" id="btnInstalarApp" onclick="acaoBotaoInstalar()">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Instalar aplicativo na tela inicial
+                </button>
+            </footer>
+        </div>
+    </div>
+
+    <div class="custom-modal-overlay" id="installInstructionsModal" onclick="if(event.target===this) fecharModalInstalacao()">
+        <div class="custom-modal-card" style="text-align: left;">
+            <h3 class="custom-modal-title" style="text-align: center;"><i class="fa-solid fa-mobile-screen-button"></i> Instalar no Dispositivo</h3>
+            <div class="custom-modal-msg" id="textoModalInstalacao">
+                Para instalar este aplicativo na tela inicial do celular:
+                <ol style="padding-left: 18px; margin-top: 8px; line-height: 1.5;">
+                    <li>Abra esta página em um link <strong>HTTPS</strong> (ex: GitHub Pages).</li>
+                    <li>Toque no menu do navegador (<strong>⋮</strong> no Chrome ou <strong>Compartilhar</strong> no Safari).</li>
+                    <li>Selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela de início"</strong>.</li>
+                </ol>
+            </div>
+            <button class="btn-primary" onclick="fecharModalInstalacao()" style="margin-top: 6px;">Entendi</button>
+        </div>
+    </div>
+
+    <div class="custom-modal-overlay" id="customAlertModal" onclick="if(event.target===this) this.style.display='none'">
+        <div class="custom-modal-card">
+            <h3 class="custom-modal-title" id="alertModalTitle">Aviso</h3>
+            <p class="custom-modal-msg" id="alertModalMsg">Mensagem</p>
+            <button class="btn-primary" onclick="document.getElementById('customAlertModal').style.display='none'">OK</button>
+        </div>
+    </div>
+
+    <script>
+        const SAVED_PASSWORD_KEY = 'amorim_admin_saved_pass';
+        const REMEMBER_PASSWORD_KEY = 'amorim_admin_remember_pass';
+        let eventoInstalacaoPendente = null;
+
+        function carregarSenhaSalva() {
+            const senhaInput = document.getElementById('inputSenha');
+            const rememberCheckbox = document.getElementById('checkboxLembrarSenha');
+            if (!senhaInput || !rememberCheckbox) return;
+            const lembrarAtivo = localStorage.getItem(REMEMBER_PASSWORD_KEY) === 'true';
+            const senhaSalva = localStorage.getItem(SAVED_PASSWORD_KEY) || '';
+            rememberCheckbox.checked = lembrarAtivo;
+            if (lembrarAtivo && senhaSalva) senhaInput.value = senhaSalva;
+        }
+        carregarSenhaSalva();
+
+        function jaEstaInstalado() {
+            return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+        }
+
+        function atualizarEstadoBotaoInstalacao() {
+            const footer = document.getElementById('installFooter');
+            if (!footer) return;
+            footer.style.display = jaEstaInstalado() ? 'none' : 'block';
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            eventoInstalacaoPendente = e;
+            atualizarEstadoBotaoInstalacao();
+        });
+
+        window.addEventListener('appinstalled', () => {
+            eventoInstalacaoPendente = null;
+            atualizarEstadoBotaoInstalacao();
+        });
+
+        window.acaoBotaoInstalar = async function() {
+            if (jaEstaInstalado()) {
+                atualizarEstadoBotaoInstalacao();
+                return;
+            }
+
+            if (eventoInstalacaoPendente) {
+                const promptEvent = eventoInstalacaoPendente;
+                eventoInstalacaoPendente = null;
+                promptEvent.prompt();
+                const escolha = await promptEvent.userChoice;
+                if (escolha && escolha.outcome === 'accepted') {
+                    atualizarEstadoBotaoInstalacao();
+                }
+                return;
+            }
+
+            const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+            const modalBody = document.getElementById('textoModalInstalacao');
+            if (isIos) {
+                modalBody.innerHTML = `
+                    No iPhone/iPad (Safari):
+                    <ol style="padding-left: 18px; margin-top: 8px; line-height: 1.5;">
+                        <li>Certifique-se de abrir a página em <strong>HTTPS</strong>.</li>
+                        <li>Toque no ícone de <strong>Compartilhar</strong> (quadrado com seta para cima).</li>
+                        <li>Role e toque em <strong>"Adicionar à Tela de Início"</strong>.</li>
+                    </ol>
+                `;
+            } else {
+                modalBody.innerHTML = `
+                    Para instalar este PWA no Android/Chrome:
+                    <ol style="padding-left: 18px; margin-top: 8px; line-height: 1.5;">
+                        <li>A página precisa estar hospedada em <strong>HTTPS</strong> (ex.: GitHub Pages), não apenas <code>file://</code>.</li>
+                        <li>Se um arquivo <code>manifest.webmanifest</code> e <code>sw.js</code> estiverem na mesma pasta, o Chrome libera o prompt nativo automaticamente.</li>
+                        <li>Ou toque no menu <strong>⋮</strong> do navegador e escolha <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</li>
+                    </ol>
+                `;
+            }
+            document.getElementById('installInstructionsModal').style.display = 'flex';
+        };
+
+        window.fecharModalInstalacao = function() {
+            document.getElementById('installInstructionsModal').style.display = 'none';
+        };
+
+        function gerarIconePngApp(tamanho) {
+            const canvas = document.createElement('canvas');
+            canvas.width = tamanho;
+            canvas.height = tamanho;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return '';
+
+            const s = tamanho / 512;
+            ctx.save();
+            ctx.scale(s, s);
+
+            const r = 96;
+            ctx.beginPath();
+            ctx.moveTo(r, 0);
+            ctx.lineTo(512 - r, 0);
+            ctx.quadraticCurveTo(512, 0, 512, r);
+            ctx.lineTo(512, 512 - r);
+            ctx.quadraticCurveTo(512, 512, 512 - r, 512);
+            ctx.lineTo(r, 512);
+            ctx.quadraticCurveTo(0, 512, 0, 512 - r);
+            ctx.lineTo(0, r);
+            ctx.quadraticCurveTo(0, 0, r, 0);
+            ctx.closePath();
+            ctx.fillStyle = '#4A3A63';
+            ctx.fill();
+
+            ctx.lineWidth = 14;
+            ctx.strokeStyle = '#FEFEF0';
+            ctx.stroke();
+
+            ctx.fillStyle = '#FEFEF0';
+            ctx.font = 'bold 124px Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('AMOR', 256, 218);
+
+            ctx.fillStyle = '#E2A679';
+            ctx.font = 'bold 64px sans-serif';
+            ctx.fillText('.IM', 256, 315);
+
+            ctx.restore();
+            return canvas.toDataURL('image/png');
+        }
+
+        function configurarPWA() {
+            if (window.location.protocol === 'file:') {
+                atualizarEstadoBotaoInstalacao();
+                return;
+            }
+
+            const icon192 = gerarIconePngApp(192);
+            const icon512 = gerarIconePngApp(512);
+            const baseUrl = window.location.href.split('#')[0].split('?')[0];
+            const financeiroUrl = new URL('./financeiro.html', baseUrl).href;
+
+            const icons = [];
+            if (icon192) icons.push({ src: icon192, sizes: "192x192", type: "image/png", purpose: "any" });
+            if (icon512) icons.push({ src: icon512, sizes: "512x512", type: "image/png", purpose: "any" });
+
+            const manifestObj = {
+                name: "AMOR.IM CERÂMICAS - Financeiro",
+                short_name: "AMOR.IM Finanças",
+                id: financeiroUrl,
+                start_url: financeiroUrl,
+                display: "standalone",
+                background_color: "#FEFEF0",
+                theme_color: "#4A3A63",
+                orientation: "portrait",
+                icons
+            };
+
+            const manifestDataUrl = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj));
+            let manifestLink = document.querySelector('link[rel="manifest"]');
+            if (!manifestLink) {
+                manifestLink = document.createElement('link');
+                manifestLink.rel = 'manifest';
+                document.head.appendChild(manifestLink);
+            }
+            manifestLink.href = manifestDataUrl;
+
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                navigator.serviceWorker.getRegistrations().then((registrations) => {
+                    registrations.forEach((reg) => {
+                        if (reg.active && reg.active.scriptURL && reg.active.scriptURL.startsWith('blob:')) {
+                            reg.unregister().catch(() => {});
+                        }
+                    });
+                }).catch(() => {});
+
+                const swUrl = new URL('./sw.js', baseUrl).href;
+                fetch(swUrl, { method: 'HEAD' }).then((resp) => {
+                    if (resp.ok) {
+                        navigator.serviceWorker.register(swUrl).catch(() => {});
+                    }
+                }).catch(() => {});
+            }
+
+            atualizarEstadoBotaoInstalacao();
+        }
+
+        configurarPWA();
+
+        window.mostrarAvisoModal = function(titulo, msg) {
+            document.getElementById('alertModalTitle').textContent = titulo;
+            document.getElementById('alertModalMsg').textContent = msg;
+            document.getElementById('customAlertModal').style.display = 'flex';
+        };
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, onValue, push, set, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC-9EgZW2PsJ3A1lwghkx8x5tjC6kd1dJg",
+            authDomain: "amorimceramicas.firebaseapp.com",
+            databaseURL: "https://amorimceramicas-default-rtdb.firebaseio.com",
+            projectId: "amorimceramicas",
+            storageBucket: "amorimceramicas.firebasestorage.app",
+            messagingSenderId: "805924176382",
+            appId: "1:805924176382:web:f9766ef6c7c43561f940af",
+            measurementId: "G-8XQB9YEBRM"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        let lancamentosObj = {};
+        let fichasObj = {};
+        let ordersObj = {};
+        let presencialObj = {};
+        let catalogProducts = [];
+        let chartInstance = null;
+
+        const categoriasReceita = ['Venda Online', 'Venda Presencial', 'Encomenda Sob Medida', 'Workshop / Aula', 'Outras Receitas'];
+        const categoriasCusto = ['Argila / Massa', 'Queima Biscoito / Esmalte', 'Esmaltes / Pigmentos', 'Embalagem / Frete', 'Fixo / Ateliê'];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const hoje = new Date();
+            document.getElementById('selectMes').value = String(hoje.getMonth() + 1).padStart(2, '0');
+            document.getElementById('selectAno').value = String(hoje.getFullYear());
+            document.getElementById('lancData').value = hoje.toISOString().split('T')[0];
+
+            atualizarCategoriasLancamento();
+
+            const cachedLogo = localStorage.getItem('amorim_logo_cache') || 'https://amorimceramicas-default-rtdb.firebaseio.com/amorim/logo.png';
+            aplicarLogo(cachedLogo);
+
+            if (sessionStorage.getItem('amorim_finance_logged') === 'true') {
+                abrirPainel();
+            }
+
+            onValue(ref(db, 'amorim/logo'), (snap) => {
+                if (snap.val()) {
+                    localStorage.setItem('amorim_logo_cache', snap.val());
+                    aplicarLogo(snap.val());
+                }
+            });
+
+            onValue(ref(db, 'amorim/financeiro/lancamentos'), (snap) => {
+                lancamentosObj = snap.val() || {};
+                atualizarPainelFinanceiro();
+            });
+
+            onValue(ref(db, 'amorim/financeiro/pecas_custo'), (snap) => {
+                fichasObj = snap.val() || {};
+                renderizarFichas();
+            });
+
+            onValue(ref(db, 'amorim/products'), (snap) => {
+                const val = snap.val() || {};
+                catalogProducts = Object.keys(val).map(id => ({ id, ...val[id] }));
+                preencherSelectCatalogo();
+            });
+
+            onValue(ref(db, 'amorim/orders'), (snap) => {
+                ordersObj = snap.val() || {};
+                atualizarPainelFinanceiro();
+            });
+
+            onValue(ref(db, 'amorim/presencial_sales'), (snap) => {
+                presencialObj = snap.val() || {};
+                atualizarPainelFinanceiro();
+            });
+        });
+
+        function aplicarLogo(url) {
+            ['loginLogoImg', 'headerLogoImg'].forEach(id => {
+                const img = document.getElementById(id);
+                if (img && url) {
+                    img.src = url;
+                    img.style.display = 'inline-block';
+                }
+            });
+        }
+
+        window.verificarSenha = function() {
+            const senha = document.getElementById('inputSenha').value;
+            const lembrar = document.getElementById('checkboxLembrarSenha').checked;
+
+            if (senha === 'panqueca8589') {
+                if (lembrar) {
+                    localStorage.setItem(REMEMBER_PASSWORD_KEY, 'true');
+                    localStorage.setItem(SAVED_PASSWORD_KEY, senha);
+                } else {
+                    localStorage.removeItem(REMEMBER_PASSWORD_KEY);
+                    localStorage.removeItem(SAVED_PASSWORD_KEY);
+                }
+                sessionStorage.setItem('amorim_finance_logged', 'true');
+                abrirPainel();
+            } else {
+                mostrarAvisoModal('Acesso Negado', 'Senha incorreta! Tente novamente.');
+            }
+        };
+
+        function abrirPainel() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('financePanel').style.display = 'block';
+            atualizarPainelFinanceiro();
+        }
+
+        window.sairPainel = function() {
+            sessionStorage.removeItem('amorim_finance_logged');
+            document.getElementById('financePanel').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'flex';
+        };
+
+        window.switchFinanceTab = function(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(`tab-${tab}`).classList.add('active');
+            const idx = { resumo: 0, lancamentos: 1, 'custos-peca': 2 }[tab];
+            document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+            if (tab === 'resumo') atualizarPainelFinanceiro();
+        };
+
+        window.atualizarCategoriasLancamento = function() {
+            const tipo = document.getElementById('lancTipo').value;
+            const select = document.getElementById('lancCategoria');
+            const lista = tipo === 'receita' ? categoriasReceita : categoriasCusto;
+            select.innerHTML = lista.map(c => `<option value="${c}">${c}</option>`).join('');
+        };
+
+        window.mascaraMoeda = function(input) {
+            let valor = input.value.replace(/\D/g, '');
+            if (!valor) { input.value = ''; return; }
+            const numero = (parseInt(valor, 10) / 100).toFixed(2);
+            const partes = numero.split('.');
+            partes[0] = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            input.value = `R$ ${partes[0]},${partes[1]}`;
+        };
+
+        function parseMoeda(str) {
+            if (!str) return 0;
+            if (typeof str === 'number') return str;
+            const limpo = String(str).replace(/R\$/g, '').replace(/\./g, '').replace(',', '.').trim();
+            const num = parseFloat(limpo);
+            return Number.isNaN(num) ? 0 : num;
+        }
+
+        function formatMoeda(num) {
+            return (num || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        window.salvarLancamento = function(e) {
+            e.preventDefault();
+            const tipo = document.getElementById('lancTipo').value;
+            const categoria = document.getElementById('lancCategoria').value;
+            const descricao = document.getElementById('lancDescricao').value.trim();
+            const valor = parseMoeda(document.getElementById('lancValor').value);
+            const dataStr = document.getElementById('lancData').value;
+            const classificacaoPE = document.getElementById('lancClassificacaoPE').value;
+
+            if (!descricao || valor <= 0 || !dataStr) {
+                mostrarAvisoModal('Atenção', 'Preencha descrição, data e um valor maior que zero.');
+                return;
+            }
+
+            const [ano, mes, dia] = dataStr.split('-');
+            const periodo = `${mes}/${ano}`;
+
+            set(push(ref(db, 'amorim/financeiro/lancamentos')), {
+                tipo,
+                categoria,
+                descricao,
+                valor,
+                data: dataStr,
+                dataFormatada: `${dia}/${mes}/${ano}`,
+                periodo,
+                classificacaoPE,
+                createdAt: Date.now()
+            }).then(() => {
+                document.getElementById('lancDescricao').value = '';
+                document.getElementById('lancValor').value = '';
+                document.getElementById('selectMes').value = mes;
+                document.getElementById('selectAno').value = ano;
+                mostrarAvisoModal('Salvo', 'Lançamento registrado no Firebase!');
+            });
+        };
+
+        window.excluirLancamento = function(id) {
+            remove(ref(db, `amorim/financeiro/lancamentos/${id}`)).then(() => {
+                mostrarAvisoModal('Removido', 'Lançamento excluído.');
+            });
+        };
+
+        function obterVendasDoPeriodo(mes, ano) {
+            let totalVendas = 0;
+            let totalUnidades = 0;
+
+            Object.values(ordersObj).forEach(o => {
+                const s = (o.status || '').toLowerCase();
+                const ts = (o.trackingStatus || '').toLowerCase();
+                const pago = s.includes('enviado') || s.includes('concluído') || s.includes('concluída') || s.includes('entregue') || s.includes('realizada') || ts.includes('entregue') || ts.includes('trânsito') || ts.includes('saiu');
+                if (!pago) return;
+
+                let matchPeriodo = false;
+                if (o.date && o.date.includes('/')) {
+                    const partes = o.date.split('/');
+                    if (partes.length >= 3) {
+                        matchPeriodo = (partes[1].padStart(2, '0') === mes && partes[2].slice(0, 4) === ano);
+                    }
+                } else if (o.timestamp) {
+                    const d = new Date(o.timestamp);
+                    matchPeriodo = (String(d.getMonth() + 1).padStart(2, '0') === mes && String(d.getFullYear()) === ano);
+                }
+
+                if (matchPeriodo) {
+                    if (Array.isArray(o.items)) {
+                        o.items.forEach(item => {
+                            const qtd = item.quantity || 1;
+                            totalVendas += parseMoeda(item.price) * qtd;
+                            totalUnidades += qtd;
+                        });
+                    } else if (o.itemPrice) {
+                        totalVendas += parseMoeda(o.itemPrice);
+                        totalUnidades += 1;
+                    }
+                }
+            });
+
+            Object.values(presencialObj).forEach(sale => {
+                let matchPeriodo = false;
+                if (sale.dateStr && sale.dateStr.includes('/')) {
+                    const partes = sale.dateStr.split('/');
+                    if (partes.length >= 3) {
+                        matchPeriodo = (partes[1].padStart(2, '0') === mes && partes[2].slice(0, 4) === ano);
+                    }
+                } else if (sale.timestamp) {
+                    const d = new Date(sale.timestamp);
+                    matchPeriodo = (String(d.getMonth() + 1).padStart(2, '0') === mes && String(d.getFullYear()) === ano);
+                }
+
+                if (matchPeriodo) {
+                    totalVendas += parseMoeda(sale.price);
+                    totalUnidades += 1;
+                }
+            });
+
+            return { totalVendas, totalUnidades };
+        }
+
+        window.atualizarPainelFinanceiro = function() {
+            const mes = document.getElementById('selectMes').value;
+            const ano = document.getElementById('selectAno').value;
+            const nomesMes = {
+                '01': 'Janeiro', '02': 'Fevereiro', '03': 'Março', '04': 'Abril',
+                '05': 'Maio', '06': 'Junho', '07': 'Julho', '08': 'Agosto',
+                '09': 'Setembro', '10': 'Outubro', '11': 'Novembro', '12': 'Dezembro'
+            };
+            document.getElementById('periodoLabel').textContent = `${nomesMes[mes]} de ${ano}`;
+
+            const itensPeriodo = Object.keys(lancamentosObj)
+                .map(id => ({ id, ...lancamentosObj[id] }))
+                .filter(item => item.periodo === `${mes}/${ano}`)
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            let receitasLancadas = 0;
+            let custosVariaveis = 0;
+            let custosFixos = 0;
+
+            itensPeriodo.forEach(item => {
+                const val = parseMoeda(item.valor);
+                if (item.tipo === 'receita') {
+                    receitasLancadas += val;
+                } else {
+                    if (item.classificacaoPE === 'fixo') custosFixos += val;
+                    else custosVariaveis += val;
+                }
+            });
+
+            const vendasSistema = obterVendasDoPeriodo(mes, ano);
+            const receitaTotal = receitasLancadas + vendasSistema.totalVendas;
+            const custoTotal = custosVariaveis + custosFixos;
+            const lucroLiquido = receitaTotal - custoTotal;
+            const margemPct = receitaTotal > 0 ? (lucroLiquido / receitaTotal) * 100 : 0;
+
+            const margemContribuicaoRatio = receitaTotal > 0
+                ? Math.max(0.15, (receitaTotal - custosVariaveis) / receitaTotal)
+                : 0.5;
+            const pontoEquilibrioValor = custosFixos > 0 ? (custosFixos / margemContribuicaoRatio) : custoTotal;
+
+            const ticketMedio = vendasSistema.totalUnidades > 0
+                ? (receitaTotal / vendasSistema.totalUnidades)
+                : 85;
+            const unidadesPE = ticketMedio > 0 ? Math.ceil(pontoEquilibrioValor / ticketMedio) : 0;
+
+            document.getElementById('kpiReceita').textContent = formatMoeda(receitaTotal);
+            document.getElementById('kpiReceitaDetalhe').textContent = `Manuais: ${formatMoeda(receitasLancadas)} | Pedidos/Loja: ${formatMoeda(vendasSistema.totalVendas)}`;
+            document.getElementById('kpiCustos').textContent = formatMoeda(custoTotal);
+            document.getElementById('kpiCustosDetalhe').textContent = `Fixos: ${formatMoeda(custosFixos)} | Variáveis: ${formatMoeda(custosVariaveis)}`;
+
+            const elLucro = document.getElementById('kpiLucro');
+            elLucro.textContent = formatMoeda(lucroLiquido);
+            elLucro.style.color = lucroLiquido >= 0 ? 'var(--success-text)' : 'var(--danger-text)';
+            document.getElementById('kpiMargem').textContent = `Margem: ${margemPct.toFixed(1)}%`;
+
+            document.getElementById('kpiPEValor').textContent = formatMoeda(pontoEquilibrioValor);
+            document.getElementById('kpiPEUnidades').textContent = `~${unidadesPE} peças (ticket médio ${formatMoeda(ticketMedio)})`;
+
+            const pctCobertura = pontoEquilibrioValor > 0
+                ? Math.min(100, Math.max(0, (receitaTotal / pontoEquilibrioValor) * 100))
+                : (receitaTotal > 0 ? 100 : 0);
+
+            document.getElementById('peProgressBar').style.width = `${pctCobertura.toFixed(1)}%`;
+            document.getElementById('pePercentualTexto').textContent = `${pctCobertura.toFixed(0)}%`;
+
+            if (pontoEquilibrioValor <= 0 && receitaTotal <= 0) {
+                document.getElementById('peStatusTexto').textContent = 'Sem lançamentos no período';
+            } else if (receitaTotal >= pontoEquilibrioValor) {
+                const excedente = receitaTotal - pontoEquilibrioValor;
+                document.getElementById('peStatusTexto').textContent = `Ponto de equilíbrio atingido! Excedente: ${formatMoeda(excedente)}`;
+            } else {
+                const falta = pontoEquilibrioValor - receitaTotal;
+                document.getElementById('peStatusTexto').textContent = `Faltam ${formatMoeda(falta)} para atingir o ponto de equilíbrio`;
+            }
+
+            renderizarListaLancamentos(itensPeriodo);
+            renderizarGrafico(receitaTotal, custoTotal, lucroLiquido);
+        };
+
+        function renderizarListaLancamentos(lista) {
+            const container = document.getElementById('listaLancamentos');
+            if (!lista.length) {
+                container.innerHTML = '<div style="text-align: center; padding: 16px; color: var(--accent-purple); font-size: 0.85rem;">Nenhum lançamento manual neste mês. (Vendas pagas do site e presenciais já entram no resumo acima.)</div>';
+                return;
+            }
+
+            container.innerHTML = lista.map(item => {
+                const isRec = item.tipo === 'receita';
+                return `
+                    <div class="entry-row">
+                        <div class="entry-main">
+                            <div class="entry-title">
+                                <span class="entry-badge ${isRec ? 'badge-receita' : 'badge-custo'}">${isRec ? 'RECEITA' : (item.classificacaoPE === 'fixo' ? 'FIXO' : 'VARIÁVEL')}</span>
+                                ${item.descricao}
+                            </div>
+                            <div class="entry-meta">${item.categoria} • ${item.dataFormatada || item.data}</div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <span class="entry-amount ${isRec ? 'amount-receita' : 'amount-custo'}">${isRec ? '+' : '-'} ${formatMoeda(parseMoeda(item.valor))}</span>
+                            <button type="button" class="delete-btn" onclick="excluirLancamento('${item.id}')" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderizarGrafico(receita, custo, lucro) {
+            const ctx = document.getElementById('financeChart')?.getContext('2d');
+            if (!ctx) return;
+            if (chartInstance) chartInstance.destroy();
+
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Receita Mensal', 'Custos & Despesas', 'Lucro Líquido'],
+                    datasets: [{
+                        label: 'Valor (R$)',
+                        data: [receita, custo, lucro],
+                        backgroundColor: ['#4A3A63', '#d9534f', lucro >= 0 ? '#38761d' : '#990000'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function preencherSelectCatalogo() {
+            const sel = document.getElementById('selectCatalogoPeca');
+            if (!sel) return;
+            const atual = sel.value;
+            sel.innerHTML = '<option value="">-- Peça avulsa / Manual --</option>' +
+                catalogProducts.map(p => `<option value="${p.id}">${p.title || 'Sem título'} (${p.code || ''})</option>`).join('');
+            sel.value = atual;
+        }
+
+        window.preencherDoCatalogo = function() {
+            const id = document.getElementById('selectCatalogoPeca').value;
+            if (!id) return;
+            const prod = catalogProducts.find(p => p.id === id);
+            if (prod && prod.title) {
+                document.getElementById('pecaNome').value = prod.title;
+            }
+        };
+
+        window.calcularSimulacaoPeca = function() {
+            const argila = parseMoeda(document.getElementById('pecaArgila').value);
+            const queima = parseMoeda(document.getElementById('pecaQueima').value);
+            const insumos = parseMoeda(document.getElementById('pecaInsumos').value);
+            const margem = parseFloat(document.getElementById('pecaMargem').value) || 0;
+
+            const custoUnitario = argila + queima + insumos;
+            const precoSugerido = custoUnitario * (1 + margem / 100);
+
+            document.getElementById('simCustoTotal').textContent = formatMoeda(custoUnitario);
+            document.getElementById('simPrecoSugerido').textContent = formatMoeda(precoSugerido);
+        };
+
+        window.salvarFichaPeca = function(e) {
+            e.preventDefault();
+            const nome = document.getElementById('pecaNome').value.trim();
+            const argila = parseMoeda(document.getElementById('pecaArgila').value);
+            const queima = parseMoeda(document.getElementById('pecaQueima').value);
+            const insumos = parseMoeda(document.getElementById('pecaInsumos').value);
+            const margem = parseFloat(document.getElementById('pecaMargem').value) || 0;
+
+            if (!nome) {
+                mostrarAvisoModal('Atenção', 'Informe o nome da peça.');
+                return;
+            }
+
+            const custoUnitario = argila + queima + insumos;
+            const precoSugerido = custoUnitario * (1 + margem / 100);
+
+            set(push(ref(db, 'amorim/financeiro/pecas_custo')), {
+                nome, argila, queima, insumos, margem, custoUnitario, precoSugerido, createdAt: Date.now()
+            }).then(() => {
+                document.getElementById('custoPecaForm').reset();
+                document.getElementById('pecaMargem').value = '50';
+                calcularSimulacaoPeca();
+                mostrarAvisoModal('Salvo', `Ficha de custo de "${nome}" salva!`);
+            });
+        };
+
+        window.excluirFichaPeca = function(id) {
+            remove(ref(db, `amorim/financeiro/pecas_custo/${id}`)).then(() => {
+                mostrarAvisoModal('Removida', 'Ficha de custo excluída.');
+            });
+        };
+
+        function renderizarFichas() {
+            const container = document.getElementById('listaFichasPeca');
+            const lista = Object.keys(fichasObj).map(id => ({ id, ...fichasObj[id] }));
+            if (!lista.length) {
+                container.innerHTML = '<div style="text-align: center; padding: 16px; color: var(--accent-purple); font-size: 0.85rem;">Nenhuma ficha salva ainda.</div>';
+                return;
+            }
+
+            container.innerHTML = lista.map(f => `
+                <div class="entry-row">
+                    <div class="entry-main">
+                        <div class="entry-title">${f.nome}</div>
+                        <div class="entry-meta">Custo: <b>${formatMoeda(f.custoUnitario)}</b> • Margem ${f.margem}% • Sugerido: <b style="color: var(--success-text);">${formatMoeda(f.precoSugerido)}</b></div>
+                    </div>
+                    <button type="button" class="delete-btn" onclick="excluirFichaPeca('${f.id}')" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
