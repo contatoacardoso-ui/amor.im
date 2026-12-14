@@ -174,6 +174,51 @@
             flex-direction: column;
             gap: 8px;
         }
+        .calc-search-wrapper {
+            position: relative;
+            width: 100%;
+        }
+        .calc-suggestions-list {
+            display: none;
+            flex-direction: column;
+            background: var(--white);
+            border: 1.5px solid var(--accent-purple);
+            border-radius: 10px;
+            margin-top: 6px;
+            max-height: 210px;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+        }
+        .calc-suggestions-list.active {
+            display: flex;
+        }
+        .calc-suggestion-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px;
+            border-bottom: 1px solid rgba(74, 58, 99, 0.08);
+            cursor: pointer;
+            background: var(--white);
+            text-align: left;
+            transition: background 0.15s;
+        }
+        .calc-suggestion-item:last-child {
+            border-bottom: none;
+        }
+        .calc-suggestion-item:hover {
+            background: #f8f6ea;
+        }
+        .calc-suggestion-thumb {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            object-fit: contain;
+            background: var(--bg-yellow);
+            flex-shrink: 0;
+            border: 1px solid rgba(74, 58, 99, 0.1);
+        }
         .calc-items-list {
             display: flex;
             flex-direction: column;
@@ -856,7 +901,7 @@
 
         .camera-scanner-card {
             display: none;
-            margin-top: 14px;
+            margin-top: 12px;
             border: 1.5px solid var(--accent-purple);
             border-radius: 12px;
             padding: 12px;
@@ -864,7 +909,7 @@
             text-align: center;
             box-shadow: var(--shadow);
             animation: alertPop 0.25s ease;
-            max-width: 320px;
+            max-width: 340px;
             margin-left: auto;
             margin-right: auto;
         }
@@ -879,31 +924,31 @@
             justify-content: center;
             gap: 6px;
         }
-        #reader, #readerQuick {
-            width: 100% !important;
-            max-width: 280px !important;
-            margin: 0 auto !important;
-            border-radius: 8px !important;
-            overflow: hidden !important;
-            border: 1px solid rgba(74, 58, 99, 0.15) !important;
-            background: #000 !important;
+        .camera-preview-box {
+            position: relative;
+            width: 100%;
+            max-width: 290px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(74, 58, 99, 0.2);
+            background: #14101a;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        #reader__dashboard_section_csr, #readerQuick__dashboard_section_csr { display: none !important; }
-        #reader__dashboard_section_swaplink, #readerQuick__dashboard_section_swaplink { display: none !important; }
-        #reader img, #readerQuick img { display: none !important; }
-        #reader select, #readerQuick select { display: none !important; }
-        
-        #reader button, #readerQuick button {
-            background: var(--primary-purple) !important;
-            color: white !important;
-            border: none !important;
-            padding: 6px 12px !important;
-            border-radius: 6px !important;
-            font-size: 0.78rem !important;
-            font-weight: 600 !important;
-            font-family: 'Plus Jakarta Sans', sans-serif !important;
-            cursor: pointer !important;
-            margin-top: 6px !important;
+        .camera-video-el {
+            width: 100%;
+            max-height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+        .camera-status-msg {
+            font-size: 0.74rem;
+            color: var(--accent-purple);
+            margin-top: 8px;
+            line-height: 1.35;
         }
 
         .custom-modal-overlay {
@@ -1367,20 +1412,27 @@
 
                         <h2 class="section-title"><i class="fa-solid fa-calculator"></i> Calculadora de Venda Presencial</h2>
                         <div class="form-group">
-                            <label class="form-label">Código da Peça / Código de Barras:</label>
-                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                                <input type="text" id="inputCodigoPresencial" class="form-input" placeholder="Ex: #AMR-1234 (ou use a câmera)" onkeydown="if(event.key==='Enter') { event.preventDefault(); adicionarItemCalculadoraPresencial('painel'); }" style="flex: 1; min-width: 180px;">
-                                <button type="button" class="btn-primary" onclick="adicionarItemCalculadoraPresencial('painel')" style="margin-top: 0; width: auto; padding: 0 14px;"><i class="fa-solid fa-plus"></i> Adicionar</button>
-                                <button type="button" class="btn-primary" onclick="abrirLeitorCamera()" style="margin-top: 0; width: auto; padding: 0 14px; background: var(--accent-purple);"><i class="fa-solid fa-camera"></i> Câmera</button>
+                            <label class="form-label">Nome ou Código da Peça / Código de Barras:</label>
+                            <div class="calc-search-wrapper">
+                                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                    <input type="text" id="inputCodigoPresencial" class="form-input" autocomplete="off" placeholder="Digite qualquer parte do nome ou código (ex: xícara, #AMR-1234)" oninput="filtrarSugestoesPresencial('painel')" onfocus="filtrarSugestoesPresencial('painel')" onkeydown="if(event.key==='Enter') { event.preventDefault(); adicionarItemCalculadoraPresencial('painel'); }" style="flex: 1; min-width: 180px;">
+                                    <button type="button" class="btn-primary" onclick="adicionarItemCalculadoraPresencial('painel')" style="margin-top: 0; width: auto; padding: 0 14px;"><i class="fa-solid fa-plus"></i> Adicionar</button>
+                                    <button type="button" class="btn-primary" onclick="abrirLeitorCamera('painel')" style="margin-top: 0; width: auto; padding: 0 14px; background: var(--accent-purple);"><i class="fa-solid fa-camera"></i> Câmera</button>
+                                </div>
+                                <div id="sugestoesPresencialPainel" class="calc-suggestions-list"></div>
                             </div>
                         </div>
 
                         <div id="cameraScannerWrapper" class="camera-scanner-card">
                             <div class="camera-scanner-header">
-                                <i class="fa-solid fa-camera-rotate"></i> Câmera Traseira
+                                <i class="fa-solid fa-camera-rotate"></i> Leitor de Código de Barras
                             </div>
-                            <div id="reader"></div>
-                            <button type="button" class="btn-primary" onclick="fecharLeitorCamera()" style="background: #d9534f; margin: 8px auto 0 auto; width: auto; display: inline-flex; padding: 4px 10px; font-size: 0.75rem;"><i class="fa-solid fa-xmark"></i> Fechar</button>
+                            <div class="camera-preview-box">
+                                <video id="cameraVideoPainel" class="camera-video-el" autoplay playsinline muted></video>
+                                <div id="reader" style="display: none;"></div>
+                            </div>
+                            <div id="cameraStatusPainel" class="camera-status-msg">Aponte a câmera para o código de barras ou QR code da peça.</div>
+                            <button type="button" class="btn-primary" onclick="fecharLeitorCamera()" style="background: #d9534f; margin: 8px auto 0 auto; width: auto; display: inline-flex; padding: 5px 12px; font-size: 0.76rem;"><i class="fa-solid fa-xmark"></i> Fechar Câmera</button>
                         </div>
 
                         <div class="calc-box">
@@ -1389,7 +1441,7 @@
                                 <button type="button" onclick="limparCalculadoraPresencial('painel')" style="background: none; border: none; color: #d9534f; font-size: 0.74rem; font-weight: 700; cursor: pointer;">Limpar</button>
                             </div>
                             <div id="calcItemsPainel" class="calc-items-list">
-                                <div style="text-align: center; padding: 10px; color: var(--accent-purple); font-size: 0.78rem;">Adicione peças pelo código ou câmera.</div>
+                                <div style="text-align: center; padding: 10px; color: var(--accent-purple); font-size: 0.78rem;">Busque pelo nome ou código, ou use a câmera.</div>
                             </div>
 
                             <label class="pix-cash-toggle-row" for="chkPixDinheiroPainel">
@@ -1724,21 +1776,28 @@
                 <button type="button" onclick="fecharModalVendaPresencialRapida()" style="background: none; border: none; font-size: 1.15rem; color: var(--accent-purple); cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <p class="custom-modal-msg" style="font-size: 0.78rem; color: var(--accent-purple);">
-                Adicione peças por código ou câmera e veja o valor calculado na hora.
+                Digite qualquer parte do nome ou código da peça, selecione ou use a câmera.
             </p>
             <div class="form-group" style="margin-bottom: 2px;">
-                <label class="form-label">Código da Peça / Código de Barras:</label>
-                <div style="display: flex; gap: 6px;">
-                    <input type="text" id="inputCodigoPresencialRapido" class="form-input" placeholder="Ex: #AMR-1234" onkeydown="if(event.key==='Enter') { event.preventDefault(); adicionarItemCalculadoraPresencial('rapido'); }" style="flex: 1;">
-                    <button type="button" class="btn-primary" onclick="adicionarItemCalculadoraPresencial('rapido')" style="margin-top: 0; width: auto; padding: 0 11px;" title="Adicionar item"><i class="fa-solid fa-plus"></i></button>
-                    <button type="button" class="btn-primary" onclick="abrirLeitorCameraRapido()" style="margin-top: 0; width: auto; padding: 0 11px; background: var(--accent-purple);" title="Ler pela câmera"><i class="fa-solid fa-camera"></i></button>
+                <label class="form-label">Nome ou Código da Peça / Código de Barras:</label>
+                <div class="calc-search-wrapper">
+                    <div style="display: flex; gap: 6px;">
+                        <input type="text" id="inputCodigoPresencialRapido" class="form-input" autocomplete="off" placeholder="Ex: xícara ou #AMR-1234" oninput="filtrarSugestoesPresencial('rapido')" onfocus="filtrarSugestoesPresencial('rapido')" onkeydown="if(event.key==='Enter') { event.preventDefault(); adicionarItemCalculadoraPresencial('rapido'); }" style="flex: 1;">
+                        <button type="button" class="btn-primary" onclick="adicionarItemCalculadoraPresencial('rapido')" style="margin-top: 0; width: auto; padding: 0 11px;" title="Adicionar item"><i class="fa-solid fa-plus"></i></button>
+                        <button type="button" class="btn-primary" onclick="abrirLeitorCameraRapido()" style="margin-top: 0; width: auto; padding: 0 11px; background: var(--accent-purple);" title="Ler pela câmera"><i class="fa-solid fa-camera"></i></button>
+                    </div>
+                    <div id="sugestoesPresencialRapido" class="calc-suggestions-list"></div>
                 </div>
             </div>
             <div id="cameraScannerRapidoWrapper" class="camera-scanner-card" style="margin-top: 6px;">
                 <div class="camera-scanner-header">
-                    <i class="fa-solid fa-camera-rotate"></i> Câmera Traseira
+                    <i class="fa-solid fa-camera-rotate"></i> Leitor de Código de Barras
                 </div>
-                <div id="readerQuick"></div>
+                <div class="camera-preview-box">
+                    <video id="cameraVideoRapido" class="camera-video-el" autoplay playsinline muted></video>
+                    <div id="readerQuick" style="display: none;"></div>
+                </div>
+                <div id="cameraStatusRapido" class="camera-status-msg">Aponte a câmera para o código de barras ou QR code da peça.</div>
                 <button type="button" class="btn-primary" onclick="fecharLeitorCameraRapido()" style="background: #d9534f; margin: 8px auto 0 auto; width: auto; display: inline-flex; padding: 4px 10px; font-size: 0.75rem;"><i class="fa-solid fa-xmark"></i> Fechar Câmera</button>
             </div>
 
@@ -2199,8 +2258,11 @@
         let currentOrderSubTab = sessionStorage.getItem('amorim_subtab') || 'aguardando_pagamento';
         let currentFinanceSubTab = sessionStorage.getItem('amorim_fin_subtab') || 'resumo';
         let modoFiltroPresencial = 'mes';
-        let html5QrCodeScanner = null;
-        let html5QrCodeScannerQuick = null;
+
+        let activeCameraStream = null;
+        let cameraScanLoopId = null;
+        let html5QrCodeFallback = null;
+
         let chartVendasInstance = null;
         let chartFinanceInstance = null;
 
@@ -2366,6 +2428,20 @@
             atualizarResumoCalculadoraPresencial('rapido');
             atualizarResumoCalculadoraPresencial('painel');
 
+            document.addEventListener('click', (ev) => {
+                const wrapPainel = document.querySelector('#tab-vendas .calc-search-wrapper');
+                const sugPainel = document.getElementById('sugestoesPresencialPainel');
+                if (sugPainel && wrapPainel && !wrapPainel.contains(ev.target)) {
+                    sugPainel.classList.remove('active');
+                }
+
+                const wrapRapido = document.querySelector('#quickPresencialModal .calc-search-wrapper');
+                const sugRapido = document.getElementById('sugestoesPresencialRapido');
+                if (sugRapido && wrapRapido && !wrapRapido.contains(ev.target)) {
+                    sugRapido.classList.remove('active');
+                }
+            });
+
             if (sessionStorage.getItem('amorim_admin_logged') === 'true') {
                 const loginScreen = document.getElementById('loginScreen');
                 const adminPanel = document.getElementById('adminPanel');
@@ -2436,25 +2512,78 @@
             return Math.max(0, precoOnlineNumerico * fator);
         }
 
-        window.adicionarItemCalculadoraPresencial = function(alvo) {
+        function normalizarTexto(texto) {
+            return String(texto || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim();
+        }
+
+        function buscarProdutosPorTermo(termo) {
+            const rawTrim = String(termo || '').trim();
+            if (!rawTrim) return [];
+
+            const termoNorm = normalizarTexto(rawTrim);
+            const codeSemHash = rawTrim.toUpperCase().replace(/^#/, '');
+
+            return allProducts.filter(p => {
+                const titleNorm = normalizarTexto(p.title || '');
+                const catNorm = normalizarTexto(p.category || '');
+                const subNorm = normalizarTexto(p.subgroup || '');
+                const codeUpper = String(p.code || '').toUpperCase().replace(/^#/, '');
+
+                const bateNome = titleNorm.includes(termoNorm);
+                const bateCategoria = catNorm.includes(termoNorm) || subNorm.includes(termoNorm);
+                const bateCodigo = codeUpper.includes(codeSemHash) || (`#${codeUpper}`).includes(rawTrim.toUpperCase());
+
+                return bateNome || bateCodigo || bateCategoria;
+            });
+        }
+
+        window.filtrarSugestoesPresencial = function(alvo) {
             const isRapido = alvo === 'rapido';
             const inputEl = document.getElementById(isRapido ? 'inputCodigoPresencialRapido' : 'inputCodigoPresencial');
-            const codeInput = (inputEl?.value || '').trim().toUpperCase().replace('#', '');
+            const sugEl = document.getElementById(isRapido ? 'sugestoesPresencialRapido' : 'sugestoesPresencialPainel');
+            if (!inputEl || !sugEl) return;
 
-            if (!codeInput) {
-                mostrarAvisoModal('Atenção', 'Digite ou escaneie o código da peça.');
+            const termo = inputEl.value.trim();
+            if (!termo) {
+                sugEl.classList.remove('active');
+                sugEl.innerHTML = '';
                 return;
             }
 
-            const foundProd = allProducts.find(p => {
-                const pCode = (p.code || '').toUpperCase().replace('#', '');
-                return pCode === codeInput || pCode.endsWith(codeInput);
-            });
-
-            if (!foundProd) {
-                mostrarAvisoModal('Não Encontrada', `Nenhuma peça cadastrada com o código "${codeInput}".`);
+            const matches = buscarProdutosPorTermo(termo).slice(0, 8);
+            if (!matches.length) {
+                sugEl.innerHTML = `<div style="padding: 9px 12px; font-size: 0.78rem; color: var(--accent-purple);">Nenhuma peça encontrada com "${termo}".</div>`;
+                sugEl.classList.add('active');
                 return;
             }
+
+            sugEl.innerHTML = matches.map(p => {
+                const precoUnitPresencial = calcularPrecoUnitarioPresencial(parseMoeda(p.price));
+                const thumbSrc = p.image || logoUrl || '';
+                return `
+                    <button type="button" class="calc-suggestion-item" onclick="selecionarProdutoSugeridoPresencial('${alvo}', '${p.id}')">
+                        <div style="display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1;">
+                            ${thumbSrc ? `<img src="${thumbSrc}" class="calc-suggestion-thumb" alt="">` : ''}
+                            <div style="min-width: 0; flex: 1;">
+                                <div style="font-weight: 700; font-size: 0.8rem; color: var(--primary-purple); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.title || 'Peça'}</div>
+                                <div style="font-size: 0.71rem; color: var(--accent-purple);">${p.code || 'S/C'} • ${p.category || 'Cerâmica'}</div>
+                            </div>
+                        </div>
+                        <span style="font-weight: 700; font-size: 0.78rem; color: var(--primary-purple); white-space: nowrap;">${formatMoeda(precoUnitPresencial)}</span>
+                    </button>
+                `;
+            }).join('');
+            sugEl.classList.add('active');
+        }
+
+        function adicionarProdutoObjetoCalculadora(alvo, foundProd) {
+            const isRapido = alvo === 'rapido';
+            const inputEl = document.getElementById(isRapido ? 'inputCodigoPresencialRapido' : 'inputCodigoPresencial');
+            const sugEl = document.getElementById(isRapido ? 'sugestoesPresencialRapido' : 'sugestoesPresencialPainel');
 
             const precoBaseOnline = parseMoeda(foundProd.price);
             const listaAtual = obterListaCalculadora(alvo);
@@ -2467,7 +2596,7 @@
                     uid: `${foundProd.id}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
                     productId: foundProd.id,
                     title: foundProd.title || 'Peça Presencial',
-                    code: foundProd.code || ('#' + codeInput),
+                    code: foundProd.code || '',
                     precoBaseOnline,
                     qtd: 1
                 });
@@ -2478,7 +2607,53 @@
                 inputEl.value = '';
                 inputEl.focus();
             }
+            if (sugEl) {
+                sugEl.classList.remove('active');
+                sugEl.innerHTML = '';
+            }
             atualizarResumoCalculadoraPresencial(alvo);
+        }
+
+        window.selecionarProdutoSugeridoPresencial = function(alvo, productId) {
+            const foundProd = allProducts.find(p => p.id === productId);
+            if (!foundProd) return;
+            adicionarProdutoObjetoCalculadora(alvo, foundProd);
+        }
+
+        window.adicionarItemCalculadoraPresencial = function(alvo) {
+            const isRapido = alvo === 'rapido';
+            const inputEl = document.getElementById(isRapido ? 'inputCodigoPresencialRapido' : 'inputCodigoPresencial');
+            const rawInput = (inputEl?.value || '').trim();
+
+            if (!rawInput) {
+                mostrarAvisoModal('Atenção', 'Digite o nome ou código da peça, ou use a câmera.');
+                return;
+            }
+
+            const codeUpper = rawInput.toUpperCase().replace(/^#/, '');
+            const exatoPorCodigo = allProducts.find(p => {
+                const pCode = String(p.code || '').toUpperCase().replace(/^#/, '');
+                return pCode === codeUpper || pCode.endsWith(codeUpper);
+            });
+
+            if (exatoPorCodigo) {
+                adicionarProdutoObjetoCalculadora(alvo, exatoPorCodigo);
+                return;
+            }
+
+            const matches = buscarProdutosPorTermo(rawInput);
+            if (matches.length === 1) {
+                adicionarProdutoObjetoCalculadora(alvo, matches[0]);
+                return;
+            }
+
+            if (matches.length > 1) {
+                filtrarSugestoesPresencial(alvo);
+                mostrarAvisoModal('Selecione a Peça', `Encontramos ${matches.length} peças com "${rawInput}". Toque na peça desejada na lista abaixo do campo.`);
+                return;
+            }
+
+            mostrarAvisoModal('Não Encontrada', `Nenhuma peça cadastrada corresponde a "${rawInput}".`);
         }
 
         window.alterarQtdItemCalculadora = function(alvo, uid, delta) {
@@ -2537,11 +2712,12 @@
                         const precoUnitPresencial = calcularPrecoUnitarioPresencial(item.precoBaseOnline);
                         const linhaSubtotal = precoUnitPresencial * item.qtd;
                         subtotal += linhaSubtotal;
+                        const infoCod = item.code ? `${item.code} • ` : '';
                         return `
                             <div class="calc-item-row">
                                 <div style="flex: 1; min-width: 0;">
                                     <div style="font-weight: 700; color: var(--primary-purple); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.title}</div>
-                                    <div style="font-size: 0.71rem; color: var(--accent-purple);">${item.code} • ${formatMoeda(precoUnitPresencial)} un.</div>
+                                    <div style="font-size: 0.71rem; color: var(--accent-purple);">${infoCod}${formatMoeda(precoUnitPresencial)} un.</div>
                                 </div>
                                 <div style="display: flex; align-items: center; gap: 5px;">
                                     <button type="button" onclick="alterarQtdItemCalculadora('${alvo}', '${item.uid}', -1)" style="width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(74,58,99,0.25); background: var(--bg-yellow); font-weight: 700; cursor: pointer;">-</button>
@@ -2622,6 +2798,136 @@
             });
         }
 
+        function pararTodosStreamsCamera() {
+            if (cameraScanLoopId) {
+                cancelAnimationFrame(cameraScanLoopId);
+                cameraScanLoopId = null;
+            }
+            if (activeCameraStream) {
+                activeCameraStream.getTracks().forEach(t => t.stop());
+                activeCameraStream = null;
+            }
+            const vidPainel = document.getElementById('cameraVideoPainel');
+            const vidRapido = document.getElementById('cameraVideoRapido');
+            if (vidPainel) vidPainel.srcObject = null;
+            if (vidRapido) vidRapido.srcObject = null;
+
+            if (html5QrCodeFallback) {
+                html5QrCodeFallback.stop().catch(() => {}).finally(() => {
+                    html5QrCodeFallback = null;
+                });
+            }
+        }
+
+        async function iniciarCameraComCodigo(alvo) {
+            const isRapido = alvo === 'rapido';
+            const wrapper = document.getElementById(isRapido ? 'cameraScannerRapidoWrapper' : 'cameraScannerWrapper');
+            const videoEl = document.getElementById(isRapido ? 'cameraVideoRapido' : 'cameraVideoPainel');
+            const statusEl = document.getElementById(isRapido ? 'cameraStatusRapido' : 'cameraStatusPainel');
+
+            pararTodosStreamsCamera();
+            if (wrapper) wrapper.style.display = 'block';
+            if (statusEl) statusEl.textContent = 'Solicitando permissão da câmera...';
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                const msg = (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost')
+                    ? 'A câmera exige conexão HTTPS (ou localhost) para abrir no navegador.'
+                    : 'Este navegador não suporta acesso direto à câmera.';
+                if (statusEl) statusEl.textContent = msg;
+                mostrarAvisoModal('Câmera Indisponível', msg);
+                return;
+            }
+
+            let stream = null;
+            const tentativas = [
+                { video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
+                { video: { facingMode: 'environment' }, audio: false },
+                { video: true, audio: false }
+            ];
+
+            for (const constraints of tentativas) {
+                try {
+                    stream = await navigator.mediaDevices.getUserMedia(constraints);
+                    if (stream) break;
+                } catch (err) {
+                    // tenta próximo constraint
+                }
+            }
+
+            if (!stream) {
+                const msg = 'Não foi possível abrir a câmera. Verifique se a permissão da câmera está permitida nas configurações do navegador.';
+                if (statusEl) statusEl.textContent = msg;
+                mostrarAvisoModal('Erro na Câmera', msg);
+                return;
+            }
+
+            activeCameraStream = stream;
+            if (videoEl) {
+                videoEl.srcObject = stream;
+                try {
+                    await videoEl.play();
+                } catch (e) {}
+            }
+
+            if (statusEl) {
+                statusEl.textContent = 'Câmera ativa! Aponte para o código de barras ou QR code.';
+            }
+
+            if ('BarcodeDetector' in window) {
+                try {
+                    const formats = ['ean_13', 'ean_8', 'code_128', 'code_39', 'upc_a', 'upc_e', 'qr_code', 'itf', 'codabar'];
+                    const detector = new window.BarcodeDetector({ formats });
+
+                    const tick = async () => {
+                        if (!activeCameraStream || !videoEl) return;
+                        if (videoEl.readyState >= 2 && videoEl.videoWidth > 0) {
+                            try {
+                                const barcodes = await detector.detect(videoEl);
+                                if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+                                    const codigoLido = String(barcodes[0].rawValue).trim();
+                                    if (isRapido) fecharLeitorCameraRapido();
+                                    else fecharLeitorCamera();
+
+                                    const inputEl = document.getElementById(isRapido ? 'inputCodigoPresencialRapido' : 'inputCodigoPresencial');
+                                    if (inputEl) inputEl.value = codigoLido;
+                                    adicionarItemCalculadoraPresencial(alvo);
+                                    return;
+                                }
+                            } catch (e) {}
+                        }
+                        cameraScanLoopId = requestAnimationFrame(tick);
+                    };
+                    cameraScanLoopId = requestAnimationFrame(tick);
+                } catch (e) {
+                    if (statusEl) {
+                        statusEl.textContent = 'Câmera aberta. Caso não leia automaticamente, digite o código ou nome da peça ao lado.';
+                    }
+                }
+            } else if (statusEl) {
+                statusEl.textContent = 'Câmera aberta! Se precisar, digite o código ou nome da peça no campo ao lado.';
+            }
+        }
+
+        window.abrirLeitorCamera = function() {
+            iniciarCameraComCodigo('painel');
+        }
+
+        window.fecharLeitorCamera = function() {
+            pararTodosStreamsCamera();
+            const wrapper = document.getElementById('cameraScannerWrapper');
+            if (wrapper) wrapper.style.display = 'none';
+        }
+
+        window.abrirLeitorCameraRapido = function() {
+            iniciarCameraComCodigo('rapido');
+        }
+
+        window.fecharLeitorCameraRapido = function() {
+            pararTodosStreamsCamera();
+            const wrapper = document.getElementById('cameraScannerRapidoWrapper');
+            if (wrapper) wrapper.style.display = 'none';
+        }
+
         window.mostrarAvisoModal = function(titulo, mensagem) {
             const titleEl = document.getElementById('alertModalTitle');
             const msgEl = document.getElementById('alertModalMsg');
@@ -2678,8 +2984,13 @@
         window.abrirModalVendaPresencialRapida = function() {
             const modalEl = document.getElementById('quickPresencialModal');
             const inputEl = document.getElementById('inputCodigoPresencialRapido');
+            const sugEl = document.getElementById('sugestoesPresencialRapido');
             if (modalEl) modalEl.style.display = 'flex';
             atualizarResumoCalculadoraPresencial('rapido');
+            if (sugEl) {
+                sugEl.classList.remove('active');
+                sugEl.innerHTML = '';
+            }
             if (inputEl) {
                 inputEl.value = '';
                 setTimeout(() => inputEl.focus(), 120);
@@ -2690,38 +3001,6 @@
             fecharLeitorCameraRapido();
             const modalEl = document.getElementById('quickPresencialModal');
             if (modalEl) modalEl.style.display = 'none';
-        }
-
-        window.abrirLeitorCameraRapido = function() {
-            const wrapper = document.getElementById('cameraScannerRapidoWrapper');
-            if (wrapper) wrapper.style.display = 'block';
-
-            if (!html5QrCodeScannerQuick) {
-                html5QrCodeScannerQuick = new Html5QrcodeScanner(
-                    "readerQuick",
-                    {
-                        fps: 10,
-                        qrbox: { width: 200, height: 120 },
-                        facingMode: "environment"
-                    },
-                    false
-                );
-            }
-
-            html5QrCodeScannerQuick.render((decodedText) => {
-                fecharLeitorCameraRapido();
-                const codeInput = document.getElementById('inputCodigoPresencialRapido');
-                if (codeInput) codeInput.value = decodedText;
-                adicionarItemCalculadoraPresencial('rapido');
-            }, (error) => {});
-        }
-
-        window.fecharLeitorCameraRapido = function() {
-            const wrapper = document.getElementById('cameraScannerRapidoWrapper');
-            if (wrapper) wrapper.style.display = 'none';
-            if (html5QrCodeScannerQuick) {
-                html5QrCodeScannerQuick.clear().catch(err => console.error(err));
-            }
         }
 
         window.verificarSenha = function() {
@@ -3753,38 +4032,6 @@
             `).join('');
         }
 
-        window.abrirLeitorCamera = function() {
-            const wrapper = document.getElementById('cameraScannerWrapper');
-            if(wrapper) wrapper.style.display = 'block';
-
-            if (!html5QrCodeScanner) {
-                html5QrCodeScanner = new Html5QrcodeScanner(
-                    "reader",
-                    { 
-                        fps: 10, 
-                        qrbox: { width: 200, height: 120 },
-                        facingMode: "environment"
-                    },
-                    false
-                );
-            }
-
-            html5QrCodeScanner.render((decodedText) => {
-                fecharLeitorCamera();
-                const codeInput = document.getElementById('inputCodigoPresencial');
-                if(codeInput) codeInput.value = decodedText;
-                adicionarItemCalculadoraPresencial('painel');
-            }, (error) => {});
-        }
-
-        window.fecharLeitorCamera = function() {
-            const wrapper = document.getElementById('cameraScannerWrapper');
-            if(wrapper) wrapper.style.display = 'none';
-            if (html5QrCodeScanner) {
-                html5QrCodeScanner.clear().catch(err => console.error(err));
-            }
-        }
-
         window.abrirModalRankingPresencial = function() {
             const modal = document.getElementById('rankingPresencialModal');
             const content = document.getElementById('rankingPresencialContent');
@@ -3795,7 +4042,7 @@
             presencialArray.forEach(s => {
                 let name = s.title || 'Peça Presencial';
                 let code = s.code || '';
-                let key = `${name} (${code})`;
+                let key = code ? `${name} (${code})` : name;
                 productCounts[key] = (productCounts[key] || 0) + 1;
             });
 
@@ -3999,7 +4246,7 @@
                 totalFaturamento += cleanPrice;
                 let t = s.title || 'Peça Presencial';
                 let code = s.code || '';
-                let keyName = `${t} (${code})`;
+                let keyName = code ? `${t} (${code})` : t;
                 productCounts[keyName] = (productCounts[keyName] || 0) + 1;
 
                 const info = extrairPeriodoEDataDeRegistro(s.dateStr, s.timestamp);
@@ -4105,7 +4352,7 @@
                 presencialQtd += 1;
                 let t = s.title || 'Peça';
                 let c = s.code || '';
-                let key = `${t} (${c})`;
+                let key = c ? `${t} (${c})` : t;
                 presencialProducts[key] = (presencialProducts[key] || 0) + 1;
             });
 
@@ -4381,183 +4628,165 @@
         }
 
         window.avancarEtapaPedido = function(orderId, currentTab, nextTabTarget) {
-            const orderData = cachedOrders[orderId] || {};
-            const trackingInput = document.getElementById(`track-${orderId}`);
-            const trackingCode = trackingInput ? trackingInput.value.trim() : (orderData.trackingCode || '');
-            const targetPath = rawOrders1[orderId] ? `amorim/orders/${orderId}` : `orders/${orderId}`;
+            const trackEl = document.getElementById(`track-${orderId}`);
+            const trackingCode = trackEl ? trackEl.value.trim() : '';
 
-            let novoStatus = "Em andamento";
-            let novoTrackingStatus = "Em andamento";
+            let nextStatus = '';
+            let nextTrackingStatus = '';
+            let alertMsg = '';
 
             if (currentTab === 'aguardando_pagamento') {
-                novoStatus = "Preparando pedido";
-                novoTrackingStatus = "Preparando pedido";
+                nextStatus = 'Preparando Pedido';
+                nextTrackingStatus = 'Em preparação';
+                alertMsg = 'Pedido movido para Preparando Pedido!';
             } else if (currentTab === 'aguardando') {
-                novoStatus = "Em trânsito";
-                novoTrackingStatus = "Em trânsito";
+                nextStatus = 'Em Trânsito';
+                nextTrackingStatus = 'Em trânsito';
+                alertMsg = 'Pedido movido para Em Trânsito!';
             } else if (currentTab === 'transito') {
-                novoStatus = "Saiu para entrega";
-                novoTrackingStatus = "Saiu para entrega";
+                nextStatus = 'Saiu para Entrega';
+                nextTrackingStatus = 'Saiu para entrega';
+                alertMsg = 'Pedido movido para Saiu para Entrega!';
             } else if (currentTab === 'saiu') {
-                novoStatus = "Concluído";
-                novoTrackingStatus = "Entregue";
+                nextStatus = 'Concluído';
+                nextTrackingStatus = 'Entregue';
+                alertMsg = 'Pedido concluído com sucesso!';
             }
 
-            update(ref(db, targetPath), { 
-                trackingCode, 
-                trackingStatus: novoTrackingStatus, 
-                status: novoStatus 
-            }).then(() => {
-                if (nextTabTarget) {
-                    switchOrderTab(nextTabTarget, true);
-                } else {
-                    processarEAtualizarEncomendas();
-                }
-                mostrarAvisoModal('Sucesso', 'O pedido avançou para a próxima etapa e foi atualizado!');
+            const targetPath = rawOrders1[orderId] ? `amorim/orders/${orderId}` : `orders/${orderId}`;
+            const updates = { status: nextStatus, trackingStatus: nextTrackingStatus };
+            if (trackingCode) updates.trackingCode = trackingCode;
+
+            update(ref(db, targetPath), updates).then(() => {
+                if (nextTabTarget) switchOrderTab(nextTabTarget, true);
+                atualizarResumoConsolidadoGeral();
+                atualizarPainelFinanceiro();
+                mostrarAvisoModal('Atualizado', alertMsg);
             });
         }
 
         window.excluirEncomenda = function(orderId) {
             abrirModalConfirmacao(() => {
                 const targetPath = rawOrders1[orderId] ? `amorim/orders/${orderId}` : `orders/${orderId}`;
-                remove(ref(db, targetPath)).then(() => mostrarAvisoModal('Excluído', 'Pedido excluído com sucesso!'));
+                remove(ref(db, targetPath)).then(() => {
+                    atualizarResumoConsolidadoGeral();
+                    atualizarPainelFinanceiro();
+                    mostrarAvisoModal('Excluída', 'Encomenda excluída com sucesso!');
+                });
+            });
+        }
+
+        window.salvarLogo = function() {
+            const val = document.getElementById('inputLogoUrl')?.value || logoUrl;
+            if (!val) return;
+            update(ref(db, 'amorim'), { logo: val }).then(() => {
+                localStorage.setItem('amorim_logo_cache', val);
+                mostrarAvisoModal('Sucesso', 'Logo atualizada com sucesso!');
             });
         }
 
         window.salvarTelefoneMarca = function() {
-            const brandPhone = document.getElementById('inputBrandPhone')?.value.trim() || '';
-            update(ref(db, 'amorim'), { brandPhone }).then(() => { mostrarAvisoModal('Sucesso', 'Telefone atualizado!'); });
-        }
-
-        window.salvarLogo = function() {
-            const logo = document.getElementById('inputLogoUrl')?.value.trim() || '';
-            if (!logo) { mostrarAvisoModal('Atenção', 'Selecione uma imagem.'); return; }
-            update(ref(db, 'amorim'), { logo }).then(() => {
-                localStorage.setItem('amorim_logo_cache', logo);
-                mostrarAvisoModal('Sucesso', 'Logo atualizada!');
+            const val = document.getElementById('inputBrandPhone')?.value.trim();
+            update(ref(db, 'amorim'), { brandPhone: val }).then(() => {
+                mostrarAvisoModal('Sucesso', 'Número da marca salvo com sucesso!');
             });
         }
 
-        window.adicionarCampoExtraImg = function(val = '') {
+        window.adicionarCampoExtraImg = function(urlVal = '') {
             const container = document.getElementById('extraImagesContainer');
-            if(!container) return;
+            const row = document.createElement('div');
+            row.className = 'extra-img-row';
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.className = 'file-upload-input';
+            fileInput.accept = 'image/*';
+            fileInput.style.flex = '1';
+            const hiddenInput = document.createElement('input');
+            hiddenInput.type = 'hidden';
+            hiddenInput.className = 'extra-img-input';
+            hiddenInput.value = urlVal;
+            const thumbContainer = document.createElement('div');
+            thumbContainer.className = 'extra-thumb-container';
             const corInput = document.getElementById('adminPhotoBgColor')?.value;
             const bgAplicado = (globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
-
-            const div = document.createElement('div');
-            div.className = 'extra-img-row';
-            div.innerHTML = `
-                <input type="file" class="file-upload-input" accept="image/*" onchange="converterArquivoParaBase64(this, 'extraImage', this.parentElement.querySelector('.extra-thumb-container'))" style="flex:1;">
-                <input type="hidden" class="extra-img-input" value="${val}">
-                <div class="extra-thumb-container" style="background-color: ${bgAplicado}; display:${val ? 'flex' : 'none'};"><img src="${val || ''}" class="extra-thumb"></div>
-                <button type="button" class="action-btn delete-btn" onclick="this.parentElement.remove()"><i class="fa-solid fa-trash fa-lg"></i></button>
-            `;
-            container.appendChild(div);
+            thumbContainer.style.backgroundColor = bgAplicado;
+            const thumbImg = document.createElement('img');
+            thumbImg.className = 'extra-thumb';
+            thumbImg.src = urlVal;
+            thumbContainer.appendChild(thumbImg);
+            if (!urlVal) thumbContainer.style.display = 'none';
+            fileInput.onchange = function() { window.converterArquivoParaBase64(this, 'extraImage', thumbContainer); };
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'action-btn delete-btn';
+            delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+            delBtn.onclick = function() { row.remove(); };
+            row.appendChild(fileInput); row.appendChild(hiddenInput); row.appendChild(thumbContainer); row.appendChild(delBtn);
+            container.appendChild(row);
         }
 
-        window.adicionarCampoExtraImgModal = function(val = '') {
+        window.adicionarCampoExtraImgModal = function(urlVal = '') {
             const container = document.getElementById('modalExtraImagesContainer');
-            if(!container) return;
+            const row = document.createElement('div');
+            row.className = 'extra-img-row';
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.className = 'file-upload-input';
+            fileInput.accept = 'image/*';
+            fileInput.style.flex = '1';
+            const hiddenInput = document.createElement('input');
+            hiddenInput.type = 'hidden';
+            hiddenInput.className = 'modal-extra-img-input';
+            hiddenInput.value = urlVal;
+            const thumbContainer = document.createElement('div');
+            thumbContainer.className = 'extra-thumb-container';
             const corInput = document.getElementById('adminPhotoBgColor')?.value;
             const bgAplicado = (globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
-
-            const div = document.createElement('div');
-            div.className = 'extra-img-row';
-            div.innerHTML = `
-                <input type="file" class="file-upload-input" accept="image/*" onchange="converterArquivoParaBase64Modal(this, 'extraImage', this.parentElement.querySelector('.extra-thumb-container'))" style="flex:1;">
-                <input type="hidden" class="modal-extra-img-input" value="${val}">
-                <div class="extra-thumb-container" style="background-color: ${bgAplicado}; display:${val ? 'flex' : 'none'};"><img src="${val || ''}" class="extra-thumb"></div>
-                <button type="button" class="action-btn delete-btn" onclick="this.parentElement.remove()"><i class="fa-solid fa-trash fa-lg"></i></button>
-            `;
-            container.appendChild(div);
+            thumbContainer.style.backgroundColor = bgAplicado;
+            const thumbImg = document.createElement('img');
+            thumbImg.className = 'extra-thumb';
+            thumbImg.src = urlVal;
+            thumbContainer.appendChild(thumbImg);
+            if (!urlVal) thumbContainer.style.display = 'none';
+            fileInput.onchange = function() { window.converterArquivoParaBase64Modal(this, 'extraImage', thumbContainer); };
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'action-btn delete-btn';
+            delBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+            delBtn.onclick = function() { row.remove(); };
+            row.appendChild(fileInput); row.appendChild(hiddenInput); row.appendChild(thumbContainer); row.appendChild(delBtn);
+            container.appendChild(row);
         }
 
-        function gerarCodigoAutomatico() {
-            return `#AMR-${Math.floor(1000 + Math.random() * 9000)}`;
-        }
+        window.salvarProduto = function(e) {
+            e.preventDefault();
+            const title = document.getElementById('prodTitle').value.trim();
+            const price = document.getElementById('prodPrice').value.trim();
+            const category = document.getElementById('prodCategorySelect').value;
+            const subgroup = document.getElementById('prodSubgroupSelect').value;
+            const image = document.getElementById('prodImage').value.trim() || logoUrl;
+            const description = document.getElementById('prodDesc').value.trim();
 
-        window.salvarProduto = function(event) {
-            event.preventDefault();
-            const title = document.getElementById('prodTitle')?.value.trim() || '';
-            const price = document.getElementById('prodPrice')?.value.trim() || '';
-            const category = document.getElementById('prodCategorySelect')?.value || '';
-            const subgroup = document.getElementById('prodSubgroupSelect')?.value || '';
-            const image = document.getElementById('prodImage')?.value.trim() || '';
-            const description = document.getElementById('prodDesc')?.value.trim() || '';
+            if (!category) { mostrarAvisoModal('Atenção', 'Selecione uma Categoria / Grupo.'); return; }
 
-            if (!category) { mostrarAvisoModal('Atenção', 'Selecione uma categoria.'); return; }
-            if (!image) { mostrarAvisoModal('Atenção', 'Selecione a imagem principal.'); return; }
+            let extraImages = [];
+            document.querySelectorAll('#extraImagesContainer .extra-img-input').forEach(inp => {
+                if (inp.value.trim()) extraImages.push(inp.value.trim());
+            });
 
-            const extraImages = [];
-            document.querySelectorAll('.extra-img-input').forEach(input => { if (input.value.trim()) extraImages.push(input.value.trim()); });
+            const code = '#AMR-' + Math.floor(1000 + Math.random() * 9000);
+            const productData = { title, price, category, subgroup, image, extraImages, description, code, views: 0 };
 
-            const code = gerarCodigoAutomatico();
-            const productData = { title, code, price, category, subgroup, image, extraImages, description, views: 0 };
-
-            set(push(ref(db, 'amorim/products')), productData).then(() => {
-                mostrarAvisoModal('Sucesso', 'Peça cadastrada! Código gerado: ' + code);
-                document.getElementById('productForm')?.reset();
-                document.getElementById('extraImagesContainer').innerHTML = '';
-                document.getElementById('mainImgContainer').style.display = 'none';
+            push(ref(db, 'amorim/products'), productData).then(() => {
+                mostrarAvisoModal('Sucesso', 'Peça cadastrada no catálogo!');
+                document.getElementById('productForm').reset();
                 document.getElementById('prodCategorySelect').value = '';
                 document.getElementById('prodCategoryDisplay').textContent = 'Selecione um grupo...';
+                document.getElementById('prodSubgroupSelect').value = '';
+                document.getElementById('prodSubgroupDisplay').textContent = 'Nenhum';
+                document.getElementById('mainImgContainer').style.display = 'none';
+                document.getElementById('extraImagesContainer').innerHTML = '';
             });
-        }
-
-        window.atualizarProdutoModal = function(event) {
-            event.preventDefault();
-            const editId = document.getElementById('modalEditProductId')?.value;
-            const title = document.getElementById('modalProdTitle')?.value.trim() || '';
-            const price = document.getElementById('modalProdPrice')?.value.trim() || '';
-            const category = document.getElementById('modalProdCategorySelect')?.value || '';
-            const subgroup = document.getElementById('modalProdSubgroupSelect')?.value || '';
-            const image = document.getElementById('modalProdImage')?.value.trim() || '';
-            const description = document.getElementById('modalProdDesc')?.value.trim() || '';
-
-            if (!category) { mostrarAvisoModal('Atenção', 'Selecione um grupo.'); return; }
-            if (!image) { mostrarAvisoModal('Atenção', 'Selecione a imagem.'); return; }
-
-            const extraImages = [];
-            document.querySelectorAll('.modal-extra-img-input').forEach(input => { if (input.value.trim()) extraImages.push(input.value.trim()); });
-
-            const existingProd = allProducts.find(p => p.id === editId) || {};
-            const productData = { title, code: existingProd.code || gerarCodigoAutomatico(), price, category, subgroup, image, extraImages, description, views: existingProd.views || 0 };
-
-            update(ref(db, `amorim/products/${editId}`), productData).then(() => {
-                mostrarAvisoModal('Sucesso', 'Peça atualizada!');
-                fecharModalEdicao();
-            });
-        }
-
-        window.renderAdminProductsList = function() {
-            const container = document.getElementById('adminProductsList');
-            if(!container) return;
-            const termoBusca = (document.getElementById('inputBuscaPeca')?.value || '').toLowerCase().trim();
-
-            if (allProducts.length === 0) { container.innerHTML = '<div class="loading">Nenhuma peça cadastrada.</div>'; return; }
-
-            const produtosFiltrados = allProducts.filter(p => (p.title || '').toLowerCase().includes(termoBusca) || (p.code || '').toLowerCase().includes(termoBusca));
-            if (produtosFiltrados.length === 0) { container.innerHTML = '<div class="loading">Nenhuma peça encontrada.</div>'; return; }
-
-            const corInput = document.getElementById('adminPhotoBgColor')?.value;
-            const corAtual = (globalData && globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
-
-            let html = '';
-            produtosFiltrados.forEach(p => {
-                html += `
-                    <div class="admin-row">
-                        <div class="admin-row-info">
-                            <div class="admin-thumb-container" style="background-color: ${corAtual};"><img src="${p.image || ''}" class="admin-thumb"></div>
-                            <span><b>[${p.code || 'S/C'}] ${p.title}</b> (${p.price}) - <i>${p.category}</i></span>
-                        </div>
-                        <div class="admin-actions">
-                            <button class="action-btn edit-btn" onclick="abrirModalEdicao('${p.id}')"><i class="fa-solid fa-pen"></i></button>
-                            <button class="action-btn delete-btn" onclick="deletarProduto('${p.id}')"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                    </div>
-                `;
-            });
-            container.innerHTML = html;
         }
 
         window.abrirModalEdicao = function(id) {
@@ -4568,25 +4797,28 @@
             document.getElementById('modalProdTitle').value = p.title || '';
             document.getElementById('modalProdPrice').value = p.price || '';
             document.getElementById('modalProdCategorySelect').value = p.category || '';
-            document.getElementById('modalProdCategoryDisplay').textContent = p.category || 'Selecione...';
+            document.getElementById('modalProdCategoryDisplay').textContent = p.category || 'Selecione um grupo...';
             document.getElementById('modalProdSubgroupSelect').value = p.subgroup || '';
             document.getElementById('modalProdSubgroupDisplay').textContent = p.subgroup || 'Nenhum';
             document.getElementById('modalProdImage').value = p.image || '';
-            
+            document.getElementById('modalProdDesc').value = p.description || '';
+
             const corInput = document.getElementById('adminPhotoBgColor')?.value;
-            const corAtual = (globalData && globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
+            const bgAplicado = (globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
 
             if (p.image) {
                 document.getElementById('modalMainImgPreview').src = p.image;
-                document.getElementById('modalMainImgContainer').style.backgroundColor = corAtual;
+                document.getElementById('modalMainImgContainer').style.backgroundColor = bgAplicado;
                 document.getElementById('modalMainImgContainer').style.display = 'flex';
             } else {
                 document.getElementById('modalMainImgContainer').style.display = 'none';
             }
 
-            document.getElementById('modalProdDesc').value = p.description || '';
-            document.getElementById('modalExtraImagesContainer').innerHTML = '';
-            if (p.extraImages && Array.isArray(p.extraImages)) { p.extraImages.forEach(imgUrl => adicionarCampoExtraImgModal(imgUrl)); }
+            const extraContainer = document.getElementById('modalExtraImagesContainer');
+            extraContainer.innerHTML = '';
+            if (p.extraImages && Array.isArray(p.extraImages)) {
+                p.extraImages.forEach(imgUrl => window.adicionarCampoExtraImgModal(imgUrl));
+            }
 
             document.getElementById('editProductModal').style.display = 'flex';
         }
@@ -4595,40 +4827,105 @@
             document.getElementById('editProductModal').style.display = 'none';
         }
 
-        window.deletarProduto = function(id) {
-            abrirModalConfirmacao(() => { remove(ref(db, `amorim/products/${id}`)).then(() => mostrarAvisoModal('Excluído', 'Peça excluída!')); });
+        window.atualizarProdutoModal = function(e) {
+            e.preventDefault();
+            const id = document.getElementById('modalEditProductId').value;
+            const existingProduct = allProducts.find(item => item.id === id) || {};
+
+            const title = document.getElementById('modalProdTitle').value.trim();
+            const price = document.getElementById('modalProdPrice').value.trim();
+            const category = document.getElementById('modalProdCategorySelect').value;
+            const subgroup = document.getElementById('modalProdSubgroupSelect').value;
+            const image = document.getElementById('modalProdImage').value.trim() || logoUrl;
+            const description = document.getElementById('modalProdDesc').value.trim();
+
+            let extraImages = [];
+            document.querySelectorAll('#modalExtraImagesContainer .modal-extra-img-input').forEach(inp => {
+                if (inp.value.trim()) extraImages.push(inp.value.trim());
+            });
+
+            const code = existingProduct.code || ('#AMR-' + Math.floor(1000 + Math.random() * 9000));
+            const views = existingProduct.views || 0;
+
+            const productData = { title, price, category, subgroup, image, extraImages, description, code, views };
+
+            set(ref(db, `amorim/products/${id}`), productData).then(() => {
+                mostrarAvisoModal('Atualizado', 'Peça atualizada com sucesso!');
+                fecharModalEdicao();
+            });
+        }
+
+        window.deleteProduct = function(id) {
+            abrirModalConfirmacao(() => {
+                remove(ref(db, `amorim/products/${id}`)).then(() => {
+                    mostrarAvisoModal('Excluída', 'Peça removida do catálogo.');
+                });
+            });
+        }
+
+        window.renderAdminProductsList = function() {
+            const container = document.getElementById('adminProductsList');
+            if (!container) return;
+            const busca = (document.getElementById('inputBuscaPeca')?.value || '').toLowerCase().trim();
+            const filtered = allProducts.filter(p => (p.title || '').toLowerCase().includes(busca) || (p.code || '').toLowerCase().includes(busca));
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="loading">Nenhuma peça encontrada.</div>';
+                return;
+            }
+
+            const corInput = document.getElementById('adminPhotoBgColor')?.value;
+            const bgAplicado = (globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
+
+            let html = '';
+            filtered.forEach(p => {
+                const subStr = p.subgroup ? ` • ${p.subgroup}` : '';
+                html += `
+                    <div class="admin-row">
+                        <div class="admin-row-info">
+                            <div class="admin-thumb-container" style="background-color: ${bgAplicado};">
+                                <img src="${p.image || ''}" class="admin-thumb" onerror="this.style.display='none'">
+                            </div>
+                            <div style="overflow:hidden;">
+                                <div style="font-weight:700; color:var(--primary-purple); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.title} <span style="font-size:0.7rem; color:var(--accent-purple);">(${p.code || ''})</span></div>
+                                <div style="font-size:0.72rem; color:var(--accent-purple);">${p.category}${subStr} • ${p.price}</div>
+                            </div>
+                        </div>
+                        <div class="admin-actions">
+                            <button class="action-btn edit-btn" onclick="abrirModalEdicao('${p.id}')" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                            <button class="action-btn delete-btn" onclick="deleteProduct('${p.id}')" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
         }
 
         window.gerarPortfolioPDF = function() {
-            const container = document.getElementById('portfolioPrintContainer');
-            if(!container) return;
-            if (allProducts.length === 0) { mostrarAvisoModal('Atenção', 'Não há peças cadastradas para gerar o portfólio.'); return; }
-
-            const dateStr = new Date().toLocaleDateString('pt-BR');
-            const brandPhone = globalData.brandPhone || '(21) 99477-8733';
-            const corInput = document.getElementById('adminPhotoBgColor')?.value;
-            const corPdfFundo = (globalData && globalData.photoBgColor === 'transparent') ? 'transparent' : (corInput || '#E2A679');
-
-            let html = `<div class="pdf-page"><div class="pdf-cover">${logoUrl ? `<img src="${logoUrl}" style="max-width: 140px; height: auto; object-fit: contain; background: transparent;">` : ''}<h1 style="font-family: 'Playfair Display', serif; font-size: 26pt; color: #2D2438;">AMOR.IM CERÂMICAS</h1><div style="font-size: 11pt; font-weight: 700; color: #6B548E; text-transform: uppercase; letter-spacing: 2px;">Portfólio de Cerâmicas Autorais</div><p style="font-size: 10pt; color: #555555; max-width: 450px; line-height: 1.5; margin-top: 10px;">Peças feitas à mão com atenção aos detalhes, calor e memória.</p><div style="margin-top: 24px; font-size: 9.5pt; color: #2D2438; border-top: 1.5px solid #2D2438; padding-top: 16px;"><div><b>Atendimento:</b> ${brandPhone}</div><div style="margin-top: 4px;"><b>Emissão:</b> ${dateStr}</div></div></div></div>`;
-
+            if (allProducts.length === 0) { mostrarAvisoModal('Atenção', 'Não há peças cadastradas no catálogo.'); return; }
+            const printContainer = document.getElementById('portfolioPrintContainer');
             const itemsPerPage = 6;
             const totalPages = Math.ceil(allProducts.length / itemsPerPage);
+            const dateStr = new Date().toLocaleDateString('pt-BR');
+            const corBg = (globalData.photoBgColor === 'transparent') ? 'transparent' : (globalData.photoBgColor || '#E2A679');
 
-            for (let page = 0; page < totalPages; page++) {
-                const startIdx = page * itemsPerPage;
-                const pageProducts = allProducts.slice(startIdx, startIdx + itemsPerPage);
+            let html = `<div class="pdf-page"><div class="pdf-cover">${logoUrl ? `<img src="${logoUrl}" style="max-width:130px; max-height:130px; object-fit:contain;">` : ''}<h1 style="font-family:'Playfair Display', serif; font-size:28pt; color:#4A3A63; margin-top:8px;">AMOR.IM CERÂMICAS</h1><div style="font-size:12pt; color:#6B548E; font-weight:600; letter-spacing:2px; text-transform:uppercase;">Portfólio Corporativo de Peças Autorais</div><div style="width:60px; height:2px; background:#4A3A63; margin:8px 0;"></div><p style="font-size:10pt; color:#2D2438; max-width:350px; line-height:1.5;">Peças criadas manualmente com afeto e autenticidade em cerâmica. Catálogo completo atualizado em ${dateStr}.</p></div></div>`;
 
-                html += `<div class="pdf-page"><div class="pdf-header"><div style="display:flex; align-items:center; gap:8px;">${logoUrl ? `<img src="${logoUrl}" style="width: 24px; height: 24px; object-fit: contain; background: transparent;">` : ''}<span style="font-family:'Playfair Display', serif; font-weight:700; font-size:11pt; color:#2D2438;">AMOR.IM CERÂMICAS</span></div><div style="font-size: 8pt; color: #6B548E;">Catálogo Autorais</div></div><div class="pdf-grid">`;
+            for (let i = 0; i < totalPages; i++) {
+                const start = i * itemsPerPage;
+                const end = start + itemsPerPage;
+                const pageItems = allProducts.slice(start, end);
+                html += `<div class="pdf-page"><div class="pdf-header"><div style="display:flex; align-items:center; gap:8px;">${logoUrl ? `<img src="${logoUrl}" style="width:24px; height:24px; object-fit:contain;">` : ''}<span style="font-family:'Playfair Display', serif; font-weight:700; color:#4A3A63; font-size:10pt;">AMOR.IM CERÂMICAS • Catálogo</span></div><span style="font-size:8pt; color:#6B548E;">${dateStr}</span></div><div class="pdf-grid">`;
 
-                pageProducts.forEach(p => {
-                    const subText = p.subgroup ? ` - ${p.subgroup}` : '';
-                    html += `<div class="pdf-item"><div class="pdf-tag-group">${p.category}${subText}</div><div class="pdf-item-img-container" style="background-color: ${corPdfFundo};"><img src="${p.image || ''}" alt="${p.title}"></div><div><div class="pdf-item-title">[${p.code || 'S/C'}] ${p.title}</div><div class="pdf-item-price">${p.price}</div></div><div class="pdf-item-desc">${p.description || 'Peça artesanal exclusiva.'}</div></div>`;
+                pageItems.forEach(p => {
+                    const subText = p.subgroup ? ` / ${p.subgroup}` : '';
+                    html += `<div class="pdf-item"><div class="pdf-item-img-container" style="background-color: ${corBg};">${p.image ? `<img src="${p.image}">` : ''}</div><div class="pdf-tag-group">${p.category}${subText}</div><div class="pdf-item-title">${p.title}</div><div class="pdf-item-price">${p.price}</div><div class="pdf-item-desc">${p.description || 'Peça cerâmica artesanal única.'}</div></div>`;
                 });
 
-                html += `</div><div class="pdf-footer"><span><b>WhatsApp:</b> ${brandPhone}</span><span>Página ${page + 1} de ${totalPages}</span></div></div>`;
+                html += `</div><div class="pdf-footer"><span>AMOR.IM CERÂMICAS • Peças Autorais</span><span>Página ${i + 1} de ${totalPages}</span></div></div>`;
             }
 
-            container.innerHTML = html;
+            printContainer.innerHTML = html;
             window.print();
         }
     </script>
