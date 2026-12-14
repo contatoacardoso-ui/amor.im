@@ -164,6 +164,90 @@
             border-color: var(--accent-purple);
         }
 
+        .calc-box {
+            background: var(--bg-yellow);
+            border: 1px solid rgba(74, 58, 99, 0.16);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .calc-items-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 190px;
+            overflow-y: auto;
+        }
+        .calc-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--white);
+            border: 1px solid rgba(74, 58, 99, 0.1);
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 0.78rem;
+            gap: 8px;
+        }
+        .calc-summary-panel {
+            background: var(--white);
+            border: 1px solid rgba(74, 58, 99, 0.14);
+            border-radius: 10px;
+            padding: 9px 11px;
+            font-size: 0.78rem;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .calc-summary-line {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-dark);
+        }
+        .calc-summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            border-top: 1px dashed rgba(74, 58, 99, 0.2);
+            padding-top: 5px;
+            margin-top: 2px;
+        }
+        .pix-cash-toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: #f5f2e2;
+            border: 1px solid rgba(74, 58, 99, 0.16);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            cursor: pointer;
+        }
+        .pix-cash-toggle-row input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary-purple);
+            cursor: pointer;
+        }
+        .presencial-rules-box {
+            background: #f8f6ea;
+            border: 1px solid rgba(74, 58, 99, 0.16);
+            border-left: 4px solid var(--accent-purple);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+        }
+
         #adminPanel { display: none; padding: 16px; flex-grow: 1; width: 100%; max-width: 100%; background: var(--bg-yellow); }
 
         .admin-header {
@@ -620,7 +704,7 @@
             gap: 12px;
         }
         .section-accordion-content.open {
-            max-height: 3500px;
+            max-height: 4500px;
             margin-bottom: 16px;
         }
 
@@ -828,9 +912,9 @@
             z-index: 1100; display: none; align-items: center; justify-content: center; padding: 16px;
         }
         .custom-modal-card {
-            background: var(--bg-yellow); width: 100%; max-width: 420px;
-            border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
-            text-align: center; display: flex; flex-direction: column; gap: 14px;
+            background: var(--bg-yellow); width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto;
+            border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+            text-align: center; display: flex; flex-direction: column; gap: 12px;
             border: 1px solid rgba(74, 58, 99, 0.15); animation: alertPop 0.25s ease;
         }
         .modern-report-modal {
@@ -1256,15 +1340,39 @@
                 </button>
                 <div id="vendaPresencialSectionContent" class="section-accordion-content open">
                     <div class="section-box" style="margin-bottom: 0;">
-                        <h2 class="section-title"><i class="fa-solid fa-barcode"></i> Registrar Venda (Leitor / Câmera / Código)</h2>
+
+                        <div class="presencial-rules-box">
+                            <div style="font-size: 0.88rem; font-weight: 700; color: var(--primary-purple); margin-bottom: 6px;">
+                                <i class="fa-solid fa-sliders"></i> Regras de Preço e Desconto Presencial (Restrito)
+                            </div>
+                            <p class="field-helper" style="margin-bottom: 10px;">
+                                Ajuste o percentual presencial em relação ao preço online (use <strong>+</strong> para aumentar no local, ex.: <code>10</code>, ou <strong>-</strong> para diminuir, ex.: <code>-10</code>) e defina o desconto para Pix ou dinheiro.
+                            </p>
+                            <div class="form-grid-2" style="margin-bottom: 6px;">
+                                <div class="form-group" style="margin-bottom: 4px;">
+                                    <label class="form-label">Ajuste Presencial vs. Online (%):</label>
+                                    <input type="number" id="configAjustePresencialPct" class="form-input" step="0.1" value="0" placeholder="Ex: 10 ou -10">
+                                    <span class="field-helper">Ex.: <code>15</code> = +15% sobre o preço online; <code>-10</code> = -10%.</span>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 4px;">
+                                    <label class="form-label">Desconto Pix / Dinheiro (%):</label>
+                                    <input type="number" id="configDescontoPixDinheiroPct" class="form-input" step="0.1" min="0" max="90" value="5" placeholder="Ex: 5">
+                                    <span class="field-helper">Aplicado quando "Pix ou dinheiro" estiver marcado na calculadora.</span>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-primary" onclick="salvarConfigPresencial()" style="margin-top: 4px; padding: 9px 14px; font-size: 0.82rem;">
+                                <i class="fa-solid fa-floppy-disk"></i> Salvar Percentuais Presenciais
+                            </button>
+                        </div>
+
+                        <h2 class="section-title"><i class="fa-solid fa-calculator"></i> Calculadora de Venda Presencial</h2>
                         <div class="form-group">
                             <label class="form-label">Código da Peça / Código de Barras:</label>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                                <input type="text" id="inputCodigoPresencial" class="form-input" placeholder="Ex: #AMR-1234 (ou use a câmera)" onkeydown="if(event.key==='Enter') lancarVendaPresencialPorCodigo()" style="flex: 1; min-width: 180px;">
-                                <button type="button" class="btn-primary" onclick="lancarVendaPresencialPorCodigo()" style="margin-top: 0; width: auto; padding: 0 14px;"><i class="fa-solid fa-plus"></i> Lançar</button>
+                                <input type="text" id="inputCodigoPresencial" class="form-input" placeholder="Ex: #AMR-1234 (ou use a câmera)" onkeydown="if(event.key==='Enter') { event.preventDefault(); adicionarItemCalculadoraPresencial('painel'); }" style="flex: 1; min-width: 180px;">
+                                <button type="button" class="btn-primary" onclick="adicionarItemCalculadoraPresencial('painel')" style="margin-top: 0; width: auto; padding: 0 14px;"><i class="fa-solid fa-plus"></i> Adicionar</button>
                                 <button type="button" class="btn-primary" onclick="abrirLeitorCamera()" style="margin-top: 0; width: auto; padding: 0 14px; background: var(--accent-purple);"><i class="fa-solid fa-camera"></i> Câmera</button>
                             </div>
-                            <span style="font-size: 0.72rem; color: var(--accent-purple); margin-top: 2px;">Ao lançar, a venda já entra no balanço mensal e nos lançamentos financeiros do mês.</span>
                         </div>
 
                         <div id="cameraScannerWrapper" class="camera-scanner-card">
@@ -1273,6 +1381,40 @@
                             </div>
                             <div id="reader"></div>
                             <button type="button" class="btn-primary" onclick="fecharLeitorCamera()" style="background: #d9534f; margin: 8px auto 0 auto; width: auto; display: inline-flex; padding: 4px 10px; font-size: 0.75rem;"><i class="fa-solid fa-xmark"></i> Fechar</button>
+                        </div>
+
+                        <div class="calc-box">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span style="font-size: 0.78rem; font-weight: 700; color: var(--primary-purple);">Itens da Venda Atual:</span>
+                                <button type="button" onclick="limparCalculadoraPresencial('painel')" style="background: none; border: none; color: #d9534f; font-size: 0.74rem; font-weight: 700; cursor: pointer;">Limpar</button>
+                            </div>
+                            <div id="calcItemsPainel" class="calc-items-list">
+                                <div style="text-align: center; padding: 10px; color: var(--accent-purple); font-size: 0.78rem;">Adicione peças pelo código ou câmera.</div>
+                            </div>
+
+                            <label class="pix-cash-toggle-row" for="chkPixDinheiroPainel">
+                                <span><i class="fa-solid fa-money-bill-wave"></i> Desconto por Pix ou dinheiro (<span id="labelPctPixPainel">5%</span>)</span>
+                                <input type="checkbox" id="chkPixDinheiroPainel" onchange="atualizarResumoCalculadoraPresencial('painel')">
+                            </label>
+
+                            <div class="calc-summary-panel">
+                                <div class="calc-summary-line">
+                                    <span>Subtotal presencial (<span id="labelPctAjustePainel">0%</span>):</span>
+                                    <strong id="calcSubtotalPainel">R$ 0,00</strong>
+                                </div>
+                                <div class="calc-summary-line" style="color: var(--success-text);">
+                                    <span>Desconto Pix / dinheiro:</span>
+                                    <strong id="calcDescontoPainel">- R$ 0,00</strong>
+                                </div>
+                                <div class="calc-summary-total">
+                                    <span>Total a cobrar:</span>
+                                    <span id="calcTotalPainel">R$ 0,00</span>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn-primary" onclick="confirmarVendaPresencialCalculadora('painel')" style="margin-top: 2px;">
+                                <i class="fa-solid fa-check-double"></i> Confirmar e Lançar Venda Presencial
+                            </button>
                         </div>
 
                         <!-- LISTA DE LANÇAMENTOS PRESENCIAIS COM EXCLUSÃO -->
@@ -1574,33 +1716,65 @@
 
     <div id="portfolioPrintContainer"></div>
 
-    <!-- MODAL LANÇAMENTO RÁPIDO DE VENDA PRESENCIAL (TELA DE LOGIN) -->
+    <!-- MODAL CALCULADORA RÁPIDA DE VENDA PRESENCIAL (TELA DE LOGIN) -->
     <div class="custom-modal-overlay" id="quickPresencialModal" onclick="if(event.target===this) fecharModalVendaPresencialRapida()">
         <div class="custom-modal-card" style="text-align: left;">
             <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(74, 58, 99, 0.12); padding-bottom: 8px;">
-                <h3 class="custom-modal-title" style="margin-bottom: 0; font-size: 1.1rem;"><i class="fa-solid fa-store"></i> Lançar Venda Presencial</h3>
+                <h3 class="custom-modal-title" style="margin-bottom: 0; font-size: 1.1rem;"><i class="fa-solid fa-calculator"></i> Calculadora Venda Presencial</h3>
                 <button type="button" onclick="fecharModalVendaPresencialRapida()" style="background: none; border: none; font-size: 1.15rem; color: var(--accent-purple); cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <p class="custom-modal-msg" style="font-size: 0.8rem; color: var(--accent-purple);">
-                Lançamento direto no balanço mensal sem abrir o painel administrativo.
+            <p class="custom-modal-msg" style="font-size: 0.78rem; color: var(--accent-purple);">
+                Adicione peças por código ou câmera e veja o valor calculado na hora.
             </p>
-            <div class="form-group" style="margin-bottom: 4px;">
+            <div class="form-group" style="margin-bottom: 2px;">
                 <label class="form-label">Código da Peça / Código de Barras:</label>
                 <div style="display: flex; gap: 6px;">
-                    <input type="text" id="inputCodigoPresencialRapido" class="form-input" placeholder="Ex: #AMR-1234" onkeydown="if(event.key==='Enter') lancarVendaPresencialRapida()" style="flex: 1;">
-                    <button type="button" class="btn-primary" onclick="abrirLeitorCameraRapido()" style="margin-top: 0; width: auto; padding: 0 12px; background: var(--accent-purple);" title="Ler pela câmera"><i class="fa-solid fa-camera"></i></button>
+                    <input type="text" id="inputCodigoPresencialRapido" class="form-input" placeholder="Ex: #AMR-1234" onkeydown="if(event.key==='Enter') { event.preventDefault(); adicionarItemCalculadoraPresencial('rapido'); }" style="flex: 1;">
+                    <button type="button" class="btn-primary" onclick="adicionarItemCalculadoraPresencial('rapido')" style="margin-top: 0; width: auto; padding: 0 11px;" title="Adicionar item"><i class="fa-solid fa-plus"></i></button>
+                    <button type="button" class="btn-primary" onclick="abrirLeitorCameraRapido()" style="margin-top: 0; width: auto; padding: 0 11px; background: var(--accent-purple);" title="Ler pela câmera"><i class="fa-solid fa-camera"></i></button>
                 </div>
             </div>
-            <div id="cameraScannerRapidoWrapper" class="camera-scanner-card" style="margin-top: 8px;">
+            <div id="cameraScannerRapidoWrapper" class="camera-scanner-card" style="margin-top: 6px;">
                 <div class="camera-scanner-header">
                     <i class="fa-solid fa-camera-rotate"></i> Câmera Traseira
                 </div>
                 <div id="readerQuick"></div>
                 <button type="button" class="btn-primary" onclick="fecharLeitorCameraRapido()" style="background: #d9534f; margin: 8px auto 0 auto; width: auto; display: inline-flex; padding: 4px 10px; font-size: 0.75rem;"><i class="fa-solid fa-xmark"></i> Fechar Câmera</button>
             </div>
-            <div class="modal-action-row" style="margin-top: 6px;">
+
+            <div class="calc-box" style="margin-top: 4px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-size: 0.76rem; font-weight: 700; color: var(--primary-purple);">Itens adicionados:</span>
+                    <button type="button" onclick="limparCalculadoraPresencial('rapido')" style="background: none; border: none; color: #d9534f; font-size: 0.72rem; font-weight: 700; cursor: pointer;">Limpar</button>
+                </div>
+                <div id="calcItemsRapido" class="calc-items-list">
+                    <div style="text-align: center; padding: 8px; color: var(--accent-purple); font-size: 0.76rem;">Nenhuma peça adicionada ainda.</div>
+                </div>
+
+                <label class="pix-cash-toggle-row" for="chkPixDinheiroRapido">
+                    <span><i class="fa-solid fa-money-bill-wave"></i> Desconto por Pix ou dinheiro (<span id="labelPctPixRapido">5%</span>)</span>
+                    <input type="checkbox" id="chkPixDinheiroRapido" onchange="atualizarResumoCalculadoraPresencial('rapido')">
+                </label>
+
+                <div class="calc-summary-panel">
+                    <div class="calc-summary-line">
+                        <span>Subtotal presencial (<span id="labelPctAjusteRapido">0%</span>):</span>
+                        <strong id="calcSubtotalRapido">R$ 0,00</strong>
+                    </div>
+                    <div class="calc-summary-line" style="color: var(--success-text);">
+                        <span>Desconto Pix / dinheiro:</span>
+                        <strong id="calcDescontoRapido">- R$ 0,00</strong>
+                    </div>
+                    <div class="calc-summary-total">
+                        <span>Total a cobrar:</span>
+                        <span id="calcTotalRapido">R$ 0,00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-action-row" style="margin-top: 4px;">
                 <button type="button" class="btn-modal-thin" onclick="fecharModalVendaPresencialRapida()" style="background: #e2dfcf; color: var(--primary-purple);">Fechar</button>
-                <button type="button" class="btn-modal-thin" onclick="lancarVendaPresencialRapida()" style="background: var(--primary-purple); color: var(--white);"><i class="fa-solid fa-check"></i> Lançar Venda</button>
+                <button type="button" class="btn-modal-thin" onclick="confirmarVendaPresencialCalculadora('rapido')" style="background: var(--primary-purple); color: var(--white);"><i class="fa-solid fa-check"></i> Lançar Venda</button>
             </div>
         </div>
     </div>
@@ -2012,6 +2186,14 @@
         let lancamentosObj = {};
         let fichasObj = {};
 
+        let presencialConfig = {
+            ajustePresencialPct: 0,
+            descontoPixDinheiroPct: 5
+        };
+
+        let calcItemsRapido = [];
+        let calcItemsPainel = [];
+
         let modalInputCallback = null;
         let confirmModalCallback = null;
         let currentOrderSubTab = sessionStorage.getItem('amorim_subtab') || 'aguardando_pagamento';
@@ -2180,6 +2362,9 @@
             atualizarLabelsPeriodo();
             atualizarCategoriasLancamento();
             calcularSimulacaoPeca();
+            sincronizarCamposConfigPresencial();
+            atualizarResumoCalculadoraPresencial('rapido');
+            atualizarResumoCalculadoraPresencial('painel');
 
             if (sessionStorage.getItem('amorim_admin_logged') === 'true') {
                 const loginScreen = document.getElementById('loginScreen');
@@ -2190,10 +2375,252 @@
                 const savedTab = sessionStorage.getItem('amorim_activetab') || 'site';
                 switchTab(savedTab, false);
             }
+            carregarConfigPresencialTempoReal();
             carregarEncomendasTempoReal();
             carregarVendasPresenciaisTempoReal();
             carregarDadosFinanceirosTempoReal();
         });
+
+        function sincronizarCamposConfigPresencial() {
+            const ajusteInput = document.getElementById('configAjustePresencialPct');
+            const pixInput = document.getElementById('configDescontoPixDinheiroPct');
+            if (ajusteInput) ajusteInput.value = presencialConfig.ajustePresencialPct;
+            if (pixInput) pixInput.value = presencialConfig.descontoPixDinheiroPct;
+        }
+
+        function carregarConfigPresencialTempoReal() {
+            onValue(ref(db, 'amorim/presencial_config'), (snap) => {
+                const val = snap.val();
+                if (val) {
+                    presencialConfig = {
+                        ajustePresencialPct: parseFloat(val.ajustePresencialPct) || 0,
+                        descontoPixDinheiroPct: Math.max(0, parseFloat(val.descontoPixDinheiroPct) || 0)
+                    };
+                }
+                sincronizarCamposConfigPresencial();
+                atualizarResumoCalculadoraPresencial('rapido');
+                atualizarResumoCalculadoraPresencial('painel');
+            });
+        }
+
+        window.salvarConfigPresencial = function() {
+            const ajusteVal = parseFloat(document.getElementById('configAjustePresencialPct')?.value);
+            const descontoVal = parseFloat(document.getElementById('configDescontoPixDinheiroPct')?.value);
+
+            const ajusteClean = Number.isNaN(ajusteVal) ? 0 : ajusteVal;
+            const descontoClean = Number.isNaN(descontoVal) ? 0 : Math.min(90, Math.max(0, descontoVal));
+
+            presencialConfig = {
+                ajustePresencialPct: ajusteClean,
+                descontoPixDinheiroPct: descontoClean
+            };
+
+            set(ref(db, 'amorim/presencial_config'), presencialConfig).then(() => {
+                atualizarResumoCalculadoraPresencial('rapido');
+                atualizarResumoCalculadoraPresencial('painel');
+                mostrarAvisoModal('Percentuais Salvos', `Ajuste presencial: ${ajusteClean >= 0 ? '+' : ''}${ajusteClean}% | Desconto Pix/Dinheiro: ${descontoClean}%`);
+            });
+        }
+
+        function obterListaCalculadora(alvo) {
+            return alvo === 'rapido' ? calcItemsRapido : calcItemsPainel;
+        }
+
+        function definirListaCalculadora(alvo, novaLista) {
+            if (alvo === 'rapido') calcItemsRapido = novaLista;
+            else calcItemsPainel = novaLista;
+        }
+
+        function calcularPrecoUnitarioPresencial(precoOnlineNumerico) {
+            const fator = 1 + ((parseFloat(presencialConfig.ajustePresencialPct) || 0) / 100);
+            return Math.max(0, precoOnlineNumerico * fator);
+        }
+
+        window.adicionarItemCalculadoraPresencial = function(alvo) {
+            const isRapido = alvo === 'rapido';
+            const inputEl = document.getElementById(isRapido ? 'inputCodigoPresencialRapido' : 'inputCodigoPresencial');
+            const codeInput = (inputEl?.value || '').trim().toUpperCase().replace('#', '');
+
+            if (!codeInput) {
+                mostrarAvisoModal('Atenção', 'Digite ou escaneie o código da peça.');
+                return;
+            }
+
+            const foundProd = allProducts.find(p => {
+                const pCode = (p.code || '').toUpperCase().replace('#', '');
+                return pCode === codeInput || pCode.endsWith(codeInput);
+            });
+
+            if (!foundProd) {
+                mostrarAvisoModal('Não Encontrada', `Nenhuma peça cadastrada com o código "${codeInput}".`);
+                return;
+            }
+
+            const precoBaseOnline = parseMoeda(foundProd.price);
+            const listaAtual = obterListaCalculadora(alvo);
+            const existente = listaAtual.find(item => item.productId === foundProd.id);
+
+            if (existente) {
+                existente.qtd += 1;
+            } else {
+                listaAtual.push({
+                    uid: `${foundProd.id}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                    productId: foundProd.id,
+                    title: foundProd.title || 'Peça Presencial',
+                    code: foundProd.code || ('#' + codeInput),
+                    precoBaseOnline,
+                    qtd: 1
+                });
+            }
+
+            definListaCalculadora(alvo, listaAtual);
+            if (inputEl) {
+                inputEl.value = '';
+                inputEl.focus();
+            }
+            atualizarResumoCalculadoraPresencial(alvo);
+        }
+
+        window.alterarQtdItemCalculadora = function(alvo, uid, delta) {
+            let lista = obterListaCalculadora(alvo).map(item => {
+                if (item.uid === uid) {
+                    return { ...item, qtd: item.qtd + delta };
+                }
+                return item;
+            }).filter(item => item.qtd > 0);
+
+            definListaCalculadora(alvo, lista);
+            atualizarResumoCalculadoraPresencial(alvo);
+        }
+
+        window.removerItemCalculadora = function(alvo, uid) {
+            const lista = obterListaCalculadora(alvo).filter(item => item.uid !== uid);
+            definListaCalculadora(alvo, lista);
+            atualizarResumoCalculadoraPresencial(alvo);
+        }
+
+        window.limparCalculadoraPresencial = function(alvo) {
+            definListaCalculadora(alvo, []);
+            const chk = document.getElementById(alvo === 'rapido' ? 'chkPixDinheiroRapido' : 'chkPixDinheiroPainel');
+            if (chk) chk.checked = false;
+            atualizarResumoCalculadoraPresencial(alvo);
+        }
+
+        window.atualizarResumoCalculadoraPresencial = function(alvo) {
+            const isRapido = alvo === 'rapido';
+            const lista = obterListaCalculadora(alvo);
+            const listEl = document.getElementById(isRapido ? 'calcItemsRapido' : 'calcItemsPainel');
+            const chkPix = document.getElementById(isRapido ? 'chkPixDinheiroRapido' : 'chkPixDinheiroPainel');
+            const subEl = document.getElementById(isRapido ? 'calcSubtotalRapido' : 'calcSubtotalPainel');
+            const descEl = document.getElementById(isRapido ? 'calcDescontoRapido' : 'calcDescontoPainel');
+            const totEl = document.getElementById(isRapido ? 'calcTotalRapido' : 'calcTotalPainel');
+            const pctAjusteEl = document.getElementById(isRapido ? 'labelPctAjusteRapido' : 'labelPctAjustePainel');
+            const pctPixEl = document.getElementById(isRapido ? 'labelPctPixRapido' : 'labelPctPixPainel');
+
+            const ajustePct = parseFloat(presencialConfig.ajustePresencialPct) || 0;
+            const descontoPct = chkPix?.checked ? (parseFloat(presencialConfig.descontoPixDinheiroPct) || 0) : 0;
+
+            if (pctAjusteEl) {
+                pctAjusteEl.textContent = ajustePct === 0 ? 'sem ajuste' : `${ajustePct > 0 ? '+' : ''}${ajustePct}%`;
+            }
+            if (pctPixEl) {
+                pctPixEl.textContent = `${parseFloat(presencialConfig.descontoPixDinheiroPct) || 0}%`;
+            }
+
+            let subtotal = 0;
+
+            if (listEl) {
+                if (!lista.length) {
+                    listEl.innerHTML = '<div style="text-align: center; padding: 8px; color: var(--accent-purple); font-size: 0.76rem;">Nenhuma peça adicionada ainda.</div>';
+                } else {
+                    listEl.innerHTML = lista.map(item => {
+                        const precoUnitPresencial = calcularPrecoUnitarioPresencial(item.precoBaseOnline);
+                        const linhaSubtotal = precoUnitPresencial * item.qtd;
+                        subtotal += linhaSubtotal;
+                        return `
+                            <div class="calc-item-row">
+                                <div style="flex: 1; min-width: 0;">
+                                    <div style="font-weight: 700; color: var(--primary-purple); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.title}</div>
+                                    <div style="font-size: 0.71rem; color: var(--accent-purple);">${item.code} • ${formatMoeda(precoUnitPresencial)} un.</div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 5px;">
+                                    <button type="button" onclick="alterarQtdItemCalculadora('${alvo}', '${item.uid}', -1)" style="width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(74,58,99,0.25); background: var(--bg-yellow); font-weight: 700; cursor: pointer;">-</button>
+                                    <span style="font-weight: 700; min-width: 16px; text-align: center;">${item.qtd}</span>
+                                    <button type="button" onclick="alterarQtdItemCalculadora('${alvo}', '${item.uid}', 1)" style="width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(74,58,99,0.25); background: var(--bg-yellow); font-weight: 700; cursor: pointer;">+</button>
+                                    <span style="font-weight: 700; color: var(--primary-purple); min-width: 62px; text-align: right;">${formatMoeda(linhaSubtotal)}</span>
+                                    <button type="button" onclick="removerItemCalculadora('${alvo}', '${item.uid}')" style="background: none; border: none; color: #d9534f; cursor: pointer; padding: 2px;" title="Remover"><i class="fa-solid fa-xmark"></i></button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            const valorDesconto = subtotal * (descontoPct / 100);
+            const totalFinal = Math.max(0, subtotal - valorDesconto);
+
+            if (subEl) subEl.textContent = formatMoeda(subtotal);
+            if (descEl) descEl.textContent = `- ${formatMoeda(valorDesconto)}`;
+            if (totEl) totEl.textContent = formatMoeda(totalFinal);
+        }
+
+        window.confirmarVendaPresencialCalculadora = function(alvo) {
+            const isRapido = alvo === 'rapido';
+            const lista = obterListaCalculadora(alvo);
+            if (!lista.length) {
+                mostrarAvisoModal('Atenção', 'Adicione ao menos uma peça antes de lançar a venda.');
+                return;
+            }
+
+            const chkPix = document.getElementById(isRapido ? 'chkPixDinheiroRapido' : 'chkPixDinheiroPainel');
+            const usouPixDinheiro = Boolean(chkPix?.checked);
+            const descontoPct = usouPixDinheiro ? (parseFloat(presencialConfig.descontoPixDinheiroPct) || 0) : 0;
+            const fatorDesconto = 1 - (descontoPct / 100);
+
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('pt-BR');
+            const monthYear = `${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+            const year = String(now.getFullYear());
+            const baseTs = now.getTime();
+
+            const promessas = [];
+            let totalLancado = 0;
+            let totalUnidadesLancadas = 0;
+
+            lista.forEach((item, idx) => {
+                const precoUnitPresencial = calcularPrecoUnitarioPresencial(item.precoBaseOnline);
+                const precoUnitFinal = precoUnitPresencial * fatorDesconto;
+
+                for (let u = 0; u < item.qtd; u++) {
+                    totalLancado += precoUnitFinal;
+                    totalUnidadesLancadas += 1;
+                    promessas.push(
+                        set(push(ref(db, 'amorim/presencial_sales')), {
+                            productId: item.productId,
+                            title: item.title,
+                            code: item.code,
+                            price: formatMoeda(precoUnitFinal),
+                            baseOnlinePrice: formatMoeda(item.precoBaseOnline),
+                            ajustePresencialPct: parseFloat(presencialConfig.ajustePresencialPct) || 0,
+                            pixDinheiroDiscountPct: descontoPct,
+                            paymentMethod: usouPixDinheiro ? 'Pix/Dinheiro' : 'Padrão',
+                            timestamp: baseTs + idx * 10 + u,
+                            dateStr,
+                            monthYear,
+                            year
+                        })
+                    );
+                }
+            });
+
+            Promise.all(promessas).then(() => {
+                limparCalculadoraPresencial(alvo);
+                mostrarAvisoModal(
+                    'Venda Presencial Lançada',
+                    `${totalUnidadesLancadas} peça(s) lançada(s) no balanço mensal (${monthYear}) no total de ${formatMoeda(totalLancado)}!`
+                );
+            });
+        }
 
         window.mostrarAvisoModal = function(titulo, mensagem) {
             const titleEl = document.getElementById('alertModalTitle');
@@ -2252,6 +2679,7 @@
             const modalEl = document.getElementById('quickPresencialModal');
             const inputEl = document.getElementById('inputCodigoPresencialRapido');
             if (modalEl) modalEl.style.display = 'flex';
+            atualizarResumoCalculadoraPresencial('rapido');
             if (inputEl) {
                 inputEl.value = '';
                 setTimeout(() => inputEl.focus(), 120);
@@ -2284,7 +2712,7 @@
                 fecharLeitorCameraRapido();
                 const codeInput = document.getElementById('inputCodigoPresencialRapido');
                 if (codeInput) codeInput.value = decodedText;
-                lancarVendaPresencialRapida();
+                adicionarItemCalculadoraPresencial('rapido');
             }, (error) => {});
         }
 
@@ -2294,45 +2722,6 @@
             if (html5QrCodeScannerQuick) {
                 html5QrCodeScannerQuick.clear().catch(err => console.error(err));
             }
-        }
-
-        window.lancarVendaPresencialRapida = function() {
-            const inputEl = document.getElementById('inputCodigoPresencialRapido');
-            const codeInput = (inputEl?.value || '').trim().toUpperCase().replace('#', '');
-            if (!codeInput) {
-                mostrarAvisoModal('Atenção', 'Digite ou escaneie o código da peça.');
-                return;
-            }
-
-            const foundProd = allProducts.find(p => {
-                const pCode = (p.code || '').toUpperCase().replace('#', '');
-                return pCode === codeInput || pCode.endsWith(codeInput);
-            });
-
-            if (!foundProd) {
-                mostrarAvisoModal('Não Encontrada', `Nenhuma peça cadastrada com o código "${codeInput}".`);
-                return;
-            }
-
-            const now = new Date();
-            const saleData = {
-                productId: foundProd.id,
-                title: foundProd.title,
-                code: foundProd.code || ('#' + codeInput),
-                price: foundProd.price,
-                timestamp: now.getTime(),
-                dateStr: now.toLocaleDateString('pt-BR'),
-                monthYear: `${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`,
-                year: String(now.getFullYear())
-            };
-
-            set(push(ref(db, 'amorim/presencial_sales')), saleData).then(() => {
-                if (inputEl) {
-                    inputEl.value = '';
-                    inputEl.focus();
-                }
-                mostrarAvisoModal('Venda Presencial Registrada', `Venda de "${foundProd.title}" (${foundProd.price}) lançada no balanço mensal!`);
-            });
         }
 
         window.verificarSenha = function() {
@@ -2384,6 +2773,8 @@
                 const activeSub = sessionStorage.getItem('amorim_subtab') || 'aguardando_pagamento';
                 switchOrderTab(activeSub, false);
             } else if (tabName === 'vendas') {
+                sincronizarCamposConfigPresencial();
+                atualizarResumoCalculadoraPresencial('painel');
                 atualizarResumoConsolidadoGeral();
                 renderizarListaVendasPresenciais();
             } else if (tabName === 'financeiro') {
@@ -2752,6 +3143,8 @@
 
                 renderAdminProductsList();
                 preencherSelectCatalogo();
+                atualizarResumoCalculadoraPresencial('rapido');
+                atualizarResumoCalculadoraPresencial('painel');
             } else {
                 const adminList = document.getElementById('adminProductsList');
                 if(adminList) adminList.innerHTML = '<div class="loading">Nenhuma peça cadastrada.</div>';
@@ -3007,6 +3400,7 @@
 
             container.innerHTML = lista.map(item => {
                 const tituloEscapado = (item.title || 'Peça Presencial').replace(/'/g, "\\'");
+                const tagPagto = item.paymentMethod === 'Pix/Dinheiro' ? ' • Pix/Dinheiro' : '';
                 return `
                     <div class="entry-row">
                         <div class="entry-main">
@@ -3014,7 +3408,7 @@
                                 <span class="entry-badge badge-receita">PRESENCIAL</span>
                                 ${item.title || 'Peça Presencial'} ${item.code ? `(${item.code})` : ''}
                             </div>
-                            <div class="entry-meta">Data: ${item.infoData.dataFormatada} • Período: ${item.infoData.periodo}</div>
+                            <div class="entry-meta">Data: ${item.infoData.dataFormatada} • Período: ${item.infoData.periodo}${tagPagto}</div>
                         </div>
                         <div style="display: flex; align-items: center; gap: 10px;">
                             <span class="entry-amount amount-receita">${formatMoeda(item.valorNumerico)}</span>
@@ -3359,39 +3753,6 @@
             `).join('');
         }
 
-        window.lancarVendaPresencialPorCodigo = function() {
-            const inputEl = document.getElementById('inputCodigoPresencial');
-            const codeInput = (inputEl?.value || '').trim().toUpperCase().replace('#', '');
-            if (!codeInput) { mostrarAvisoModal('Atenção', 'Digite ou escaneie o código da peça.'); return; }
-
-            let foundProd = allProducts.find(p => {
-                let pCode = (p.code || '').toUpperCase().replace('#', '');
-                return pCode === codeInput || pCode.endsWith(codeInput);
-            });
-
-            if (!foundProd) {
-                mostrarAvisoModal('Não Encontrada', `Nenhuma peça cadastrada com o código "${codeInput}".`);
-                return;
-            }
-
-            const now = new Date();
-            const saleData = {
-                productId: foundProd.id,
-                title: foundProd.title,
-                code: foundProd.code || ('#' + codeInput),
-                price: foundProd.price,
-                timestamp: now.getTime(),
-                dateStr: now.toLocaleDateString('pt-BR'),
-                monthYear: `${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`,
-                year: String(now.getFullYear())
-            };
-
-            set(push(ref(db, 'amorim/presencial_sales')), saleData).then(() => {
-                mostrarAvisoModal('Venda Presencial Registrada', `Venda da peça "${foundProd.title}" (${foundProd.price}) lançada em Vendas e adicionada automaticamente ao Financeiro!`);
-                if(inputEl) { inputEl.value = ''; inputEl.focus(); }
-            });
-        }
-
         window.abrirLeitorCamera = function() {
             const wrapper = document.getElementById('cameraScannerWrapper');
             if(wrapper) wrapper.style.display = 'block';
@@ -3412,7 +3773,7 @@
                 fecharLeitorCamera();
                 const codeInput = document.getElementById('inputCodigoPresencial');
                 if(codeInput) codeInput.value = decodedText;
-                lancarVendaPresencialPorCodigo();
+                adicionarItemCalculadoraPresencial('painel');
             }, (error) => {});
         }
 
@@ -4219,91 +4580,58 @@
                 document.getElementById('modalMainImgPreview').src = p.image;
                 document.getElementById('modalMainImgContainer').style.backgroundColor = corAtual;
                 document.getElementById('modalMainImgContainer').style.display = 'flex';
-            } else { document.getElementById('modalMainImgContainer').style.display = 'none'; }
+            } else {
+                document.getElementById('modalMainImgContainer').style.display = 'none';
+            }
 
             document.getElementById('modalProdDesc').value = p.description || '';
             document.getElementById('modalExtraImagesContainer').innerHTML = '';
-            if (p.extraImages && Array.isArray(p.extraImages)) p.extraImages.forEach(img => adicionarCampoExtraImgModal(img));
+            if (p.extraImages && Array.isArray(p.extraImages)) { p.extraImages.forEach(imgUrl => adicionarCampoExtraImgModal(imgUrl)); }
 
             document.getElementById('editProductModal').style.display = 'flex';
         }
 
-        window.fecharModalEdicao = function() { document.getElementById('editProductModal').style.display = 'none'; }
-        window.deletarProduto = function(id) { abrirModalConfirmacao(() => { remove(ref(db, `amorim/products/${id}`)).then(() => mostrarAvisoModal('Excluído', 'Peça excluída!')); }); }
+        window.fecharModalEdicao = function() {
+            document.getElementById('editProductModal').style.display = 'none';
+        }
+
+        window.deletarProduto = function(id) {
+            abrirModalConfirmacao(() => { remove(ref(db, `amorim/products/${id}`)).then(() => mostrarAvisoModal('Excluído', 'Peça excluída!')); });
+        }
 
         window.gerarPortfolioPDF = function() {
-            if (!allProducts || allProducts.length === 0) { mostrarAvisoModal("Catálogo Vazio", "Aguarde carregar as peças."); return; }
-            const container = document.getElementById('portfolioPrintContainer');
+            if (allProducts.length === 0) { mostrarAvisoModal('Atenção', 'Não há peças no catálogo.'); return; }
+            const printContainer = document.getElementById('portfolioPrintContainer');
             const corInput = document.getElementById('adminPhotoBgColor')?.value;
-            const photoBg = (globalData && globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
-            
-            let produtosOrdenados = [];
-            let categoriasMap = {};
-            
-            allProducts.forEach(p => {
-                let catRaw = p.category || 'Outros';
-                let subRaw = p.subgroup || 'Geral';
-                let catKey = catRaw.trim().toLowerCase();
-                let subKey = subRaw.trim().toLowerCase();
+            const bgCorFinal = (globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
 
-                if (!categoriasMap[catKey]) {
-                    categoriasMap[catKey] = { nomeReal: catRaw.trim(), subgrupos: {} };
-                }
-                if (!categoriasMap[catKey].subgrupos[subKey]) {
-                    categoriasMap[catKey].subgrupos[subKey] = { nomeReal: subRaw.trim(), items: [] };
-                }
-                categoriasMap[catKey].subgrupos[subKey].items.push(p);
-            });
+            let html = `<div class="pdf-page"><div class="pdf-cover">`;
+            if (logoUrl) html += `<img src="${logoUrl}" style="width: 110px; height: 110px; object-fit: contain; margin-bottom: 16px;">`;
+            html += `<h1 style="font-family:'Playfair Display',serif; font-size:24pt; color:#2D2438;">AMOR.IM CERÂMICAS</h1>
+                     <p style="font-size:12pt; color:#6B548E;">Catálogo Autoral & Portfólio Corporativo</p>
+                     <p style="font-size:9pt; color:#6B548E; margin-top:24px;">Gerado em ${new Date().toLocaleDateString('pt-BR')}</p></div></div>`;
 
-            let chavesCategorias = Object.keys(categoriasMap).sort();
-            
-            chavesCategorias.forEach(catKey => {
-                let catObj = categoriasMap[catKey];
-                let chavesSubgrupos = Object.keys(catObj.subgrupos).sort();
-
-                chavesSubgrupos.forEach(subKey => {
-                    let subObj = catObj.subgrupos[subKey];
-                    subObj.items.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
-                    produtosOrdenados = produtosOrdenados.concat(subObj.items);
-                });
-            });
-
-            let html = `
-                <div class="pdf-page pdf-cover">
-                    <img src="${logoUrl}" style="max-width: 190px; border-radius: 12px; margin-bottom: 5px;">
-                    <h1 style="font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #4A3A63;">AMOR.IM CERÂMICAS</h1>
-                    <p style="font-size: 1.15rem; color: #6B548E; font-weight: 600; text-transform: uppercase;">Portfólio Corporativo & Catálogo</p>
-                    <div style="width: 60px; height: 2px; background: #6B548E; margin: 10px 0;"></div>
-                    <div style="font-size: 0.9rem; color: #555; max-width: 420px; text-align: center;">Peças autorais modeladas à mão com afeto e exclusividade.</div>
-                </div>
-            `;
-
-            let pagesProducts = [];
-            for (let i = 0; i < produtosOrdenados.length; i += 6) { pagesProducts.push(produtosOrdenados.slice(i, i + 6)); }
-
-            pagesProducts.forEach((pageItems, pageIndex) => {
-                html += `
-                    <div class="pdf-page">
-                        <div class="pdf-header"><span style="font-weight: 700; color: #4A3A63; font-family: 'Playfair Display', serif; font-size: 9pt;">AMOR.IM CERÂMICAS</span></div>
-                        <div class="pdf-grid">
-                `;
+            const itemsPerPage = 6;
+            for (let i = 0; i < allProducts.length; i += itemsPerPage) {
+                const pageItems = allProducts.slice(i, i + itemsPerPage);
+                html += `<div class="pdf-page">
+                    <div class="pdf-header"><span style="font-family:'Playfair Display',serif; font-weight:700; color:#2D2438;">AMOR.IM CERÂMICAS</span><span style="font-size:8pt; color:#6B548E;">Portfólio</span></div>
+                    <div class="pdf-grid">`;
                 pageItems.forEach(p => {
-                    let tagTexto = p.subgroup && p.subgroup !== 'Geral' ? `${p.category} › ${p.subgroup}` : p.category;
-                    html += `
-                        <div class="pdf-item">
-                            <span class="pdf-tag-group">${tagTexto}</span>
-                            <div class="pdf-item-img-container" style="background-color: ${photoBg};"><img src="${p.image || ''}" alt="${p.title}"></div>
-                            <div class="pdf-item-title">${p.title}</div>
-                            <div class="pdf-item-price">${p.price}</div>
-                        </div>
-                    `;
+                    const subTexto = p.subgroup ? ` - ${p.subgroup}` : '';
+                    html += `<div class="pdf-item">
+                        <div class="pdf-tag-group">${p.category}${subTexto}</div>
+                        <div class="pdf-item-img-container" style="background-color: ${bgCorFinal};"><img src="${p.image || ''}" alt="${p.title}"></div>
+                        <div class="pdf-item-title">${p.title}</div>
+                        <div class="pdf-item-price">${p.price}</div>
+                        ${p.description ? `<div class="pdf-item-desc">${p.description}</div>` : ''}
+                    </div>`;
                 });
-                html += `</div><div class="pdf-footer"><span>www.amorimceramicas.com.br</span><span>Pág. ${pageIndex + 2}</span></div></div>`;
-            });
-
-            container.innerHTML = html;
-            setTimeout(() => { window.print(); }, 500);
+                html += `</div><div class="pdf-footer"><span>Amor.Im Cerâmicas</span><span>Página ${Math.floor(i / itemsPerPage) + 2}</span></div></div>`;
+            }
+            printContainer.innerHTML = html;
+            window.print();
         }
     </script>
 </body>
-</html
+</html>
