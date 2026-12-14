@@ -940,12 +940,17 @@
             return canvas.toDataURL('image/png');
         }
 
-        function configurarPWA() {
-            if (window.location.protocol === 'file:') {
-                atualizarEstadoBotaoInstalacao();
-                return;
+        function jsonParaBase64Utf8(obj) {
+            const jsonStr = JSON.stringify(obj);
+            const bytes = new TextEncoder().encode(jsonStr);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) {
+                bin += String.fromCharCode(bytes[i]);
             }
+            return btoa(bin);
+        }
 
+        function configurarPWA() {
             const icon192 = gerarIconePngApp(192);
             const icon512 = gerarIconePngApp(512);
             const baseUrl = window.location.href.split('#')[0].split('?')[0];
@@ -958,9 +963,9 @@
             const manifestObj = {
                 name: "Amor.im Financeiro",
                 short_name: "Amor.im Financeiro",
-                id: financeiroUrl,
+                id: "./financeiro.html",
                 start_url: financeiroUrl,
-                scope: financeiroUrl,
+                scope: "./",
                 display: "standalone",
                 background_color: "#FEFEF0",
                 theme_color: "#4A3A63",
@@ -968,8 +973,8 @@
                 icons
             };
 
-            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-            const manifestBlobUrl = URL.createObjectURL(manifestBlob);
+            const manifestBase64 = jsonParaBase64Utf8(manifestObj);
+            const manifestHref = `data:application/manifest+json;base64,${manifestBase64}`;
 
             let manifestLink = document.querySelector('link[rel="manifest"]');
             if (!manifestLink) {
@@ -977,20 +982,7 @@
                 manifestLink.rel = 'manifest';
                 document.head.appendChild(manifestLink);
             }
-            manifestLink.href = manifestBlobUrl;
-
-            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
-                const swCode = `
-                    self.addEventListener('install', (e) => self.skipWaiting());
-                    self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
-                    self.addEventListener('fetch', (e) => {
-                        e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
-                    });
-                `;
-                const swBlob = new Blob([swCode], { type: "application/javascript" });
-                const swBlobUrl = URL.createObjectURL(swBlob);
-                navigator.serviceWorker.register(swBlobUrl, { scope: './financeiro.html' }).catch(() => {});
-            }
+            manifestLink.href = manifestHref;
 
             atualizarEstadoBotaoInstalacao();
         }
