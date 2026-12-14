@@ -28,7 +28,9 @@
             --text-dark: #2D2438;
             --white: #FFFFFF;
             --shadow: 0 8px 24px rgba(74, 58, 99, 0.08);
+            --modal-shadow: 0 20px 50px rgba(45, 36, 56, 0.22);
             --radius: 16px;
+            --modal-radius: 18px;
             --success-bg: #e2f0d9;
             --success-text: #274e13;
             --danger-bg: #f4cccc;
@@ -840,12 +842,12 @@
 
         .btn-primary {
             background: var(--primary-purple); color: white; border: none; padding: 12px 18px;
-            border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+            border-radius: 10px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
             width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px;
             margin-top: 8px; -webkit-appearance: none;
-            transition: opacity 0.2s;
+            transition: all 0.2s;
         }
-        .btn-primary:hover { opacity: 0.9; }
+        .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
 
         .modal-action-row {
             display: flex;
@@ -853,21 +855,21 @@
             margin-top: 12px;
         }
         .btn-modal-thin {
-            padding: 8px 12px;
-            font-size: 0.8rem;
-            border-radius: 8px;
-            font-weight: 600;
+            padding: 9px 14px;
+            font-size: 0.82rem;
+            border-radius: 10px;
+            font-weight: 700;
             cursor: pointer;
-            border: none;
+            border: 1px solid rgba(74, 58, 99, 0.14);
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            gap: 6px;
             -webkit-appearance: none;
-            transition: opacity 0.2s;
+            transition: all 0.2s;
         }
-        .btn-modal-thin:hover { opacity: 0.9; }
+        .btn-modal-thin:hover { opacity: 0.92; }
 
         .btn-secondary-modern {
             background: var(--accent-purple); color: white; border: none; padding: 12px 16px;
@@ -974,43 +976,134 @@
             line-height: 1.35;
         }
 
+        /* =========================================================
+           POP-UPS / MODAIS MODERNOS UNIFICADOS COM O DESIGN AMOR.IM
+           ========================================================= */
         .custom-modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(45, 36, 56, 0.65); backdrop-filter: blur(5px);
-            z-index: 1100; display: none; align-items: center; justify-content: center; padding: 16px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(45, 36, 56, 0.52);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(7px);
+            z-index: 1100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
         }
+
+        .custom-modal-card,
+        .modern-report-modal,
+        .edit-product-modal-card {
+            background: var(--white);
+            width: 100%;
+            border-radius: var(--modal-radius);
+            box-shadow: var(--modal-shadow);
+            border: 1.5px solid rgba(74, 58, 99, 0.16);
+            border-top: 4px solid var(--primary-purple);
+            animation: alertPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+        }
+
         .custom-modal-card {
-            background: var(--bg-yellow); width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto;
-            border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
-            text-align: center; display: flex; flex-direction: column; gap: 12px;
-            border: 1px solid rgba(74, 58, 99, 0.15); animation: alertPop 0.25s ease;
+            max-width: 440px;
+            max-height: 92vh;
+            overflow-y: auto;
+            padding: 22px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
+
         .modern-report-modal {
-            background: var(--white); width: 100%; max-width: 650px; max-height: 88vh;
-            border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
-            display: flex; flex-direction: column; border: 1px solid rgba(74, 58, 99, 0.15);
-            animation: alertPop 0.25s ease; text-align: left; overflow: hidden;
+            max-width: 650px;
+            max-height: 88vh;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
         }
-        .modern-report-body {
-            overflow-y: auto; max-height: calc(88vh - 90px); padding-right: 4px;
-            display: flex; flex-direction: column; gap: 16px;
-        }
-        @keyframes alertPop {
-            0% { transform: scale(0.95); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        .custom-modal-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--primary-purple); font-weight: 700; }
-        .custom-modal-msg { font-size: 0.88rem; color: var(--text-dark); line-height: 1.4; }
 
         .edit-product-modal-card {
-            background: var(--white); width: 100%; max-width: 520px; max-height: 90vh;
-            border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
-            display: flex; flex-direction: column; border: 1px solid rgba(74, 58, 99, 0.15);
-            animation: alertPop 0.25s ease; text-align: left; overflow: hidden;
+            max-width: 520px;
+            max-height: 90vh;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
         }
+
+        .modal-header-modern {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(74, 58, 99, 0.12);
+            padding-bottom: 12px;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+
+        .modal-close-modern {
+            background: var(--bg-yellow);
+            border: 1px solid rgba(74, 58, 99, 0.18);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            color: var(--primary-purple);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+        .modal-close-modern:hover {
+            background: var(--primary-purple);
+            color: var(--white);
+            border-color: var(--primary-purple);
+        }
+
+        .modern-report-body {
+            overflow-y: auto;
+            max-height: calc(88vh - 90px);
+            padding-right: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        @keyframes alertPop {
+            0% { transform: scale(0.95) translateY(6px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .custom-modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--primary-purple);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .custom-modal-msg {
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            line-height: 1.48;
+        }
+
         .edit-product-modal-body {
-            overflow-y: auto; max-height: calc(90vh - 80px); padding-right: 4px;
-            display: flex; flex-direction: column; gap: 12px;
+            overflow-y: auto;
+            max-height: calc(90vh - 80px);
+            padding-right: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
 
         .logo-preview { width: 50px; height: 50px; object-fit: contain; background: transparent; }
@@ -1712,7 +1805,7 @@
                 <div id="fin-sub-custos-peca" class="finance-sub-content">
                     <div class="didactic-guide-box">
                         <div class="didactic-guide-title"><i class="fa-solid fa-mug-hot"></i> Para que serve a Ficha de Custo por Peça</div>
-                        <div>Ajuda a descobrir quanto custa produzir <strong>uma única peça</strong> somando argila (calculada automaticamente pelo peso da peça e valor do pacote de 10kg), queimas, insumos/embalagem e mão de obra, sugerindo um preço de venda com a margem de lucro desejada.</div>
+                        <div>Ajuda a descobrir quanto custa produzir <strong>uma única peça</strong> somando argila (calculada automaticamente pelo peso e pacote de 10kg), queimas, insumos/embalagem e mão de obra (calculada automaticamente pelo tempo e valor/hora), sugerindo um preço de venda com a margem desejada.</div>
                     </div>
 
                     <div class="section-box">
@@ -1755,6 +1848,30 @@
                                 </div>
                             </div>
 
+                            <!-- CÁLCULO AUTOMÁTICO DE MÃO DE OBRA -->
+                            <div class="clay-calc-subbox">
+                                <div class="clay-calc-header">
+                                    <i class="fa-solid fa-clock"></i> Cálculo Automático de Mão de Obra (Tempo × Valor/Hora)
+                                </div>
+                                <div class="form-grid-2">
+                                    <div class="form-group" style="margin-bottom: 6px;">
+                                        <label class="form-label">Tempo para Fazer a Peça (horas):</label>
+                                        <input type="number" id="pecaTempoHoras" class="form-input" min="0" step="0.05" placeholder="Ex: 1.5 (1h30) ou 0.5 (30min)" oninput="calcularSimulacaoPeca()">
+                                        <span class="field-helper">Use decimal de hora: ex. <code>0.5</code> = 30min, <code>1</code> = 1h, <code>1.5</code> = 1h30.</span>
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 6px;">
+                                        <label class="form-label">Valor da Hora Trabalhada (R$):</label>
+                                        <input type="text" id="pecaValorHora" class="form-input" placeholder="R$ 0,00" oninput="mascaraMoeda(this); calcularSimulacaoPeca()">
+                                        <span class="field-helper">Quanto vale 1 hora do seu trabalho na peça.</span>
+                                    </div>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label class="form-label">Mão de Obra na Peça (Calculado Automaticamente):</label>
+                                    <input type="text" id="pecaMaoDeObra" class="form-input" value="R$ 0,00" readonly>
+                                    <span id="helperCalculoMaoDeObra" class="field-helper">Fórmula: Tempo (horas) × Valor da Hora Trabalhada.</span>
+                                </div>
+                            </div>
+
                             <div class="form-grid-2">
                                 <div class="form-group">
                                     <label class="form-label">Queimas (Biscoito + Esmalte) (R$):</label>
@@ -1768,17 +1885,10 @@
                                 </div>
                             </div>
 
-                            <div class="form-grid-2">
-                                <div class="form-group">
-                                    <label class="form-label">Mão de Obra (R$):</label>
-                                    <input type="text" id="pecaMaoDeObra" class="form-input" placeholder="R$ 0,00" oninput="mascaraMoeda(this); calcularSimulacaoPeca()">
-                                    <span class="field-helper">Valor do trabalho artesanal / tempo dedicado na peça.</span>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Margem de Lucro Desejada (%):</label>
-                                    <input type="number" id="pecaMargem" class="form-input" value="50" min="0" max="500" oninput="calcularSimulacaoPeca()">
-                                    <span class="field-helper">Percentual aplicado sobre o custo unitário total da peça.</span>
-                                </div>
+                            <div class="form-group">
+                                <label class="form-label">Margem de Lucro Desejada (%):</label>
+                                <input type="number" id="pecaMargem" class="form-input" value="50" min="0" max="500" oninput="calcularSimulacaoPeca()">
+                                <span class="field-helper">Percentual aplicado sobre o custo unitário total da peça.</span>
                             </div>
 
                             <div id="simuladorBox" style="background: var(--bg-yellow); padding: 12px; border-radius: 10px; border: 1px solid rgba(74,58,99,0.12); margin-bottom: 10px; font-size: 0.84rem;">
@@ -1818,9 +1928,9 @@
     <!-- MODAL CALCULADORA RÁPIDA DE VENDA PRESENCIAL (TELA DE LOGIN) -->
     <div class="custom-modal-overlay" id="quickPresencialModal" onclick="if(event.target===this) fecharModalVendaPresencialRapida()">
         <div class="custom-modal-card" style="text-align: left;">
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(74, 58, 99, 0.12); padding-bottom: 8px;">
+            <div class="modal-header-modern">
                 <h3 class="custom-modal-title" style="margin-bottom: 0; font-size: 1.1rem;"><i class="fa-solid fa-calculator"></i> Calculadora Venda Presencial</h3>
-                <button type="button" onclick="fecharModalVendaPresencialRapida()" style="background: none; border: none; font-size: 1.15rem; color: var(--accent-purple); cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" class="modal-close-modern" onclick="fecharModalVendaPresencialRapida()" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <p class="custom-modal-msg" style="font-size: 0.78rem; color: var(--accent-purple);">
                 Digite qualquer parte do nome ou código da peça, selecione ou use a câmera.
@@ -1879,8 +1989,8 @@
             </div>
 
             <div class="modal-action-row" style="margin-top: 4px;">
-                <button type="button" class="btn-modal-thin" onclick="fecharModalVendaPresencialRapida()" style="background: #e2dfcf; color: var(--primary-purple);">Fechar</button>
-                <button type="button" class="btn-modal-thin" onclick="confirmarVendaPresencialCalculadora('rapido')" style="background: var(--primary-purple); color: var(--white);"><i class="fa-solid fa-check"></i> Lançar Venda</button>
+                <button type="button" class="btn-modal-thin" onclick="fecharModalVendaPresencialRapida()" style="background: var(--bg-yellow); color: var(--primary-purple);">Fechar</button>
+                <button type="button" class="btn-modal-thin" onclick="confirmarVendaPresencialCalculadora('rapido')" style="background: var(--primary-purple); color: var(--white); border-color: var(--primary-purple);"><i class="fa-solid fa-check"></i> Lançar Venda</button>
             </div>
         </div>
     </div>
@@ -1888,7 +1998,10 @@
     <!-- MODAL INSTRUÇÕES DE INSTALAÇÃO PWA -->
     <div class="custom-modal-overlay" id="installInstructionsModal" onclick="if(event.target===this) fecharModalInstalacao()">
         <div class="custom-modal-card" style="text-align: left;">
-            <h3 class="custom-modal-title" style="text-align: center;"><i class="fa-solid fa-mobile-screen-button"></i> Instalar no Dispositivo</h3>
+            <div class="modal-header-modern">
+                <h3 class="custom-modal-title" style="margin-bottom: 0;"><i class="fa-solid fa-mobile-screen-button"></i> Instalar no Dispositivo</h3>
+                <button type="button" class="modal-close-modern" onclick="fecharModalInstalacao()" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
             <div class="custom-modal-msg" id="textoModalInstalacao">
                 Para instalar este aplicativo na tela inicial do celular:
                 <ol style="padding-left: 18px; margin-top: 8px; line-height: 1.5;">
@@ -1902,11 +2015,11 @@
     </div>
 
     <!-- MODAL RANKING PRESENCIAL -->
-    <div class="custom-modal-overlay" id="rankingPresencialModal">
+    <div class="custom-modal-overlay" id="rankingPresencialModal" onclick="if(event.target===this) fecharModal('rankingPresencialModal')">
         <div class="modern-report-modal">
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(74, 58, 99, 0.1); padding-bottom: 10px; margin-bottom: 12px;">
+            <div class="modal-header-modern">
                 <h3 class="custom-modal-title" style="margin-bottom: 0;"><i class="fa-solid fa-ranking-star"></i> Ranking Presencial (Mais & Menos Vendidas)</h3>
-                <button type="button" onclick="fecharModal('rankingPresencialModal')" style="background: none; border: none; font-size: 1.2rem; color: var(--accent-purple); cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" class="modal-close-modern" onclick="fecharModal('rankingPresencialModal')" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modern-report-body" id="rankingPresencialContent">
                 <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> A carregar ranking presencial...</div>
@@ -1915,11 +2028,11 @@
     </div>
 
     <!-- MODAL POP-UP MODERNO PARA RANKING ONLINE -->
-    <div class="custom-modal-overlay" id="rankingOnlineModal">
+    <div class="custom-modal-overlay" id="rankingOnlineModal" onclick="if(event.target===this) fecharModal('rankingOnlineModal')">
         <div class="modern-report-modal">
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(74, 58, 99, 0.1); padding-bottom: 10px; margin-bottom: 12px;">
+            <div class="modal-header-modern">
                 <h3 class="custom-modal-title" style="margin-bottom: 0;"><i class="fa-solid fa-ranking-star"></i> Ranking e Estatísticas Online</h3>
-                <button type="button" onclick="fecharModal('rankingOnlineModal')" style="background: none; border: none; font-size: 1.2rem; color: var(--accent-purple); cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" class="modal-close-modern" onclick="fecharModal('rankingOnlineModal')" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modern-report-body" id="rankingOnlineContent">
                 <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> A carregar estatísticas...</div>
@@ -1928,11 +2041,11 @@
     </div>
 
     <!-- MODAL POP-UP MODERNO PARA RELATÓRIO ONLINE -->
-    <div class="custom-modal-overlay" id="relatorioOnlineModal">
+    <div class="custom-modal-overlay" id="relatorioOnlineModal" onclick="if(event.target===this) fecharModal('relatorioOnlineModal')">
         <div class="modern-report-modal">
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(74, 58, 99, 0.1); padding-bottom: 10px; margin-bottom: 12px;">
+            <div class="modal-header-modern">
                 <h3 class="custom-modal-title" style="margin-bottom: 0;"><i class="fa-solid fa-file-invoice-dollar"></i> Desempenho Financeiro Online</h3>
-                <button type="button" onclick="fecharModal('relatorioOnlineModal')" style="background: none; border: none; font-size: 1.2rem; color: var(--accent-purple); cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" class="modal-close-modern" onclick="fecharModal('relatorioOnlineModal')" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modern-report-body" id="relatorioOnlineContent">
                 <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> A carregar dados financeiros...</div>
@@ -1941,11 +2054,11 @@
     </div>
 
     <!-- MODAL POP-UP MODERNO PARA RELATÓRIO PRESENCIAL -->
-    <div class="custom-modal-overlay" id="relatorioPresencialModal">
+    <div class="custom-modal-overlay" id="relatorioPresencialModal" onclick="if(event.target===this) fecharModal('relatorioPresencialModal')">
         <div class="modern-report-modal">
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(74, 58, 99, 0.1); padding-bottom: 10px; margin-bottom: 12px;">
+            <div class="modal-header-modern">
                 <h3 class="custom-modal-title" id="tituloModalPresencial" style="margin-bottom: 0;">Relatório Presencial</h3>
-                <button type="button" onclick="fecharModal('relatorioPresencialModal')" style="background: none; border: none; font-size: 1.2rem; color: var(--accent-purple); cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" class="modal-close-modern" onclick="fecharModal('relatorioPresencialModal')" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modern-report-body" id="relatorioPresencialContent">
                 <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> A carregar caixa...</div>
@@ -1954,11 +2067,11 @@
     </div>
 
     <!-- MODAL RELATÓRIO GERAL -->
-    <div class="custom-modal-overlay" id="relatorioGeralModal">
+    <div class="custom-modal-overlay" id="relatorioGeralModal" onclick="if(event.target===this) fecharModal('relatorioGeralModal')">
         <div class="modern-report-modal">
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(74, 58, 99, 0.1); padding-bottom: 10px; margin-bottom: 12px;">
+            <div class="modal-header-modern">
                 <h3 class="custom-modal-title" style="margin-bottom: 0;"><i class="fa-solid fa-file-lines"></i> Relatório Geral</h3>
-                <button type="button" onclick="fecharModal('relatorioGeralModal')" style="background: none; border: none; font-size: 1.2rem; color: var(--accent-purple); cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" class="modal-close-modern" onclick="fecharModal('relatorioGeralModal')" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="modern-report-body" id="relatorioGeralContent">
                 <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> A processar relatório geral...</div>
@@ -1967,11 +2080,11 @@
     </div>
 
     <!-- MODAL DE EDIÇÃO DE PEÇA -->
-    <div class="custom-modal-overlay" id="editProductModal">
+    <div class="custom-modal-overlay" id="editProductModal" onclick="if(event.target===this) fecharModalEdicao()">
         <div class="edit-product-modal-card">
-            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(74, 58, 99, 0.1); padding-bottom: 10px; margin-bottom: 12px;">
+            <div class="modal-header-modern">
                 <h3 class="custom-modal-title" style="margin-bottom: 0;"><i class="fa-solid fa-pen-to-square"></i> Editar Peça</h3>
-                <button type="button" onclick="fecharModalEdicao()" style="background: none; border: none; font-size: 1.1rem; color: var(--accent-purple); cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" class="modal-close-modern" onclick="fecharModalEdicao()" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="edit-product-modal-body">
                 <form id="editProductForm" onsubmit="atualizarProdutoModal(event)">
@@ -2020,8 +2133,8 @@
                     </div>
 
                     <div class="modal-action-row">
-                        <button type="button" class="btn-modal-thin" onclick="fecharModalEdicao()" style="background: #e2dfcf; color: var(--primary-purple);">Cancelar</button>
-                        <button type="submit" class="btn-modal-thin" style="background: var(--primary-purple); color: var(--white);"><i class="fa-solid fa-check"></i> Atualizar</button>
+                        <button type="button" class="btn-modal-thin" onclick="fecharModalEdicao()" style="background: var(--bg-yellow); color: var(--primary-purple);">Cancelar</button>
+                        <button type="submit" class="btn-modal-thin" style="background: var(--primary-purple); color: var(--white); border-color: var(--primary-purple);"><i class="fa-solid fa-check"></i> Atualizar</button>
                     </div>
                 </form>
             </div>
@@ -2029,46 +2142,48 @@
     </div>
 
     <!-- MODAL DE AVISO -->
-    <div class="custom-modal-overlay" id="customAlertModal">
+    <div class="custom-modal-overlay" id="customAlertModal" onclick="if(event.target===this) this.style.display='none'">
         <div class="custom-modal-card">
-            <h3 class="custom-modal-title" id="alertModalTitle">Aviso</h3>
+            <h3 class="custom-modal-title" id="alertModalTitle" style="justify-content: center;"><i class="fa-solid fa-circle-check"></i> Aviso</h3>
             <p class="custom-modal-msg" id="alertModalMsg">Mensagem do sistema.</p>
             <button class="btn-primary" onclick="document.getElementById('customAlertModal').style.display='none'" style="margin-top: 6px;">OK</button>
         </div>
     </div>
 
     <!-- MODAL DE CONFIRMAÇÃO -->
-    <div class="custom-modal-overlay" id="customConfirmModal">
+    <div class="custom-modal-overlay" id="customConfirmModal" onclick="if(event.target===this) fecharModalConfirmacao(false)">
         <div class="custom-modal-card">
-            <h3 class="custom-modal-title" id="confirmModalTitle">Confirmar Exclusão</h3>
+            <h3 class="custom-modal-title" id="confirmModalTitle" style="justify-content: center;"><i class="fa-solid fa-triangle-exclamation" style="color: #d9534f;"></i> Confirmar Exclusão</h3>
             <p class="custom-modal-msg" id="confirmModalMsg">Deseja realmente excluir este item? Esta ação não pode ser desfeita.</p>
             <div style="display: flex; gap: 8px; margin-top: 10px;">
-                <button class="btn-primary" onclick="fecharModalConfirmacao(false)" style="background: #e2dfcf; color: var(--primary-purple); margin-top: 0;">Cancelar</button>
-                <button class="btn-primary" onclick="fecharModalConfirmacao(true)" style="background: #d9534f; margin-top: 0;">Excluir</button>
+                <button class="btn-modal-thin" onclick="fecharModalConfirmacao(false)" style="background: var(--bg-yellow); color: var(--primary-purple);">Cancelar</button>
+                <button class="btn-modal-thin" onclick="fecharModalConfirmacao(true)" style="background: #d9534f; color: var(--white); border-color: #d9534f;"><i class="fa-solid fa-trash"></i> Excluir</button>
             </div>
         </div>
     </div>
 
     <!-- MODAL DE INPUT -->
-    <div class="custom-modal-overlay" id="customInputModal">
+    <div class="custom-modal-overlay" id="customInputModal" onclick="if(event.target===this) fecharModalInput(false)">
         <div class="custom-modal-card">
-            <h3 class="custom-modal-title" id="modalInputTitle">Criar / Renomear</h3>
+            <h3 class="custom-modal-title" id="modalInputTitle" style="justify-content: center;"><i class="fa-solid fa-pen"></i> Criar / Renomear</h3>
             <p class="custom-modal-msg" id="modalInputMsg">Insira o valor:</p>
             <input type="text" id="customModalInputField" class="form-input" style="margin-top: 4px;" onkeydown="if(event.key==='Enter') fecharModalInput(true)">
             <div style="display: flex; gap: 8px; margin-top: 10px;">
-                <button class="btn-primary" onclick="fecharModalInput(false)" style="background: #e2dfcf; color: var(--primary-purple); margin-top: 0;">Cancelar</button>
-                <button class="btn-primary" onclick="fecharModalInput(true)" style="margin-top: 0;">Salvar</button>
+                <button class="btn-modal-thin" onclick="fecharModalInput(false)" style="background: var(--bg-yellow); color: var(--primary-purple);">Cancelar</button>
+                <button class="btn-modal-thin" onclick="fecharModalInput(true)" style="background: var(--primary-purple); color: var(--white); border-color: var(--primary-purple);"><i class="fa-solid fa-check"></i> Salvar</button>
             </div>
         </div>
     </div>
 
     <!-- MODAL DE SELEÇÃO -->
-    <div class="custom-modal-overlay" id="customSelectModal">
+    <div class="custom-modal-overlay" id="customSelectModal" onclick="if(event.target===this) this.style.display='none'">
         <div class="custom-modal-card" style="max-height: 80vh;">
-            <h3 class="custom-modal-title" id="modalSelectTitle">Selecionar</h3>
-            <p id="modalSelectSubtext" style="font-size: 0.78rem; color: var(--accent-purple); margin-top: -6px;">Clique no item para selecionar.</p>
-            <div id="modalSelectList" style="display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-height: 45vh; margin-top: 4px;"></div>
-            <button class="btn-primary" onclick="document.getElementById('customSelectModal').style.display='none'" style="background: #e2dfcf; color: var(--primary-purple); margin-top: 4px;">Fechar</button>
+            <div class="modal-header-modern" style="margin-bottom: 2px;">
+                <h3 class="custom-modal-title" id="modalSelectTitle" style="margin-bottom: 0;">Selecionar</h3>
+                <button type="button" class="modal-close-modern" onclick="document.getElementById('customSelectModal').style.display='none'" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p id="modalSelectSubtext" style="font-size: 0.78rem; color: var(--accent-purple); text-align: left;">Clique no item para selecionar.</p>
+            <div id="modalSelectList" style="display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-height: 45vh; margin-top: 2px;"></div>
         </div>
     </div>
 
@@ -2979,7 +3094,7 @@
             const titleEl = document.getElementById('alertModalTitle');
             const msgEl = document.getElementById('alertModalMsg');
             const modalEl = document.getElementById('customAlertModal');
-            if(titleEl) titleEl.textContent = titulo;
+            if(titleEl) titleEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${titulo}`;
             if(msgEl) msgEl.textContent = mensagem;
             if(modalEl) modalEl.style.display = 'flex';
         }
@@ -3011,7 +3126,7 @@
             const msgEl = document.getElementById('modalInputMsg');
             const inputField = document.getElementById('customModalInputField');
             const modalEl = document.getElementById('customInputModal');
-            if(titleEl) titleEl.textContent = titulo;
+            if(titleEl) titleEl.innerHTML = `<i class="fa-solid fa-pen"></i> ${titulo}`;
             if(msgEl) msgEl.textContent = mensagem;
             if(inputField) inputField.value = valorInicial;
             modalInputCallback = callback;
@@ -4028,12 +4143,28 @@
                 }
             }
 
+            const tempoHoras = Math.max(0, parseFloat(document.getElementById('pecaTempoHoras')?.value) || 0);
+            const valorHora = parseMoeda(document.getElementById('pecaValorHora')?.value);
+            const maoDeObraCalculada = tempoHoras * valorHora;
+
+            const maoDeObraInput = document.getElementById('pecaMaoDeObra');
+            const helperMaoDeObra = document.getElementById('helperCalculoMaoDeObra');
+            if (maoDeObraInput) {
+                maoDeObraInput.value = formatMoeda(maoDeObraCalculada);
+            }
+            if (helperMaoDeObra) {
+                if (tempoHoras > 0 && valorHora > 0) {
+                    helperMaoDeObra.textContent = `${tempoHoras}h × ${formatMoeda(valorHora)}/h = ${formatMoeda(maoDeObraCalculada)}`;
+                } else {
+                    helperMaoDeObra.textContent = 'Fórmula: Tempo (horas) × Valor da Hora Trabalhada.';
+                }
+            }
+
             const queima = parseMoeda(document.getElementById('pecaQueima')?.value);
             const insumos = parseMoeda(document.getElementById('pecaInsumos')?.value);
-            const maoDeObra = parseMoeda(document.getElementById('pecaMaoDeObra')?.value);
             const margem = parseFloat(document.getElementById('pecaMargem')?.value) || 0;
 
-            const custoUnitario = argilaCalculada + queima + insumos + maoDeObra;
+            const custoUnitario = argilaCalculada + maoDeObraCalculada + queima + insumos;
             const precoSugerido = custoUnitario * (1 + margem / 100);
 
             const elCusto = document.getElementById('simCustoTotal');
@@ -4048,9 +4179,13 @@
             const pesoGramas = Math.max(0, parseFloat(document.getElementById('pecaPesoGramas')?.value) || 0);
             const valor10kg = parseMoeda(document.getElementById('pecaValor10kg')?.value);
             const argila = (pesoGramas / 10000) * valor10kg;
+
+            const tempoHoras = Math.max(0, parseFloat(document.getElementById('pecaTempoHoras')?.value) || 0);
+            const valorHora = parseMoeda(document.getElementById('pecaValorHora')?.value);
+            const maoDeObra = tempoHoras * valorHora;
+
             const queima = parseMoeda(document.getElementById('pecaQueima').value);
             const insumos = parseMoeda(document.getElementById('pecaInsumos').value);
-            const maoDeObra = parseMoeda(document.getElementById('pecaMaoDeObra')?.value);
             const margem = parseFloat(document.getElementById('pecaMargem').value) || 0;
 
             if (!nome) {
@@ -4058,7 +4193,7 @@
                 return;
             }
 
-            const custoUnitario = argila + queima + insumos + maoDeObra;
+            const custoUnitario = argila + maoDeObra + queima + insumos;
             const precoSugerido = custoUnitario * (1 + margem / 100);
 
             set(push(ref(db, 'amorim/financeiro/pecas_custo')), {
@@ -4066,9 +4201,11 @@
                 pesoGramas,
                 valor10kg,
                 argila,
+                tempoHoras,
+                valorHora,
+                maoDeObra,
                 queima,
                 insumos,
-                maoDeObra,
                 margem,
                 custoUnitario,
                 precoSugerido,
@@ -4100,7 +4237,9 @@
 
             container.innerHTML = lista.map(f => {
                 const detalhePeso = f.pesoGramas ? ` • Argila (${f.pesoGramas}g): ${formatMoeda(f.argila || 0)}` : '';
-                const detalheMaoObra = f.maoDeObra ? ` • Mão de obra: ${formatMoeda(f.maoDeObra)}` : '';
+                const detalheMaoObra = (f.maoDeObra || f.tempoHoras)
+                    ? ` • Mão de obra${f.tempoHoras ? ` (${f.tempoHoras}h)` : ''}: ${formatMoeda(f.maoDeObra || 0)}`
+                    : '';
                 return `
                     <div class="entry-row">
                         <div class="entry-main">
@@ -4548,144 +4687,104 @@
             }
 
             let ordersArray = Object.keys(combinedData).map(key => ({ id: key, ...combinedData[key] }));
-            ordersArray.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+            ordersArray.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
-            const searchInputEl = document.getElementById('inputBuscaEncomendaGlobal');
-            const searchGlobal = (searchInputEl?.value || '').toLowerCase().trim().replace('#', '');
+            const globalBusca = (document.getElementById('inputBuscaEncomendaGlobal')?.value || '').trim().toUpperCase().replace(/^#/, '');
 
-            if (searchGlobal) {
-                const matchedOrder = ordersArray.find(order => {
-                    const fullId = (order.id || '').toLowerCase();
-                    return fullId.includes(searchGlobal) || fullId.slice(-6).includes(searchGlobal);
-                });
-                if (matchedOrder) {
-                    const targetSubTab = getOrderSubTabType(matchedOrder);
-                    if (currentOrderSubTab !== targetSubTab) {
-                        currentOrderSubTab = targetSubTab;
-                        sessionStorage.setItem('amorim_subtab', targetSubTab);
-                        document.querySelectorAll('.order-sub-btn').forEach(btn => {
-                            btn.classList.remove('active');
-                            if ((btn.getAttribute('onclick') || '').includes(`'${targetSubTab}'`)) btn.classList.add('active');
-                        });
-                    }
-                }
+            let filteredOrders = ordersArray;
+            if (globalBusca) {
+                filteredOrders = ordersArray.filter(o => o.id.toUpperCase().includes(globalBusca) || o.id.toUpperCase().endsWith(globalBusca));
+            } else {
+                filteredOrders = ordersArray.filter(o => getOrderSubTabType(o) === currentOrderSubTab);
             }
 
-            const filteredOrders = ordersArray.filter(order => {
-                if (searchGlobal) {
-                    return (order.id || '').toLowerCase().includes(searchGlobal) || (order.id || '').toLowerCase().slice(-6).includes(searchGlobal);
-                }
-                return getOrderSubTabType(order) === currentOrderSubTab;
-            });
-
             if (filteredOrders.length === 0) {
-                container.innerHTML = `<div class="loading">Nenhum pedido encontrado nesta aba.</div>`;
+                container.innerHTML = `<div class="loading">${globalBusca ? `Nenhum pedido encontrado com ID "${globalBusca}".` : `Nenhuma encomenda nesta aba no momento.`}</div>`;
                 return;
             }
 
             let html = '';
             filteredOrders.forEach(order => {
-                const dateStr = order.date || 'Data não informada';
-                const clientName = order.clientName || 'Cliente não informado';
-                let status = order.status || 'Aguardando pagamento';
-                const trackingCode = order.trackingCode || '';
-                const hasProblem = order.hasProblem || false;
-                const shortId = '#' + order.id.slice(-6).toUpperCase();
-
-                const naturalTab = getNaturalOrderSubTab(order);
-                const isPreparando = (naturalTab === 'aguardando');
-                const isAguardandoPagamento = (naturalTab === 'aguardando_pagamento');
-                const isTransitoOuAvancado = (naturalTab === 'transito' || naturalTab === 'saiu' || naturalTab === 'concluidos');
-
-                const shippingInfo = (order.shippingMethod || order.shipping || order.address || '').toLowerCase();
-                const isEntregaPropria = order.isOwnDelivery === true || shippingInfo.includes('própria') || shippingInfo.includes('propria') || shippingInfo.includes('retirada') || shippingInfo.includes('local');
-
-                let badgeClass = hasProblem ? 'problema' : (status.includes('Enviado') || status.includes('Concluído') || status.includes('Concluída') ? 'enviado' : '');
-
+                const isProblematic = order.hasProblem === true;
                 let itemsHtml = '';
+                let totalCalculado = 0;
+
                 if (order.items && Array.isArray(order.items)) {
-                    order.items.forEach(item => { itemsHtml += `• ${item.quantity || 1} ${item.title} (${item.price})<br>`; });
-                } else if (order.itemTitle) { itemsHtml += `• 1 ${order.itemTitle} (${order.itemPrice || ''})<br>`; }
-
-                let gestaoHtml = '';
-                if (isEntregaPropria) {
-                    gestaoHtml = `
-                        <div class="order-section-title">Modalidade de Envio:</div>
-                        <div style="font-size: 0.85rem; color: var(--primary-purple); font-weight: 700; margin-top: 2px;">
-                            <i class="fa-solid fa-house-chimney" style="margin-right: 4px;"></i> Entrega Própria
-                        </div>
-                    `;
+                    order.items.forEach(item => {
+                        let pVal = parseMoeda(item.price);
+                        totalCalculado += pVal * (item.quantity || 1);
+                        itemsHtml += `<div style="font-size:0.82rem; color:var(--text-dark); margin-bottom:2px;">• <b>${item.quantity || 1}x</b> ${item.title} (${item.price})</div>`;
+                    });
                 } else {
-                    if (isAguardandoPagamento) {
-                        gestaoHtml = '';
-                    } else {
-                        const readonlyAttr = isPreparando ? '' : 'readonly';
-                        const bgStyle = isPreparando ? 'background: var(--white);' : 'background: rgba(74,58,99,0.04);';
-                        const editButtonHtml = !isPreparando ? `
-                            <button type="button" class="action-btn edit-btn" onclick="habilitarEdicaoRastreio('${order.id}')" title="Editar Código de Rastreio" style="margin-left: 4px; font-size: 0.8rem;">
-                                <i class="fa-solid fa-pen"></i>
-                            </button>` : '';
-
-                        let problematicCheckboxHtml = '';
-                        if (isTransitoOuAvancado || currentOrderSubTab === 'problematico') {
-                            problematicCheckboxHtml = `
-                                <div style="display: flex; align-items: center; gap: 6px; margin-top: 8px;">
-                                    <input type="checkbox" id="prob-${order.id}" ${hasProblem ? 'checked' : ''} onchange="toggleProblematicoPedido('${order.id}', this)" style="width: 16px; height: 16px; accent-color: #d9534f; cursor: pointer;">
-                                    <label for="prob-${order.id}" style="font-size: 0.8rem; font-weight: 700; color: #d9534f; cursor: pointer;">Pedido Problemático</label>
-                                </div>
-                            `;
-                        }
-
-                        gestaoHtml = `
-                            <div class="order-section-title" style="display: flex; align-items: center;">
-                                Código de Rastreamento: ${editButtonHtml}
-                            </div>
-                            <input type="text" id="track-${order.id}" class="form-input" ${readonlyAttr} placeholder="Ex: AB123456789BR" value="${trackingCode}" style="font-size: 0.82rem; padding: 8px; ${bgStyle}">
-                            ${problematicCheckboxHtml}
-                        `;
-                    }
+                    totalCalculado = parseMoeda(order.itemPrice);
+                    itemsHtml = `<div style="font-size:0.82rem; color:var(--text-dark);">• ${order.itemTitle || 'Peça'} (${order.itemPrice || ''})</div>`;
                 }
 
-                let actionButtonsHtml = '';
-                if (isAguardandoPagamento) {
-                    actionButtonsHtml = `<button class="btn-primary" onclick="confirmarPagamentoPedido('${order.id}')" style="margin-top: 8px; padding: 8px; font-size: 0.82rem; background: #38761d;"><i class="fa-solid fa-check-double"></i> Confirmar Pagamento</button>`;
-                } else if (isPreparando) {
-                    actionButtonsHtml = `<button class="btn-primary" onclick="salvarEnvioPedido('${order.id}')" style="margin-top: 8px; padding: 8px; font-size: 0.82rem;"><i class="fa-solid fa-truck"></i> Confirmar Envio</button>`;
-                } else if (naturalTab === 'transito') {
-                    actionButtonsHtml = `
-                        <button class="btn-primary" onclick="atualizarRastreioPedido('${order.id}')" style="margin-top: 8px; padding: 8px; font-size: 0.82rem; background: var(--accent-purple);"><i class="fa-solid fa-floppy-disk"></i> Salvar Rastreamento</button>
-                        <button class="btn-primary" onclick="marcarSaiuParaEntrega('${order.id}')" style="margin-top: 6px; padding: 8px; font-size: 0.82rem; background: #2b78e4;"><i class="fa-solid fa-motorcycle"></i> Saiu para Entrega</button>
-                    `;
-                } else if (naturalTab === 'saiu') {
-                    actionButtonsHtml = `
-                        <button class="btn-primary" onclick="atualizarRastreioPedido('${order.id}')" style="margin-top: 8px; padding: 8px; font-size: 0.82rem; background: var(--accent-purple);"><i class="fa-solid fa-floppy-disk"></i> Salvar Rastreamento</button>
-                        <button class="btn-primary" onclick="marcarEntregaRealizada('${order.id}')" style="margin-top: 6px; padding: 8px; font-size: 0.82rem; background: #38761d;"><i class="fa-solid fa-house-circle-check"></i> Entrega Realizada</button>
-                    `;
-                } else if (naturalTab === 'concluidos') {
-                    actionButtonsHtml = `
-                        <button class="btn-primary" onclick="atualizarRastreioPedido('${order.id}')" style="margin-top: 8px; padding: 8px; font-size: 0.82rem; background: var(--accent-purple);"><i class="fa-solid fa-floppy-disk"></i> Salvar Rastreamento</button>
-                    `;
-                }
+                let fretStr = order.freightPrice || 'A combinar';
+                let freteVal = parseMoeda(order.freightPrice);
+                let totalFinalStr = formatMoeda(totalCalculado + freteVal);
+
+                let statusBadgeClass = 'order-status-badge';
+                if (isProblematic) statusBadgeClass += ' problema';
+                else if (order.status === 'Pedido Enviado' || order.trackingStatus === 'Entregue') statusBadgeClass += ' enviado';
+
+                let currentStatusText = isProblematic ? 'Pedido Problemático' : (order.status || 'Aguardando Pagamento');
+
+                const isPagoConfirmado = pedidoEstaPago(order);
+                const infoDataPedido = extrairPeriodoEDataDeRegistro(order.date, order.timestamp);
 
                 html += `
                     <div class="order-card">
                         <div class="order-header-row">
-                            <span><i class="fa-regular fa-calendar"></i> ${dateStr} — <strong>ID: ${shortId}</strong></span>
-                            <div style="display: flex; align-items: center; gap: 8px;">
-                                <span class="order-status-badge ${badgeClass}">${hasProblem ? 'Problemático' : status}</span>
-                                <button class="action-btn delete-btn" onclick="deletarPedido('${order.id}')" title="Excluir Pedido"><i class="fa-solid fa-trash"></i></button>
-                            </div>
+                            <div><b style="color:var(--primary-purple);">#${order.id.slice(-6).toUpperCase()}</b> • ${order.date || infoDataPedido.dataFormatada}</div>
+                            <span class="${statusBadgeClass}">${currentStatusText}</span>
                         </div>
                         <div class="order-body">
                             <div>
-                                <div class="order-client-name">${clientName}</div>
-                                <div style="font-size: 0.82rem; color: var(--text-dark); margin-bottom: 6px;"><i class="fa-brands fa-whatsapp"></i> ${order.clientPhone || ''}</div>
-                                <div class="order-section-title">Peças:</div>
-                                <div style="font-size: 0.82rem; color: var(--text-dark);">${itemsHtml}</div>
+                                <div class="order-client-name">${order.clientName || 'Cliente'}</div>
+                                <div style="font-size:0.78rem; color:var(--accent-purple); margin-bottom:6px;"><i class="fa-solid fa-phone"></i> ${order.clientPhone || 'Não informado'}</div>
+                                <div style="font-size:0.74rem; color:var(--success-text); font-weight:700; margin-bottom:6px;">
+                                    <i class="fa-solid fa-calendar-check"></i> Balanço: ${isPagoConfirmado ? `Entra em ${infoDataPedido.periodo}` : 'Entra ao confirmar pagamento/envio'}
+                                </div>
+                                
+                                <div class="order-section-title">Itens do Pedido</div>
+                                ${itemsHtml}
+
+                                <div class="order-section-title" style="margin-top:8px;">Valores</div>
+                                <div style="font-size:0.8rem; color:var(--text-dark);">Subtotal: <b>${formatMoeda(totalCalculado)}</b></div>
+                                <div style="font-size:0.8rem; color:var(--text-dark);">Frete: <b>${fretStr}</b></div>
+                                <div style="font-size:0.85rem; color:var(--primary-purple); font-weight:700; margin-top:2px;">Total: ${totalFinalStr}</div>
                             </div>
-                            <div style="display: flex; flex-direction: column; justify-content: space-between; background: var(--bg-yellow); padding: 12px; border-radius: 12px; border: 1px solid rgba(74, 58, 99, 0.08);">
-                                <div>${gestaoHtml}</div>
-                                <div>${actionButtonsHtml}</div>
+                            <div style="display:flex; flex-direction:column; gap:8px; justify-content:space-between;">
+                                <div>
+                                    <div class="order-section-title">Endereço de Entrega</div>
+                                    <div style="font-size:0.8rem; color:var(--text-dark); line-height:1.3;">${order.clientAddress || 'Não informado'}</div>
+
+                                    <div class="order-section-title" style="margin-top:8px;">Código de Rastreamento</div>
+                                    <div style="display:flex; gap:6px; align-items:center;">
+                                        <input type="text" id="track-${order.id}" class="form-input" value="${order.trackingCode || ''}" placeholder="Ex: BR123456789BR" style="padding:6px 8px; font-size:0.8rem; background:var(--bg-yellow);" ${order.trackingCode ? 'readonly' : ''}>
+                                        <button type="button" onclick="habilitarEdicaoRastreio('${order.id}')" style="background:transparent; border:1px solid rgba(74,58,99,0.2); border-radius:6px; padding:6px 8px; color:var(--primary-purple); cursor:pointer; font-size:0.75rem;" title="Editar código"><i class="fa-solid fa-pen"></i></button>
+                                        <button type="button" onclick="salvarRastreio('${order.id}')" style="background:var(--accent-purple); color:white; border:none; border-radius:6px; padding:6px 10px; font-size:0.75rem; font-weight:600; cursor:pointer; white-space:nowrap;">Salvar</button>
+                                    </div>
+                                </div>
+
+                                <div style="display:flex; flex-direction:column; gap:6px; margin-top:10px; border-top:1px solid rgba(74,58,99,0.08); padding-top:8px;">
+                                    <div style="display:flex; align-items:center; justify-content:space-between; background:var(--bg-yellow); padding:6px 10px; border-radius:6px;">
+                                        <span style="font-size:0.78rem; font-weight:700; color:#d9534f;"><i class="fa-solid fa-triangle-exclamation"></i> Pedido Problemático?</span>
+                                        <label class="switch" style="transform:scale(0.85);">
+                                            <input type="checkbox" ${isProblematic ? 'checked' : ''} onchange="toggleProblematicoPedido('${order.id}', this)">
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+
+                                    <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end;">
+                                        <button type="button" onclick="atualizarStatusPedido('${order.id}', 'Preparando Pedido')" style="background:#f4f1dc; color:var(--primary-purple); border:1px solid rgba(74,58,99,0.2); border-radius:6px; padding:6px 10px; font-size:0.75rem; font-weight:600; cursor:pointer;">Preparando</button>
+                                        <button type="button" onclick="atualizarStatusPedido('${order.id}', 'Pedido Enviado', 'Em Trânsito')" style="background:#e2f0d9; color:#274e13; border:1px solid #b6d7a8; border-radius:6px; padding:6px 10px; font-size:0.75rem; font-weight:600; cursor:pointer;">Em Trânsito</button>
+                                        <button type="button" onclick="atualizarStatusPedido('${order.id}', 'Saiu para Entrega', 'Saiu para Entrega')" style="background:#e2f0d9; color:#274e13; border:1px solid #b6d7a8; border-radius:6px; padding:6px 10px; font-size:0.75rem; font-weight:600; cursor:pointer;">Saiu para Entrega</button>
+                                        <button type="button" onclick="atualizarStatusPedido('${order.id}', 'Pedido Concluído', 'Entregue')" style="background:#d9ead3; color:#1b3a0d; border:1px solid #93c47d; border-radius:6px; padding:6px 10px; font-size:0.75rem; font-weight:700; cursor:pointer;">Concluído</button>
+                                        <button type="button" onclick="excluirPedido('${order.id}')" style="background:#f4cccc; color:#660000; border:1px solid #ea9999; border-radius:6px; padding:6px 10px; font-size:0.75rem; font-weight:600; cursor:pointer;" title="Excluir pedido"><i class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -4694,64 +4793,52 @@
             container.innerHTML = html;
         }
 
-        window.confirmarPagamentoPedido = function(orderId) {
+        window.salvarRastreio = function(orderId) {
+            const inputEl = document.getElementById(`track-${orderId}`);
+            if (!inputEl) return;
+            const code = inputEl.value.trim();
+            inputEl.setAttribute('readonly', true);
+            inputEl.style.background = 'var(--bg-yellow)';
+
             const targetPath = rawOrders1[orderId] ? `amorim/orders/${orderId}` : `orders/${orderId}`;
-            update(ref(db, targetPath), { status: 'Preparando Pedido', trackingStatus: 'Preparando Pedido' }).then(() => {
-                switchOrderTab('aguardando', true);
-                mostrarAvisoModal('Pagamento Confirmado', 'Pedido movido para Preparando Pedido!');
+            update(ref(db, targetPath), {
+                trackingCode: code,
+                trackingStatus: code ? 'Em Trânsito' : 'Aguardando Postagem',
+                status: code ? 'Pedido Enviado' : 'Preparando Pedido'
+            }).then(() => {
+                if (code) switchOrderTab('transito', true);
+                mostrarAvisoModal('Salvo', 'Código de rastreamento atualizado com sucesso!');
             });
         }
 
-        window.salvarEnvioPedido = function(orderId) {
-            const trackEl = document.getElementById(`track-${orderId}`);
-            const trackingCode = trackEl ? trackEl.value.trim() : '';
+        window.atualizarStatusPedido = function(orderId, statusText, trackingText = null) {
+            let updates = { status: statusText, hasProblem: false, originalTab: null };
+            if (trackingText) updates.trackingStatus = trackingText;
+
             const targetPath = rawOrders1[orderId] ? `amorim/orders/${orderId}` : `orders/${orderId}`;
-            update(ref(db, targetPath), { trackingCode, status: 'Em Trânsito', trackingStatus: 'Em Trânsito' }).then(() => {
-                switchOrderTab('transito', true);
-                mostrarAvisoModal('Envio Confirmado', 'Pedido enviado para Em Trânsito e contabilizado nas vendas!');
+            update(ref(db, targetPath), updates).then(() => {
+                if (statusText === 'Preparando Pedido') switchOrderTab('aguardando', true);
+                else if (statusText === 'Pedido Enviado') switchOrderTab('transito', true);
+                else if (statusText === 'Saiu para Entrega') switchOrderTab('saiu', true);
+                else if (statusText === 'Pedido Concluído') switchOrderTab('concluidos', true);
+                mostrarAvisoModal('Atualizado', `Status alterado para: ${statusText}`);
             });
         }
 
-        window.atualizarRastreioPedido = function(orderId) {
-            const trackEl = document.getElementById(`track-${orderId}`);
-            const trackingCode = trackEl ? trackEl.value.trim() : '';
-            const targetPath = rawOrders1[orderId] ? `amorim/orders/${orderId}` : `orders/${orderId}`;
-            update(ref(db, targetPath), { trackingCode }).then(() => {
-                if (trackEl) {
-                    trackEl.setAttribute('readonly', true);
-                    trackEl.style.background = 'rgba(74,58,99,0.04)';
-                }
-                mostrarAvisoModal('Sucesso', 'Código de rastreamento salvo!');
-            });
-        }
-
-        window.marcarSaiuParaEntrega = function(orderId) {
-            const targetPath = rawOrders1[orderId] ? `amorim/orders/${orderId}` : `orders/${orderId}`;
-            update(ref(db, targetPath), { status: 'Saiu para Entrega', trackingStatus: 'Saiu para Entrega' }).then(() => {
-                switchOrderTab('saiu', true);
-                mostrarAvisoModal('Atualizado', 'Pedido movido para Saiu para Entrega!');
-            });
-        }
-
-        window.marcarEntregaRealizada = function(orderId) {
-            const targetPath = rawOrders1[orderId] ? `amorim/orders/${orderId}` : `orders/${orderId}`;
-            update(ref(db, targetPath), { status: 'Entrega Realizada', trackingStatus: 'Entrega Realizada' }).then(() => {
-                switchOrderTab('concluidos', true);
-                mostrarAvisoModal('Concluído', 'Entrega Realizada! Pedido concluído.');
-            });
-        }
-
-        window.deletarPedido = function(orderId) {
+        window.excluirPedido = function(orderId) {
             abrirModalConfirmacao(() => {
                 const targetPath = rawOrders1[orderId] ? `amorim/orders/${orderId}` : `orders/${orderId}`;
-                remove(ref(db, targetPath)).then(() => mostrarAvisoModal('Excluído', 'Pedido removido com sucesso!'));
+                remove(ref(db, targetPath)).then(() => {
+                    mostrarAvisoModal('Excluído', 'Pedido removido com sucesso!');
+                });
             });
         }
 
         window.salvarLogo = function() {
             const url = document.getElementById('inputLogoUrl')?.value.trim();
-            if (!url) return;
+            if (!url) { mostrarAvisoModal('Atenção', 'Selecione uma imagem da logo.'); return; }
             update(ref(db, 'amorim'), { logo: url }).then(() => {
+                logoUrl = url;
                 localStorage.setItem('amorim_logo_cache', url);
                 mostrarAvisoModal('Sucesso', 'Logotipo atualizado com sucesso!');
             });
@@ -4759,85 +4846,137 @@
 
         window.salvarTelefoneMarca = function() {
             const phone = document.getElementById('inputBrandPhone')?.value.trim();
-            if (!phone) { mostrarAvisoModal('Atenção', 'Por favor, informe um número de telefone.'); return; }
-            update(ref(db, 'amorim'), { brandPhone: phone }).then(() => mostrarAvisoModal('Sucesso', 'Número de WhatsApp da marca atualizado!'));
+            if (!phone) { mostrarAvisoModal('Atenção', 'Digite um número de celular.'); return; }
+            update(ref(db, 'amorim'), { brandPhone: phone }).then(() => {
+                mostrarAvisoModal('Sucesso', 'Número da marca atualizado!');
+            });
         }
 
-        window.adicionarCampoExtraImg = function(url = '') {
+        window.adicionarCampoExtraImg = function(valor = '') {
             const container = document.getElementById('extraImagesContainer');
-            if(!container) return;
-            const div = document.createElement('div');
-            div.className = 'extra-img-row';
+            if (!container) return;
+            const row = document.createElement('div');
+            row.className = 'extra-img-row';
             const corInput = document.getElementById('adminPhotoBgColor')?.value;
             const bgAplicado = (globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
-            div.innerHTML = `
-                <input type="file" class="file-upload-input" accept="image/*" style="flex-grow: 1;" onchange="converterArquivoParaBase64(this, 'extraImage', this.parentElement.querySelector('.extra-thumb-container'))">
-                <input type="hidden" class="extra-img-input" value="${url}">
-                <div class="extra-thumb-container" style="display:${url ? 'flex' : 'none'}; background-color: ${bgAplicado};">
-                    <img src="${url}" class="extra-thumb">
-                </div>
-                <button type="button" class="action-btn delete-btn" onclick="this.parentElement.remove()"><i class="fa-solid fa-trash"></i></button>
+
+            row.innerHTML = `
+                <div class="extra-thumb-container" style="background-color:${bgAplicado}; display:${valor ? 'flex' : 'none'};"><img src="${valor}" class="extra-thumb"></div>
+                <input type="file" class="file-upload-input" accept="image/*" style="flex-grow:1;" onchange="converterArquivoParaBase64(this, 'extraImage', this.parentElement.querySelector('.extra-thumb-container'))">
+                <input type="hidden" class="extra-img-input" value="${valor}">
+                <button type="button" class="action-btn delete-btn" onclick="this.parentElement.remove()" title="Remover foto"><i class="fa-solid fa-xmark"></i></button>
             `;
-            container.appendChild(div);
+            container.appendChild(row);
         }
 
-        window.adicionarCampoExtraImgModal = function(url = '') {
+        window.adicionarCampoExtraImgModal = function(valor = '') {
             const container = document.getElementById('modalExtraImagesContainer');
-            if(!container) return;
-            const div = document.createElement('div');
-            div.className = 'extra-img-row';
+            if (!container) return;
+            const row = document.createElement('div');
+            row.className = 'extra-img-row';
             const corInput = document.getElementById('adminPhotoBgColor')?.value;
             const bgAplicado = (globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
-            div.innerHTML = `
-                <input type="file" class="file-upload-input" accept="image/*" style="flex-grow: 1;" onchange="converterArquivoParaBase64Modal(this, 'extraImage', this.parentElement.querySelector('.extra-thumb-container'))">
-                <input type="hidden" class="modal-extra-img-input" value="${url}">
-                <div class="extra-thumb-container" style="display:${url ? 'flex' : 'none'}; background-color: ${bgAplicado};">
-                    <img src="${url}" class="extra-thumb">
-                </div>
-                <button type="button" class="action-btn delete-btn" onclick="this.parentElement.remove()"><i class="fa-solid fa-trash"></i></button>
+
+            row.innerHTML = `
+                <div class="extra-thumb-container" style="background-color:${bgAplicado}; display:${valor ? 'flex' : 'none'};"><img src="${valor}" class="extra-thumb"></div>
+                <input type="file" class="file-upload-input" accept="image/*" style="flex-grow:1;" onchange="converterArquivoParaBase64Modal(this, 'extraImage', this.parentElement.querySelector('.extra-thumb-container'))">
+                <input type="hidden" class="modal-extra-img-input" value="${valor}">
+                <button type="button" class="action-btn delete-btn" onclick="this.parentElement.remove()" title="Remover foto"><i class="fa-solid fa-xmark"></i></button>
             `;
-            container.appendChild(div);
+            container.appendChild(row);
         }
 
-        function gerarCodigoUnicoPeca() {
-            let codigoGerado = '';
-            let existe = true;
-            while (existe) {
-                const numeroAleatorio = Math.floor(1000 + Math.random() * 9000);
-                codigoGerado = `#AMR-${numeroAleatorio}`;
-                existe = allProducts.some(p => p.code === codigoGerado);
-            }
-            return codigoGerado;
+        function gerarCodigoUnico(title, category) {
+            const prefix = (category || 'AMR').replace(/[^a-zA-Z0-9]/g, '').toUpperCase().substring(0, 3) || 'AMR';
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            return `#${prefix}-${randomNum}`;
         }
 
         window.salvarProduto = function(e) {
             e.preventDefault();
-            const title = document.getElementById('prodTitle')?.value.trim();
-            const price = document.getElementById('prodPrice')?.value.trim();
-            const category = document.getElementById('prodCategorySelect')?.value;
-            const subgroup = document.getElementById('prodSubgroupSelect')?.value;
-            const image = document.getElementById('prodImage')?.value.trim();
-            const description = document.getElementById('prodDesc')?.value.trim();
+            const title = document.getElementById('prodTitle').value.trim();
+            const price = document.getElementById('prodPrice').value.trim();
+            const category = document.getElementById('prodCategorySelect').value;
+            const subgroup = document.getElementById('prodSubgroupSelect').value;
+            const image = document.getElementById('prodImage').value.trim();
+            const desc = document.getElementById('prodDesc').value.trim();
 
-            if (!category) { mostrarAvisoModal('Atenção', 'Por favor, selecione um Grupo / Categoria.'); return; }
-            if (!image) { mostrarAvisoModal('Atenção', 'Por favor, selecione uma foto principal.'); return; }
+            if (!title || !price || !category || !image) {
+                mostrarAvisoModal('Atenção', 'Preencha todos os campos obrigatórios (Título, Preço, Grupo e Imagem Principal).');
+                return;
+            }
 
             const extraImages = [];
-            document.querySelectorAll('.extra-img-input').forEach(inp => { if (inp.value.trim() !== '') extraImages.push(inp.value.trim()); });
-            const code = gerarCodigoUnicoPeca();
-            const productData = { code, title, price, category, subgroup, image, extraImages, description, views: 0 };
+            document.querySelectorAll('.extra-img-input').forEach(inp => { if (inp.value.trim()) extraImages.push(inp.value.trim()); });
+
+            const newCode = gerarCodigoUnico(title, category);
+            const productData = {
+                title, price, category, subgroup, image, extraImages, description: desc,
+                code: newCode, views: 0
+            };
 
             set(push(ref(db, 'amorim/products')), productData).then(() => {
-                resetarFormProduto();
-                mostrarAvisoModal('Cadastrado', `Peça cadastrada! Código gerado: ${code}`);
+                mostrarAvisoModal('Peça Cadastrada', `A peça foi cadastrada com o código único: ${newCode}`);
+                document.getElementById('productForm').reset();
+                document.getElementById('mainImgContainer').style.display = 'none';
+                document.getElementById('extraImagesContainer').innerHTML = '';
+                document.getElementById('prodCategorySelect').value = '';
+                document.getElementById('prodCategoryDisplay').textContent = 'Selecione um grupo...';
+                document.getElementById('prodSubgroupSelect').value = '';
+                document.getElementById('prodSubgroupDisplay').textContent = 'Nenhum';
             });
+        }
+
+        window.renderAdminProductsList = function() {
+            const listEl = document.getElementById('adminProductsList');
+            if (!listEl) return;
+
+            const termoBusca = (document.getElementById('inputBuscaPeca')?.value || '').trim().toLowerCase();
+            let filtered = allProducts;
+
+            if (termoBusca) {
+                filtered = allProducts.filter(p => {
+                    const tMatch = (p.title || '').toLowerCase().includes(termoBusca);
+                    const cMatch = (p.code || '').toLowerCase().includes(termoBusca);
+                    return tMatch || cMatch;
+                });
+            }
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="loading">${termoBusca ? `Nenhuma peça encontrada com "${termoBusca}".` : 'Nenhuma peça cadastrada.'}</div>`;
+                return;
+            }
+
+            const corInput = document.getElementById('adminPhotoBgColor')?.value;
+            const bgAplicado = (globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
+
+            let html = '';
+            filtered.forEach(p => {
+                const subText = p.subgroup ? ` > ${p.subgroup}` : '';
+                html += `
+                    <div class="admin-row">
+                        <div class="admin-row-info">
+                            <div class="admin-thumb-container" style="background-color:${bgAplicado};"><img src="${p.image || ''}" class="admin-thumb" alt=""></div>
+                            <div style="overflow:hidden;">
+                                <div style="font-weight:700; color:var(--primary-purple); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.title}</div>
+                                <div style="font-size:0.73rem; color:var(--accent-purple);">${p.category || 'Sem grupo'}${subText} • ${p.price} • <span style="font-weight:700; color:var(--primary-purple);">${p.code || 'S/C'}</span></div>
+                            </div>
+                        </div>
+                        <div class="admin-actions">
+                            <button type="button" class="action-btn edit-btn" onclick="abrirModalEdicao('${p.id}')" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                            <button type="button" class="action-btn delete-btn" onclick="deletarProduto('${p.id}')" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+            listEl.innerHTML = html;
         }
 
         window.abrirModalEdicao = function(id) {
             const p = allProducts.find(item => item.id === id);
             if (!p) return;
 
-            document.getElementById('modalEditProductId').value = id;
+            document.getElementById('modalEditProductId').value = p.id;
             document.getElementById('modalProdTitle').value = p.title || '';
             document.getElementById('modalProdPrice').value = p.price || '';
             document.getElementById('modalProdCategorySelect').value = p.category || '';
@@ -4847,24 +4986,23 @@
             document.getElementById('modalProdImage').value = p.image || '';
             document.getElementById('modalProdDesc').value = p.description || '';
 
-            const container = document.getElementById('modalMainImgContainer');
-            const prev = document.getElementById('modalMainImgPreview');
-            if (p.image && container && prev) {
-                const corInput = document.getElementById('adminPhotoBgColor')?.value;
-                const bgAplicado = (globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
-                prev.src = p.image;
-                container.style.backgroundColor = bgAplicado;
-                container.style.display = 'flex';
-            } else if(container) {
-                container.style.display = 'none';
+            const corInput = document.getElementById('adminPhotoBgColor')?.value;
+            const bgAplicado = (globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
+
+            const mainPrev = document.getElementById('modalMainImgPreview');
+            const mainCont = document.getElementById('modalMainImgContainer');
+            if (p.image) {
+                mainPrev.src = p.image;
+                mainCont.style.backgroundColor = bgAplicado;
+                mainCont.style.display = 'flex';
+            } else {
+                mainCont.style.display = 'none';
             }
 
             const extraContainer = document.getElementById('modalExtraImagesContainer');
-            if(extraContainer) {
-                extraContainer.innerHTML = '';
-                if (p.extraImages && Array.isArray(p.extraImages)) {
-                    p.extraImages.forEach(url => adicionarCampoExtraImgModal(url));
-                }
+            extraContainer.innerHTML = '';
+            if (p.extraImages && Array.isArray(p.extraImages)) {
+                p.extraImages.forEach(imgUrl => adicionarCampoExtraImgModal(imgUrl));
             }
 
             document.getElementById('editProductModal').style.display = 'flex';
@@ -4877,121 +5015,64 @@
         window.atualizarProdutoModal = function(e) {
             e.preventDefault();
             const id = document.getElementById('modalEditProductId').value;
-            const title = document.getElementById('modalProdTitle')?.value.trim();
-            const price = document.getElementById('modalProdPrice')?.value.trim();
-            const category = document.getElementById('modalProdCategorySelect')?.value;
-            const subgroup = document.getElementById('modalProdSubgroupSelect')?.value;
-            const image = document.getElementById('modalProdImage')?.value.trim();
-            const description = document.getElementById('modalProdDesc')?.value.trim();
+            const p = allProducts.find(item => item.id === id);
+            if (!p) return;
 
-            if (!category) { mostrarAvisoModal('Atenção', 'Por favor, selecione um Grupo / Categoria.'); return; }
-            if (!image) { mostrarAvisoModal('Atenção', 'Por favor, selecione uma foto principal.'); return; }
+            const title = document.getElementById('modalProdTitle').value.trim();
+            const price = document.getElementById('modalProdPrice').value.trim();
+            const category = document.getElementById('modalProdCategorySelect').value;
+            const subgroup = document.getElementById('modalProdSubgroupSelect').value;
+            const image = document.getElementById('modalProdImage').value.trim();
+            const desc = document.getElementById('modalProdDesc').value.trim();
+
+            if (!title || !price || !category || !image) {
+                mostrarAvisoModal('Atenção', 'Preencha todos os campos obrigatórios.');
+                return;
+            }
 
             const extraImages = [];
-            document.querySelectorAll('.modal-extra-img-input').forEach(inp => { if (inp.value.trim() !== '') extraImages.push(inp.value.trim()); });
-            
-            const existingProd = allProducts.find(item => item.id === id);
-            const code = existingProd?.code || gerarCodigoUnicoPeca();
-            const views = existingProd?.views || 0;
+            document.querySelectorAll('.modal-extra-img-input').forEach(inp => { if (inp.value.trim()) extraImages.push(inp.value.trim()); });
 
-            const productData = { code, title, price, category, subgroup, image, extraImages, description, views };
+            const updates = {
+                title, price, category, subgroup, image, extraImages, description: desc
+            };
 
-            update(ref(db, `amorim/products/${id}`), productData).then(() => {
+            update(ref(db, `amorim/products/${id}`), updates).then(() => {
+                mostrarAvisoModal('Sucesso', 'Peça atualizada com sucesso!');
                 fecharModalEdicao();
-                mostrarAvisoModal('Atualizado', 'Peça atualizada com sucesso!');
             });
         }
 
         window.deletarProduto = function(id) {
             abrirModalConfirmacao(() => {
-                remove(ref(db, `amorim/products/${id}`)).then(() => mostrarAvisoModal('Excluída', 'Peça excluída com sucesso!'));
+                remove(ref(db, `amorim/products/${id}`)).then(() => {
+                    mostrarAvisoModal('Excluído', 'Peça excluída com sucesso!');
+                });
             });
-        }
-
-        window.resetarFormProduto = function() {
-            const form = document.getElementById('productForm');
-            if(form) form.reset();
-            document.getElementById('prodImage').value = '';
-            const mainCont = document.getElementById('mainImgContainer');
-            if(mainCont) mainCont.style.display = 'none';
-            const extraCont = document.getElementById('extraImagesContainer');
-            if(extraCont) extraCont.innerHTML = '';
-            document.getElementById('prodCategorySelect').value = '';
-            document.getElementById('prodCategoryDisplay').textContent = 'Selecione um grupo...';
-            document.getElementById('prodSubgroupSelect').value = '';
-            document.getElementById('prodSubgroupDisplay').textContent = 'Nenhum';
-        }
-
-        window.renderAdminProductsList = function() {
-            const listEl = document.getElementById('adminProductsList');
-            if(!listEl) return;
-            const searchInput = document.getElementById('inputBuscaPeca');
-            const termoBusca = searchInput ? searchInput.value.toLowerCase().trim() : '';
-
-            const produtosFiltrados = allProducts.filter(p => {
-                const title = (p.title || '').toLowerCase();
-                const code = (p.code || '').toLowerCase();
-                return title.includes(termoBusca) || code.includes(termoBusca);
-            });
-
-            if (produtosFiltrados.length === 0) {
-                listEl.innerHTML = '<div class="loading">Nenhuma peça correspondente encontrada.</div>';
-                return;
-            }
-
-            const corInput = document.getElementById('adminPhotoBgColor')?.value;
-            const bgAplicado = (globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
-
-            let html = '';
-            produtosFiltrados.forEach(p => {
-                const subTag = p.subgroup ? ` > ${p.subgroup}` : '';
-                html += `
-                    <div class="admin-row">
-                        <div class="admin-row-info">
-                            <div class="admin-thumb-container" style="background-color: ${bgAplicado};">
-                                <img src="${p.image || ''}" class="admin-thumb">
-                            </div>
-                            <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-                                <div style="font-weight: 700; color: var(--primary-purple);">${p.title || 'Sem título'}</div>
-                                <div style="font-size: 0.72rem; color: var(--accent-purple);">${p.category || 'Sem Grupo'}${subTag} • ${p.price || 'R$ 0,00'} <span style="margin-left: 6px;">| <b>${p.code || ''}</b></span></div>
-                            </div>
-                        </div>
-                        <div class="admin-actions">
-                            <button class="action-btn edit-btn" onclick="abrirModalEdicao('${p.id}')" title="Editar"><i class="fa-solid fa-pen"></i></button>
-                            <button class="action-btn delete-btn" onclick="deletarProduto('${p.id}')" title="Excluir"><i class="fa-solid fa-trash"></i></button>
-                        </div>
-                    </div>
-                `;
-            });
-            listEl.innerHTML = html;
         }
 
         window.gerarPortfolioPDF = function() {
             if (!allProducts || allProducts.length === 0) {
-                mostrarAvisoModal('Catálogo Vazio', 'Não há peças cadastradas para gerar o portfólio em PDF.');
+                mostrarAvisoModal('Atenção', 'Nenhuma peça cadastrada para gerar o PDF.');
                 return;
             }
 
             const printContainer = document.getElementById('portfolioPrintContainer');
-            if(!printContainer) return;
-            const brandLogo = logoUrl;
-            const phone = globalData.brandPhone || '(21) 99477-8733';
-            const corInput = document.getElementById('adminPhotoBgColor')?.value;
-            const bgAplicado = (globalData.photoBgColor === 'transparent') ? '#FEFEF0' : (corInput || '#FEFEF0');
+            let html = '';
 
-            let html = `
+            let activeBg = globalData.photoBgColor || '#E2A679';
+            let cardImgBgStyle = (activeBg === 'transparent' || activeBg === '#FEFEF0') 
+                ? 'background: #FEFEF0; border: 1px solid #2D2438;' 
+                : `background: ${activeBg}; border: 1px solid #2D2438;`;
+
+            html += `
                 <div class="pdf-page">
                     <div class="pdf-cover">
-                        ${brandLogo ? `<img src="${brandLogo}" style="max-width: 140px; height: auto; margin-bottom: 10px;">` : ''}
-                        <div style="font-family: 'Playfair Display', serif; font-size: 28pt; font-weight: 700; color: #2D2438; letter-spacing: 2px;">AMOR.IM CERÂMICAS</div>
-                        <div style="width: 70px; height: 2px; background: #2D2438; margin: 4px auto;"></div>
-                        <div style="font-size: 13pt; color: #6B548E; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Catálogo Autoral & Portfólio</div>
-                        <div style="margin-top: 20px; font-size: 10pt; color: #555; max-width: 400px; line-height: 1.5;">
-                            Peças artesanais em cerâmica feitas à mão, com design afetivo e acabamento exclusivo.
-                        </div>
-                        <div style="margin-top: 30px; font-size: 9pt; color: #2D2438; font-weight: 600;">
-                            WhatsApp: ${phone}<br>Instagram: @amor.imceramicas
-                        </div>
+                        <img src="${logoUrl}" style="max-width: 150px; height: auto; margin-bottom: 10px;" alt="Logo">
+                        <h1 style="font-family: 'Playfair Display', serif; font-size: 28pt; color: #2D2438; letter-spacing: 2px;">AMOR.IM CERÂMICAS</h1>
+                        <p style="font-size: 13pt; color: #6B548E; font-weight: 500;">Catálogo Autoral & Portfólio Corporativo</p>
+                        <div style="width: 60px; height: 2px; background: #2D2438; margin: 10px 0;"></div>
+                        <p style="font-size: 10pt; color: #555555;">Peças feitas à mão com afeto, tempo e autenticidade</p>
                     </div>
                 </div>
             `;
@@ -4999,47 +5080,33 @@
             const itemsPerPage = 6;
             const totalPages = Math.ceil(allProducts.length / itemsPerPage);
 
-            for (let i = 0; i < totalPages; i++) {
-                const chunk = allProducts.slice(i * itemsPerPage, (i + 1) * itemsPerPage);
-                
-                html += `
-                    <div class="pdf-page">
-                        <div class="pdf-header">
-                            <span style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 10pt; color: #2D2438;">AMOR.IM CERÂMICAS</span>
-                            <span style="font-size: 7.5pt; color: #6B548E; font-weight: 600;">Portfólio Corporativo — Pág. ${i + 1} de ${totalPages}</span>
-                        </div>
-                        <div class="pdf-grid">
-                `;
+            for (let page = 0; page < totalPages; page++) {
+                let pageItems = allProducts.slice(page * itemsPerPage, (page + 1) * itemsPerPage);
 
-                chunk.forEach(p => {
-                    const catDisplay = p.subgroup ? `${p.category} • ${p.subgroup}` : (p.category || 'Cerâmica');
+                html += `<div class="pdf-page">`;
+                html += `<div class="pdf-header"><div style="font-family: 'Playfair Display', serif; font-size: 10pt; font-weight: 700; color: #2D2438;">AMOR.IM CERÂMICAS</div><div style="font-size: 7.5pt; color: #6B548E;">Catálogo de Peças</div></div>`;
+                html += `<div class="pdf-grid">`;
+
+                pageItems.forEach(p => {
+                    const groupLabel = p.subgroup ? `${p.category} › ${p.subgroup}` : (p.category || 'Cerâmica');
                     html += `
                         <div class="pdf-item">
-                            <span class="pdf-tag-group">${catDisplay}</span>
-                            <div class="pdf-item-img-container" style="background-color: ${bgAplicado} !important;">
-                                <img src="${p.image || ''}" alt="${p.title || 'Peça'}">
-                            </div>
-                            <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #2D2438; padding-top: 4px;">
-                                <span class="pdf-item-title">${p.title || 'Sem título'}</span>
-                                <span class="pdf-item-price">${p.price || ''}</span>
-                            </div>
-                            <div class="pdf-item-desc">${p.description || 'Peça artesanal exclusiva em cerâmica.'}</div>
+                            <span class="pdf-tag-group">${groupLabel}</span>
+                            <div class="pdf-item-img-container" style="${cardImgBgStyle}"><img src="${p.image || ''}" alt=""></div>
+                            <div class="pdf-item-title">${p.title || 'Peça'}</div>
+                            <div class="pdf-item-price">${p.price || ''}</div>
+                            <div class="pdf-item-desc">${p.description || ''}</div>
                         </div>
                     `;
                 });
 
-                html += `
-                        </div>
-                        <div class="pdf-footer">
-                            <span>AMOR.IM Cerâmicas • Peças Artesanais</span>
-                            <span>Encomendas: ${phone} | @amor.imceramicas</span>
-                        </div>
-                    </div>
-                `;
+                html += `</div>`;
+                html += `<div class="pdf-footer"><span>Feito à mão com amor</span><span>Página ${page + 2} de ${totalPages + 1}</span></div>`;
+                html += `</div>`;
             }
 
             printContainer.innerHTML = html;
-            setTimeout(() => window.print(), 300);
+            window.print();
         }
     </script>
 </body>
