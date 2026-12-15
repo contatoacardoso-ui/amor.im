@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -231,14 +232,14 @@
         }
         .calc-item-row {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
+            flex-direction: column;
+            align-items: stretch;
             background: var(--white);
-            border: 1px solid rgba(74, 58, 99, 0.1);
+            border: 1px solid rgba(74, 58, 99, 0.12);
             border-radius: 8px;
-            padding: 7px 10px;
+            padding: 8px 10px;
             font-size: 0.78rem;
-            gap: 8px;
+            gap: 6px;
         }
         .calc-summary-panel {
             background: var(--white);
@@ -1615,10 +1616,30 @@
                                 <label class="form-label">Modelo / Medidas da Embalagem:</label>
                                 <select id="barcodePresetSelect" class="form-select" onchange="aplicarPresetEtiqueta()">
                                     <option value="custom">Personalizado (informar medidas da embalagem)</option>
-                                    <option value="pimaco_a4351">Pimaco A4351 (38,1 × 21,2 mm • 5 col × 13 lin = 65/folha)</option>
-                                    <option value="pimaco_a4255">Pimaco A4255 (63,5 × 31,0 mm • 3 col × 9 lin = 27/folha)</option>
-                                    <option value="pimaco_a4356">Pimaco A4356 (63,5 × 38,1 mm • 3 col × 7 lin = 21/folha)</option>
-                                    <option value="padrao_50x25">Etiqueta 50 × 25 mm (3 col × 10 lin = 30/folha)</option>
+                                    <optgroup label="Pimaco / Colacril — Folha A4">
+                                        <option value="pimaco_a4048">Pimaco A4048 / A4248 (31,0 × 17,0 mm • 6×16 = 96/folha)</option>
+                                        <option value="pimaco_a4351">Pimaco A4351 / A4251 (38,1 × 21,2 mm • 5×13 = 65/folha)</option>
+                                        <option value="pimaco_a4254">Pimaco A4254 (52,5 × 21,2 mm • 4×13 = 52/folha)</option>
+                                        <option value="pimaco_a4255">Pimaco A4255 (63,5 × 31,0 mm • 3×9 = 27/folha)</option>
+                                        <option value="pimaco_a4356">Pimaco A4356 (63,5 × 38,1 mm • 3×7 = 21/folha)</option>
+                                        <option value="pimaco_a4261">Pimaco A4261 (63,5 × 46,5 mm • 3×6 = 18/folha)</option>
+                                        <option value="pimaco_a4262">Pimaco A4262 (99,0 × 33,9 mm • 2×8 = 16/folha)</option>
+                                        <option value="pimaco_a4263">Pimaco A4263 (99,0 × 38,1 mm • 2×7 = 14/folha)</option>
+                                        <option value="pimaco_a4267">Pimaco A4267 (105,0 × 37,0 mm • 2×8 = 16/folha)</option>
+                                        <option value="pimaco_a4364">Pimaco A4364 (99,0 × 55,8 mm • 2×5 = 10/folha)</option>
+                                        <option value="pimaco_a4268">Pimaco A4268 (105,0 × 74,2 mm • 2×4 = 8/folha)</option>
+                                    </optgroup>
+                                    <optgroup label="Pimaco — Folha Carta (Letter)">
+                                        <option value="pimaco_6187">Pimaco 6187 Carta (44,5 × 12,7 mm • 4×20 = 80/folha)</option>
+                                        <option value="pimaco_6180">Pimaco 6180 / 6080 Carta (66,7 × 25,4 mm • 3×10 = 30/folha)</option>
+                                        <option value="pimaco_6181">Pimaco 6181 Carta (101,6 × 25,4 mm • 2×10 = 20/folha)</option>
+                                        <option value="pimaco_6182">Pimaco 6182 Carta (101,6 × 33,9 mm • 2×7 = 14/folha)</option>
+                                    </optgroup>
+                                    <optgroup label="Padrões Genéricos (A4)">
+                                        <option value="padrao_40x20">Etiqueta 40 × 20 mm (4×13 = 52/folha)</option>
+                                        <option value="padrao_50x25">Etiqueta 50 × 25 mm (3×10 = 30/folha)</option>
+                                        <option value="padrao_60x30">Etiqueta 60 × 30 mm (3×9 = 27/folha)</option>
+                                    </optgroup>
                                 </select>
                             </div>
 
@@ -2973,7 +2994,7 @@
 
         function calcularPrecoUnitarioPresencial(precoOnlineNumerico) {
             const fator = 1 + ((parseFloat(presencialConfig.ajustePresencialPct) || 0) / 100);
-            return Math.max(0, precoOnlineNumerico * fator);
+            return Math.ceil(Math.max(0, precoOnlineNumerico * fator));
         }
 
         function normalizarTexto(texto) {
@@ -3069,7 +3090,9 @@
             definirListaCalculadora(alvo, listaAtual);
             if (inputEl) {
                 inputEl.value = '';
-                inputEl.focus();
+                if (!activeCameraStream && !html5QrCodeFallback) {
+                    inputEl.focus();
+                }
             }
             if (sugEl) {
                 sugEl.classList.remove('active');
@@ -3180,16 +3203,13 @@
                         const infoCod = item.code ? `${item.code} • ` : '';
                         return `
                             <div class="calc-item-row">
-                                <div style="flex: 1; min-width: 0;">
-                                    <div style="font-weight: 700; color: var(--primary-purple); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.title}</div>
-                                    <div style="font-size: 0.71rem; color: var(--accent-purple);">${infoCod}${formatMoeda(precoUnitPresencial)} un.</div>
-                                </div>
-                                <div style="display: flex; align-items: center; gap: 5px;">
-                                    <button type="button" onclick="alterarQtdItemCalculadora('${alvo}', '${item.uid}', -1)" style="width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(74,58,99,0.25); background: var(--bg-yellow); font-weight: 700; cursor: pointer;">-</button>
-                                    <span style="font-weight: 700; min-width: 16px; text-align: center;">${item.qtd}</span>
-                                    <button type="button" onclick="alterarQtdItemCalculadora('${alvo}', '${item.uid}', 1)" style="width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(74,58,99,0.25); background: var(--bg-yellow); font-weight: 700; cursor: pointer;">+</button>
-                                    <span style="font-weight: 700; color: var(--primary-purple); min-width: 62px; text-align: right;">${formatMoeda(linhaSubtotal)}</span>
-                                    <button type="button" onclick="removerItemCalculadora('${alvo}', '${item.uid}')" style="background: none; border: none; color: #d9534f; cursor: pointer; padding: 2px;" title="Remover"><i class="fa-solid fa-xmark"></i></button>
+                                <div style="font-weight: 700; color: var(--primary-purple); line-height: 1.28; white-space: normal; word-break: break-word;">${item.title}</div>
+                                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+                                    <div style="font-size: 0.72rem; color: var(--accent-purple);">${item.qtd}x • ${infoCod}${formatMoeda(precoUnitPresencial)} un.</div>
+                                    <div style="display: flex; align-items: center; gap: 8px; margin-left: auto;">
+                                        <span style="font-weight: 700; color: var(--primary-purple); text-align: right;">${formatMoeda(linhaSubtotal)}</span>
+                                        <button type="button" onclick="removerItemCalculadora('${alvo}', '${item.uid}')" style="background: none; border: none; color: #d9534f; cursor: pointer; padding: 2px 4px;" title="Remover"><i class="fa-solid fa-xmark"></i></button>
+                                    </div>
                                 </div>
                             </div>
                         `;
@@ -3197,8 +3217,9 @@
                 }
             }
 
-            const valorDesconto = subtotal * (descontoPct / 100);
-            const totalFinal = Math.max(0, subtotal - valorDesconto);
+            const totalBrutoComDesconto = subtotal * (1 - (descontoPct / 100));
+            const totalFinal = Math.ceil(Math.max(0, totalBrutoComDesconto));
+            const valorDesconto = Math.max(0, subtotal - totalFinal);
 
             if (subEl) subEl.textContent = formatMoeda(subtotal);
             if (descEl) descEl.textContent = `- ${formatMoeda(valorDesconto)}`;
@@ -3230,7 +3251,7 @@
 
             lista.forEach((item, idx) => {
                 const precoUnitPresencial = calcularPrecoUnitarioPresencial(item.precoBaseOnline);
-                const precoUnitFinal = precoUnitPresencial * fatorDesconto;
+                const precoUnitFinal = Math.ceil(Math.max(0, precoUnitPresencial * fatorDesconto));
 
                 for (let u = 0; u < item.qtd; u++) {
                     totalLancado += precoUnitFinal;
@@ -3284,17 +3305,48 @@
             }
         }
 
+        let lastScannedBarcode = '';
+        let lastScannedTimestamp = 0;
+
         function processarCodigoLidoCamera(alvo, codigoLido) {
+            const now = Date.now();
+            const codigoNorm = String(codigoLido || '').trim();
+            if (!codigoNorm) return;
+
+            // Evita leituras duplicadas seguidas enquanto a câmera permanece aberta
+            if (now - lastScannedTimestamp < 1500) return;
+            if (codigoNorm === lastScannedBarcode && now - lastScannedTimestamp < 2500) return;
+
+            lastScannedBarcode = codigoNorm;
+            lastScannedTimestamp = now;
+
             const isRapido = alvo === 'rapido';
             if (navigator.vibrate) {
                 try { navigator.vibrate(80); } catch (e) {}
             }
-            if (isRapido) fecharLeitorCameraRapido();
-            else fecharLeitorCamera();
 
             const inputEl = document.getElementById(isRapido ? 'inputCodigoPresencialRapido' : 'inputCodigoPresencial');
-            if (inputEl) inputEl.value = codigoLido;
-            adicionarItemCalculadoraPresencial(alvo);
+            const statusEl = document.getElementById(isRapido ? 'cameraStatusRapido' : 'cameraStatusPainel');
+            if (inputEl) inputEl.value = codigoNorm;
+
+            const codeUpper = codigoNorm.toUpperCase().replace(/^#/, '');
+            const encontrado = allProducts.find(p => {
+                const pCode = String(p.code || '').toUpperCase().replace(/^#/, '');
+                const pId = String(p.id || '').toUpperCase();
+                return (pCode && (pCode === codeUpper || pCode.endsWith(codeUpper))) || (pId && pId === codeUpper);
+            });
+
+            if (encontrado) {
+                adicionarProdutoObjetoCalculadora(alvo, encontrado);
+                if (statusEl) {
+                    statusEl.innerHTML = `<strong style="color: var(--success-text);">✓ Adicionado: ${encontrado.title || 'Peça'}</strong> (${encontrado.code || codigoNorm}). Aponte para o próximo ou clique em Fechar Câmera.`;
+                }
+            } else {
+                adicionarItemCalculadoraPresencial(alvo);
+                if (statusEl) {
+                    statusEl.textContent = `Código "${codigoNorm}" lido. Aponte para o próximo código ou clique em Fechar Câmera.`;
+                }
+            }
         }
 
         async function iniciarCameraComCodigo(alvo) {
@@ -3355,7 +3407,6 @@
                                     const barcodes = await detector.detect(videoEl);
                                     if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
                                         processarCodigoLidoCamera(alvo, String(barcodes[0].rawValue).trim());
-                                        return;
                                     }
                                 } catch (e) {}
                             }
@@ -5559,10 +5610,24 @@
         const BARCODE_CONFIG_KEY = 'amorim_barcode_config_v1';
 
         const BARCODE_PRESETS = {
+            pimaco_a4048: { sheet: 'A4', w: 31.0, h: 17.0, cols: 6, rows: 16, mt: 12.5, ml: 7.0, gx: 2.0, gy: 0 },
             pimaco_a4351: { sheet: 'A4', w: 38.1, h: 21.2, cols: 5, rows: 13, mt: 10.7, ml: 4.7, gx: 2.5, gy: 0 },
+            pimaco_a4254: { sheet: 'A4', w: 52.5, h: 21.2, cols: 4, rows: 13, mt: 10.7, ml: 0.0, gx: 0.0, gy: 0 },
             pimaco_a4255: { sheet: 'A4', w: 63.5, h: 31.0, cols: 3, rows: 9, mt: 9.0, ml: 7.2, gx: 2.5, gy: 0 },
             pimaco_a4356: { sheet: 'A4', w: 63.5, h: 38.1, cols: 3, rows: 7, mt: 15.1, ml: 7.2, gx: 2.5, gy: 0 },
-            padrao_50x25: { sheet: 'A4', w: 50.0, h: 25.0, cols: 3, rows: 10, mt: 12.0, ml: 10.0, gx: 5.0, gy: 2.0 }
+            pimaco_a4261: { sheet: 'A4', w: 63.5, h: 46.5, cols: 3, rows: 6, mt: 9.0, ml: 7.2, gx: 2.5, gy: 0 },
+            pimaco_a4262: { sheet: 'A4', w: 99.0, h: 33.9, cols: 2, rows: 8, mt: 12.9, ml: 4.7, gx: 2.5, gy: 0 },
+            pimaco_a4263: { sheet: 'A4', w: 99.0, h: 38.1, cols: 2, rows: 7, mt: 15.1, ml: 4.7, gx: 2.5, gy: 0 },
+            pimaco_a4267: { sheet: 'A4', w: 105.0, h: 37.0, cols: 2, rows: 8, mt: 0.5, ml: 0.0, gx: 0.0, gy: 0 },
+            pimaco_a4364: { sheet: 'A4', w: 99.0, h: 55.8, cols: 2, rows: 5, mt: 9.0, ml: 4.7, gx: 2.5, gy: 0 },
+            pimaco_a4268: { sheet: 'A4', w: 105.0, h: 74.2, cols: 2, rows: 4, mt: 0.1, ml: 0.0, gx: 0.0, gy: 0 },
+            pimaco_6187:  { sheet: 'letter', w: 44.5, h: 12.7, cols: 4, rows: 20, mt: 12.7, ml: 7.6, gx: 7.6, gy: 0 },
+            pimaco_6180:  { sheet: 'letter', w: 66.7, h: 25.4, cols: 3, rows: 10, mt: 12.7, ml: 4.8, gx: 3.2, gy: 0 },
+            pimaco_6181:  { sheet: 'letter', w: 101.6, h: 25.4, cols: 2, rows: 10, mt: 12.7, ml: 4.0, gx: 4.8, gy: 0 },
+            pimaco_6182:  { sheet: 'letter', w: 101.6, h: 33.9, cols: 2, rows: 7, mt: 21.2, ml: 4.0, gx: 4.8, gy: 0 },
+            padrao_40x20: { sheet: 'A4', w: 40.0, h: 20.0, cols: 4, rows: 13, mt: 10.0, ml: 14.0, gx: 5.0, gy: 1.5 },
+            padrao_50x25: { sheet: 'A4', w: 50.0, h: 25.0, cols: 3, rows: 10, mt: 12.0, ml: 10.0, gx: 5.0, gy: 2.0 },
+            padrao_60x30: { sheet: 'A4', w: 60.0, h: 30.0, cols: 3, rows: 9, mt: 10.0, ml: 10.0, gx: 5.0, gy: 1.0 }
         };
 
         function obterDimensoesFolha(sheetType) {
