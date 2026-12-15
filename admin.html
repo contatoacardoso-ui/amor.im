@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -20,6 +21,7 @@
     <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 
     <style>
         :root {
@@ -1777,11 +1779,14 @@
                         </div>
 
                         <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
-                            <button type="button" class="btn-secondary-modern" onclick="gerarPreviewEtiquetas()" style="flex: 1; min-width: 170px;">
-                                <i class="fa-solid fa-eye"></i> Pré-visualizar Folhas
+                            <button type="button" class="btn-secondary-modern" onclick="gerarPreviewEtiquetas()" style="flex: 1; min-width: 150px;">
+                                <i class="fa-solid fa-eye"></i> Pré-visualizar
                             </button>
-                            <button type="button" class="btn-primary" onclick="imprimirEtiquetasCodigoBarras()" style="flex: 1; min-width: 170px; margin-top: 0;">
-                                <i class="fa-solid fa-print"></i> Imprimir Etiquetas
+                            <button type="button" class="btn-primary" onclick="baixarPdfEtiquetasCodigoBarras()" style="flex: 1; min-width: 150px; margin-top: 0; background: #274e13;">
+                                <i class="fa-solid fa-file-pdf"></i> Baixar PDF
+                            </button>
+                            <button type="button" class="btn-primary" onclick="imprimirEtiquetasCodigoBarras()" style="flex: 1; min-width: 150px; margin-top: 0;">
+                                <i class="fa-solid fa-print"></i> Imprimir
                             </button>
                         </div>
 
@@ -5997,6 +6002,120 @@
             gerarHtmlFolhasEtiquetas(previewEl, cfg, selected, true);
         };
 
+        function gerarDataUrlCodigoBarras(val, cfg) {
+            const canvas = document.createElement('canvas');
+            const svgHeightPx = Math.max(36, Math.round((cfg.h - (cfg.showTitle ? 5 : 0) - (cfg.showPrice ? 5 : 0) - 5) * 4.4));
+            const fontSizePx = Math.max(14, Math.min(22, Math.round(cfg.h * 0.64)));
+            JsBarcode(canvas, val, {
+                format: 'CODE128',
+                width: 2.2,
+                height: svgHeightPx,
+                displayValue: true,
+                fontSize: fontSizePx,
+                textMargin: 2,
+                margin: 2,
+                background: '#ffffff',
+                lineColor: '#000000'
+            });
+            return {
+                dataUrl: canvas.toDataURL('image/png'),
+                width: canvas.width,
+                height: canvas.height
+            };
+        }
+
+        window.baixarPdfEtiquetasCodigoBarras = function() {
+            const selected = obterPecasSelecionadasEtiqueta();
+            if (!selected.length) {
+                mostrarAvisoModal('Nenhuma Peça Selecionada', 'Selecione ao menos uma peça para gerar o PDF.');
+                return;
+            }
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                mostrarAvisoModal('Erro', 'Biblioteca de PDF ainda carregando. Tente novamente em alguns segundos.');
+                return;
+            }
+
+            const cfg = lerConfigEtiquetas();
+            salvarConfigEtiquetasLocal();
+            const perSheet = Math.max(1, cfg.cols * cfg.rows);
+            const slots = construirSequenciaEtiquetas(selected, perSheet);
+            const totalSheets = Math.ceil(slots.length / perSheet);
+            const format = cfg.sheet === 'letter' ? 'letter' : 'a4';
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format });
+            const barcodeCache = new Map();
+
+            for (let s = 0; s < totalSheets; s++) {
+                if (s > 0) doc.addPage(format, 'portrait');
+                const slice = slots.slice(s * perSheet, (s + 1) * perSheet);
+
+                slice.forEach((prod, idx) => {
+                    const col = idx % cfg.cols;
+                    const row = Math.floor(idx / cfg.cols);
+                    const x = cfg.ml + col * (cfg.w + cfg.gx);
+                    const y = cfg.mt + row * (cfg.h + cfg.gy);
+
+                    if (cfg.showCutBorder) {
+                        doc.setDrawColor(160, 150, 175);
+                        doc.setLineWidth(0.2);
+                        doc.rect(x, y, cfg.w, cfg.h);
+                    }
+
+                    let curY = y + 1.2;
+                    if (cfg.showTitle) {
+                        doc.setFont('helvetica', 'bold');
+                        doc.setFontSize(6.5);
+                        doc.setTextColor(45, 36, 56);
+                        const titleLines = doc.splitTextToSize(String(prod.title || 'Peça'), Math.max(8, cfg.w - 2));
+                        doc.text(titleLines[0] || '', x + cfg.w / 2, curY + 2.0, { align: 'center' });
+                        curY += 3.0;
+                    }
+
+                    const priceReserve = (cfg.showPrice && prod.price) ? 3.4 : 1.0;
+                    const bcMaxH = Math.max(5, (y + cfg.h - priceReserve) - curY);
+                    const bcMaxW = Math.max(10, cfg.w - 2);
+
+                    const codeVal = String(prod.code || prod.id || 'AMR').trim();
+                    let bcInfo = barcodeCache.get(codeVal);
+                    if (!bcInfo) {
+                        try {
+                            bcInfo = gerarDataUrlCodigoBarras(codeVal, cfg);
+                            barcodeCache.set(codeVal, bcInfo);
+                        } catch (e) {
+                            bcInfo = null;
+                        }
+                    }
+
+                    if (bcInfo && bcInfo.dataUrl) {
+                        const aspect = bcInfo.width / Math.max(1, bcInfo.height);
+                        let drawW = bcMaxW;
+                        let drawH = drawW / aspect;
+                        if (drawH > bcMaxH) {
+                            drawH = bcMaxH;
+                            drawW = drawH * aspect;
+                        }
+                        const bcX = x + (cfg.w - drawW) / 2;
+                        const bcY = curY + (bcMaxH - drawH) / 2;
+                        doc.addImage(bcInfo.dataUrl, 'PNG', bcX, bcY, drawW, drawH);
+                    } else {
+                        doc.setFont('helvetica', 'bold');
+                        doc.setFontSize(7);
+                        doc.text(codeVal, x + cfg.w / 2, curY + bcMaxH / 2, { align: 'center' });
+                    }
+
+                    if (cfg.showPrice && prod.price) {
+                        doc.setFont('helvetica', 'bold');
+                        doc.setFontSize(6.5);
+                        doc.setTextColor(74, 58, 99);
+                        doc.text(String(prod.price), x + cfg.w / 2, y + cfg.h - 1.1, { align: 'center' });
+                    }
+                });
+            }
+
+            doc.save('etiquetas-amorim.pdf');
+        };
+
         window.imprimirEtiquetasCodigoBarras = function() {
             const selected = obterPecasSelecionadasEtiqueta();
             if (!selected.length) {
@@ -6010,11 +6129,44 @@
             const pageStyleEl = document.getElementById('barcodePrintPageStyle');
             if (!printContainer) return;
 
-            if (pageStyleEl) {
-                pageStyleEl.textContent = `@media print { @page { size: ${folha.cssSize}; margin: 0 !important; } }`;
+            gerarHtmlFolhasEtiquetas(printContainer, cfg, selected, false);
+
+            // Tenta abrir janela limpa dedicada (resolve 100% das folhas em branco no Chrome/Safari mobile)
+            const printWin = window.open('', '_blank');
+            if (printWin) {
+                printWin.document.open();
+                printWin.document.write(`<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Etiquetas AMOR.IM</title>
+<style>
+@page { size: ${folha.cssSize}; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+body { background: #ffffff; margin: 0; padding: 0; }
+.barcode-sheet { background: #ffffff; display: grid; align-content: start; justify-content: start; overflow: hidden; page-break-after: always; break-after: page; }
+.barcode-sheet:last-child { page-break-after: avoid; break-after: avoid; }
+.barcode-label-cell { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden; padding: 0.8mm 1mm; background: #ffffff; }
+.barcode-label-cell.with-cut-border { border: 0.25mm dashed rgba(74, 58, 99, 0.45); }
+.barcode-label-title { font-size: 6.5pt; font-weight: 700; color: #000000; line-height: 1.1; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 0.4mm; }
+.barcode-label-img { max-width: 100%; max-height: 70%; width: auto; height: auto; display: block; object-fit: contain; }
+.barcode-label-price { font-size: 6.5pt; font-weight: 700; color: #000000; line-height: 1.1; margin-top: 0.3mm; }
+</style>
+</head>
+<body>${printContainer.innerHTML}
+<script>
+window.onload = function() { setTimeout(function() { window.print(); }, 250); };
+<\/script>
+</body>
+</html>`);
+                printWin.document.close();
+                return;
             }
 
-            gerarHtmlFolhasEtiquetas(printContainer, cfg, selected, false);
+            if (pageStyleEl) {
+                pageStyleEl.textContent = `@page { size: ${folha.cssSize}; margin: 0 !important; }`;
+            }
+
             document.body.classList.add('printing-labels');
 
             let limpo = false;
