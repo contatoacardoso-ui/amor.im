@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -3025,6 +3026,8 @@
                 sincronizarCamposConfigPresencial();
                 atualizarResumoCalculadoraPresencial('rapido');
                 atualizarResumoCalculadoraPresencial('painel');
+                if (typeof renderBarcodeProductList === 'function') renderBarcodeProductList();
+                if (typeof atualizarPreviewSeVisivel === 'function') atualizarPreviewSeVisivel();
             });
         }
 
@@ -3043,6 +3046,8 @@
             set(ref(db, 'amorim/presencial_config'), presencialConfig).then(() => {
                 atualizarResumoCalculadoraPresencial('rapido');
                 atualizarResumoCalculadoraPresencial('painel');
+                if (typeof renderBarcodeProductList === 'function') renderBarcodeProductList();
+                if (typeof atualizarPreviewSeVisivel === 'function') atualizarPreviewSeVisivel();
                 mostrarAvisoModal('Percentuais Salvos', `Ajuste presencial: ${ajusteClean >= 0 ? '+' : ''}${ajusteClean}% | Desconto Pix/Dinheiro: ${descontoClean}%`);
             });
         }
@@ -5852,6 +5857,12 @@
             }
         }
 
+        function obterPrecoEtiquetaProduto(prod) {
+            const precoBase = parseMoeda(prod?.price);
+            if (precoBase <= 0) return prod?.price || '';
+            return formatMoeda(calcularPrecoUnitarioPresencial(precoBase));
+        }
+
         window.renderBarcodeProductList = function() {
             const listEl = document.getElementById('barcodeProductsList');
             if (!listEl) return;
@@ -5875,7 +5886,7 @@
                             <div style="font-size: 0.82rem; font-weight: 700; color: var(--primary-purple); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${p.title || 'Peça'}</div>
                             <div style="font-size: 0.72rem; color: var(--accent-purple);">${codeDisplay} • ${p.category || 'Cerâmica'}</div>
                         </div>
-                        <span style="font-size: 0.78rem; font-weight: 700; color: var(--primary-purple); white-space: nowrap;">${p.price || ''}</span>
+                        <span style="font-size: 0.78rem; font-weight: 700; color: var(--primary-purple); white-space: nowrap;">${obterPrecoEtiquetaProduto(p)}</span>
                     </label>
                 `;
             }).join('');
@@ -5928,7 +5939,8 @@
                     const uid = `bc_${isPreview ? 'prev' : 'prt'}_${s}_${idx}`;
                     const codeVal = String(prod.code || prod.id || '').trim();
                     const titleHtml = cfg.showTitle ? `<div class="barcode-label-title">${prod.title || 'Peça'}</div>` : '';
-                    const priceHtml = (cfg.showPrice && prod.price) ? `<div class="barcode-label-price">${prod.price}</div>` : '';
+                    const precoEtiqueta = obterPrecoEtiquetaProduto(prod);
+                    const priceHtml = (cfg.showPrice && precoEtiqueta) ? `<div class="barcode-label-price">${precoEtiqueta}</div>` : '';
                     return `
                         <div class="barcode-label-cell ${borderClass}" style="width: ${cfg.w}mm; height: ${cfg.h}mm;">
                             ${titleHtml}
@@ -6078,7 +6090,8 @@
                         curY += 3.0;
                     }
 
-                    const priceReserve = (cfg.showPrice && prod.price) ? 3.4 : 1.0;
+                    const precoEtiqueta = obterPrecoEtiquetaProduto(prod);
+                    const priceReserve = (cfg.showPrice && precoEtiqueta) ? 3.4 : 1.0;
                     const bcMaxH = Math.max(5, (y + cfg.h - priceReserve) - curY);
                     const bcMaxW = Math.max(10, cfg.w - 2);
 
@@ -6110,11 +6123,11 @@
                         doc.text(codeVal, x + cfg.w / 2, curY + bcMaxH / 2, { align: 'center' });
                     }
 
-                    if (cfg.showPrice && prod.price) {
+                    if (cfg.showPrice && precoEtiqueta) {
                         doc.setFont('helvetica', 'bold');
                         doc.setFontSize(6.5);
                         doc.setTextColor(74, 58, 99);
-                        doc.text(String(prod.price), x + cfg.w / 2, y + cfg.h - 1.1, { align: 'center' });
+                        doc.text(String(precoEtiqueta), x + cfg.w / 2, y + cfg.h - 1.1, { align: 'center' });
                     }
                 });
             }
@@ -6198,4 +6211,4 @@ window.onload = function() { setTimeout(function() { window.print(); }, 250); };
 
     </script>
 </body>
-</html
+</html>
