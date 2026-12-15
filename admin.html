@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -3648,9 +3649,52 @@
                 return;
             }
 
+            const aplicarAjustesAltaResolucaoEFoco = async (track) => {
+                if (!track || typeof track.getCapabilities !== 'function' || typeof track.applyConstraints !== 'function') return;
+                try {
+                    const caps = track.getCapabilities() || {};
+                    const adv = {};
+                    if (Array.isArray(caps.focusMode) && caps.focusMode.includes('continuous')) {
+                        adv.focusMode = 'continuous';
+                    }
+                    if (Array.isArray(caps.exposureMode) && caps.exposureMode.includes('continuous')) {
+                        adv.exposureMode = 'continuous';
+                    }
+                    if (Array.isArray(caps.whiteBalanceMode) && caps.whiteBalanceMode.includes('continuous')) {
+                        adv.whiteBalanceMode = 'continuous';
+                    }
+                    if (Object.keys(adv).length > 0) {
+                        await track.applyConstraints({ advanced: [adv] });
+                    }
+                } catch (e) {}
+            };
+
+            if (videoEl) {
+                videoEl.onclick = async () => {
+                    const track = activeCameraStream?.getVideoTracks?.()[0];
+                    if (track && typeof track.applyConstraints === 'function') {
+                        try {
+                            const caps = track.getCapabilities ? (track.getCapabilities() || {}) : {};
+                            if (Array.isArray(caps.focusMode)) {
+                                if (caps.focusMode.includes('single-shot')) {
+                                    await track.applyConstraints({ advanced: [{ focusMode: 'single-shot' }] });
+                                }
+                                if (caps.focusMode.includes('continuous')) {
+                                    setTimeout(() => {
+                                        track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
+                                    }, 300);
+                                }
+                            }
+                        } catch (e) {}
+                    }
+                };
+            }
+
             if ('BarcodeDetector' in window) {
                 let stream = null;
                 const tentativas = [
+                    { video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 }, focusMode: { ideal: 'continuous' } }, audio: false },
+                    { video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false },
                     { video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
                     { video: { facingMode: 'environment' }, audio: false },
                     { video: true, audio: false }
@@ -3665,11 +3709,14 @@
 
                 if (stream) {
                     activeCameraStream = stream;
+                    const videoTrack = stream.getVideoTracks()[0];
+                    await aplicarAjustesAltaResolucaoEFoco(videoTrack);
+
                     if (videoEl) {
                         videoEl.srcObject = stream;
                         try { await videoEl.play(); } catch (e) {}
                     }
-                    if (statusEl) statusEl.textContent = 'Câmera ativa! Aponte para o código de barras da peça.';
+                    if (statusEl) statusEl.textContent = 'Câmera ativa em alta resolução! Aponte para o código (toque no vídeo para refocar).';
 
                     try {
                         const formats = ['code_128', 'ean_13', 'ean_8', 'code_39', 'upc_a', 'upc_e', 'qr_code', 'itf', 'codabar'];
@@ -3709,10 +3756,24 @@
                             Html5QrcodeSupportedFormats.QR_CODE
                         ]
                         : undefined;
-                    html5QrCodeFallback = new Html5Qrcode(readerId, formats ? { formatsToSupport: formats, verbose: false } : false);
+                    html5QrCodeFallback = new Html5Qrcode(
+                        readerId,
+                        formats
+                            ? { formatsToSupport: formats, experimentalFeatures: { useBarCodeDetectorIfSupported: true }, verbose: false }
+                            : { experimentalFeatures: { useBarCodeDetectorIfSupported: true }, verbose: false }
+                    );
                     await html5QrCodeFallback.start(
                         { facingMode: 'environment' },
-                        { fps: 10, qrbox: { width: 250, height: 130 } },
+                        {
+                            fps: 15,
+                            qrbox: { width: 260, height: 140 },
+                            videoConstraints: {
+                                facingMode: 'environment',
+                                width: { ideal: 1920 },
+                                height: { ideal: 1080 },
+                                focusMode: { ideal: 'continuous' }
+                            }
+                        },
                         (decodedText) => {
                             if (decodedText) {
                                 processarCodigoLidoCamera(alvo, String(decodedText).trim());
@@ -3720,7 +3781,12 @@
                         },
                         () => {}
                     );
-                    if (statusEl) statusEl.textContent = 'Câmera ativa! Centralize o código de barras na área marcada.';
+                    setTimeout(() => {
+                        const fallbackVideo = readerEl.querySelector('video');
+                        const track = fallbackVideo?.srcObject?.getVideoTracks?.()[0];
+                        if (track) aplicarAjustesAltaResolucaoEFoco(track);
+                    }, 300);
+                    if (statusEl) statusEl.textContent = 'Câmera ativa em alta resolução! Centralize o código na área marcada.';
                     return;
                 } catch (err) {
                     html5QrCodeFallback = null;
