@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -875,6 +876,32 @@
             gap: 8px;
         }
         .select-modern-trigger:hover { border-color: var(--primary-purple); background: #fdfcf4; }
+        .period-select-modern-trigger {
+            padding: 7px 11px;
+            border: 1.5px solid rgba(74, 58, 99, 0.25);
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            background: var(--white);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: border-color 0.2s, background 0.2s;
+            user-select: none;
+        }
+        .period-select-modern-trigger:hover { border-color: var(--primary-purple); background: #fdfcf4; }
+        .generic-select-optgroup {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--accent-purple);
+            padding: 8px 4px 4px 4px;
+            margin-top: 4px;
+            border-bottom: 1px solid rgba(74, 58, 99, 0.1);
+        }
 
         .catalogo-picker-list {
             display: flex;
@@ -1662,7 +1689,11 @@
                         <div class="barcode-config-box">
                             <div class="form-group" style="margin-bottom: 10px;">
                                 <label class="form-label">Modelo / Medidas da Embalagem:</label>
-                                <select id="barcodePresetSelect" class="form-select" onchange="aplicarPresetEtiqueta()">
+                                <div class="select-modern-trigger" onclick="abrirSeletorModerno('barcodePresetSelect', 'Modelo / Medidas da Embalagem', 'fa-tags')">
+                                    <span id="barcodePresetSelectDisplay" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Personalizado (informar medidas da embalagem)</span>
+                                    <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; color: var(--accent-purple); flex-shrink: 0;"></i>
+                                </div>
+                                <select id="barcodePresetSelect" class="form-select" style="display: none;" onchange="aplicarPresetEtiqueta()">
                                     <option value="custom">Personalizado (informar medidas da embalagem)</option>
                                     <optgroup label="Pimaco / Colacril — Folha A4">
                                         <option value="pimaco_a4048">Pimaco A4048 / A4248 (31,0 × 17,0 mm • 6×16 = 96/folha)</option>
@@ -1694,7 +1725,11 @@
                             <div class="form-grid-2" style="margin-bottom: 8px;">
                                 <div class="form-group" style="margin-bottom: 4px;">
                                     <label class="form-label">Tamanho da Folha:</label>
-                                    <select id="barcodeSheetSize" class="form-select" onchange="atualizarCalculoGradeEtiquetas(true)">
+                                    <div class="select-modern-trigger" onclick="abrirSeletorModerno('barcodeSheetSize', 'Tamanho da Folha', 'fa-file')">
+                                        <span id="barcodeSheetSizeDisplay" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">A4 (210 × 297 mm)</span>
+                                        <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; color: var(--accent-purple); flex-shrink: 0;"></i>
+                                    </div>
+                                    <select id="barcodeSheetSize" class="form-select" style="display: none;" onchange="atualizarCalculoGradeEtiquetas(true)">
                                         <option value="A4">A4 (210 × 297 mm)</option>
                                         <option value="letter">Carta (215,9 × 279,4 mm)</option>
                                     </select>
@@ -1835,7 +1870,11 @@
                         <div id="vendasPeriodoLabel" style="font-size: 0.92rem; font-weight: 700; color: var(--primary-purple);">Carregando...</div>
                     </div>
                     <div class="period-controls">
-                        <select id="selectMesVendas" class="period-select" onchange="sincronizarPeriodoGlobal('vendas')">
+                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectMesVendas', 'Selecionar Mês', 'fa-calendar-days')">
+                            <span id="selectMesVendasDisplay">Dezembro</span>
+                            <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; color: var(--accent-purple);"></i>
+                        </button>
+                        <select id="selectMesVendas" class="period-select" style="display: none;" onchange="sincronizarPeriodoGlobal('vendas')">
                             <option value="01">Janeiro</option>
                             <option value="02">Fevereiro</option>
                             <option value="03">Março</option>
@@ -1849,7 +1888,11 @@
                             <option value="11">Novembro</option>
                             <option value="12">Dezembro</option>
                         </select>
-                        <select id="selectAnoVendas" class="period-select" onchange="sincronizarPeriodoGlobal('vendas')">
+                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectAnoVendas', 'Selecionar Ano', 'fa-calendar')">
+                            <span id="selectAnoVendasDisplay">2026</span>
+                            <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; color: var(--accent-purple);"></i>
+                        </button>
+                        <select id="selectAnoVendas" class="period-select" style="display: none;" onchange="sincronizarPeriodoGlobal('vendas')">
                             <option value="2025">2025</option>
                             <option value="2026" selected>2026</option>
                             <option value="2027">2027</option>
@@ -1910,7 +1953,7 @@
                     <span><i class="fa-solid fa-store" style="margin-right: 8px;"></i> Venda Presencial</span>
                     <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s;"></i>
                 </button>
-                <div id="vendaPresencialSectionContent" class="section-accordion-content open">
+                <div id="vendaPresencialSectionContent" class="section-accordion-content">
                     <div class="section-box" style="margin-bottom: 0;">
 
                         <button type="button" class="btn-secondary-modern" onclick="abrirModalRegrasPresenciais()" style="margin-bottom: 14px;">
@@ -1967,7 +2010,11 @@
                             <div class="form-grid-2">
                                 <div class="form-group">
                                     <label class="form-label">Categoria:</label>
-                                    <select id="recCategoria" class="form-select"></select>
+                                    <div class="select-modern-trigger" onclick="abrirSeletorModerno('recCategoria', 'Categoria da Entrada', 'fa-hand-holding-dollar')">
+                                        <span id="recCategoriaDisplay" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Selecione...</span>
+                                        <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; color: var(--accent-purple); flex-shrink: 0;"></i>
+                                    </div>
+                                    <select id="recCategoria" class="form-select" style="display: none;"></select>
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Valor (R$):</label>
@@ -2020,7 +2067,11 @@
                         <div id="custosPeriodoLabel" style="font-size: 0.95rem; font-weight: 700; color: var(--primary-purple);">Carregando...</div>
                     </div>
                     <div class="period-controls">
-                        <select id="selectMesCustos" class="period-select" onchange="sincronizarPeriodoGlobal('custos')">
+                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectMesCustos', 'Selecionar Mês', 'fa-calendar-days')">
+                            <span id="selectMesCustosDisplay">Dezembro</span>
+                            <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; color: var(--accent-purple);"></i>
+                        </button>
+                        <select id="selectMesCustos" class="period-select" style="display: none;" onchange="sincronizarPeriodoGlobal('custos')">
                             <option value="01">Janeiro</option>
                             <option value="02">Fevereiro</option>
                             <option value="03">Março</option>
@@ -2034,7 +2085,11 @@
                             <option value="11">Novembro</option>
                             <option value="12">Dezembro</option>
                         </select>
-                        <select id="selectAnoCustos" class="period-select" onchange="sincronizarPeriodoGlobal('custos')">
+                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectAnoCustos', 'Selecionar Ano', 'fa-calendar')">
+                            <span id="selectAnoCustosDisplay">2026</span>
+                            <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; color: var(--accent-purple);"></i>
+                        </button>
+                        <select id="selectAnoCustos" class="period-select" style="display: none;" onchange="sincronizarPeriodoGlobal('custos')">
                             <option value="2025">2025</option>
                             <option value="2026" selected>2026</option>
                             <option value="2027">2027</option>
@@ -2051,23 +2106,31 @@
                 </div>
 
                 <!-- SEÇÃO 1: NOVO LANÇAMENTO DE CUSTO -->
-                <button class="section-accordion-btn active" onclick="toggleSection('novoCustoSectionContent', this)">
+                <button class="section-accordion-btn" onclick="toggleSection('novoCustoSectionContent', this)">
                     <span><i class="fa-solid fa-plus-circle" style="margin-right: 8px;"></i> Novo Lançamento de Custo</span>
-                    <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s; transform: rotate(180deg);"></i>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s;"></i>
                 </button>
-                <div id="novoCustoSectionContent" class="section-accordion-content open">
+                <div id="novoCustoSectionContent" class="section-accordion-content">
                     <div class="section-box" style="margin-bottom: 0;">
                         <form id="lancamentoForm" onsubmit="salvarLancamento(event)">
                             <input type="hidden" id="lancTipo" value="custo">
                             <div class="form-grid-2">
                                 <div class="form-group">
                                     <label class="form-label">Categoria do Custo:</label>
-                                    <select id="lancCategoria" class="form-select" onchange="atualizarExplicacaoCampo()"></select>
+                                    <div class="select-modern-trigger" onclick="abrirSeletorModerno('lancCategoria', 'Categoria do Custo', 'fa-tags')">
+                                        <span id="lancCategoriaDisplay" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Selecione...</span>
+                                        <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; color: var(--accent-purple); flex-shrink: 0;"></i>
+                                    </div>
+                                    <select id="lancCategoria" class="form-select" style="display: none;" onchange="atualizarExplicacaoCampo()"></select>
                                     <span id="helperCategoria" class="field-helper">Agrupa o custo nos relatórios para você ver onde o dinheiro atua.</span>
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Classificação para Ponto de Equilíbrio:</label>
-                                    <select id="lancClassificacaoPE" class="form-select" onchange="atualizarExplicacaoCampo()">
+                                    <div class="select-modern-trigger" onclick="abrirSeletorModerno('lancClassificacaoPE', 'Classificação para Ponto de Equilíbrio', 'fa-scale-balanced')">
+                                        <span id="lancClassificacaoPEDisplay" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Variável (depende da produção/venda)</span>
+                                        <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; color: var(--accent-purple); flex-shrink: 0;"></i>
+                                    </div>
+                                    <select id="lancClassificacaoPE" class="form-select" style="display: none;" onchange="atualizarExplicacaoCampo()">
                                         <option value="variavel">Variável (depende da produção/venda)</option>
                                         <option value="fixo">Fixo (aluguel, luz, internet, assinatura)</option>
                                     </select>
@@ -2100,11 +2163,11 @@
                 </div>
 
                 <!-- SEÇÃO 2: CUSTOS LANÇADOS NO PERÍODO -->
-                <button class="section-accordion-btn active" onclick="toggleSection('listaCustosSectionContent', this)">
+                <button class="section-accordion-btn" onclick="toggleSection('listaCustosSectionContent', this)">
                     <span><i class="fa-solid fa-list" style="margin-right: 8px;"></i> Custos Lançados no Período</span>
-                    <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s; transform: rotate(180deg);"></i>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s;"></i>
                 </button>
-                <div id="listaCustosSectionContent" class="section-accordion-content open">
+                <div id="listaCustosSectionContent" class="section-accordion-content">
                     <div class="section-box" style="margin-bottom: 0;">
                         <p style="font-size: 0.76rem; color: var(--accent-purple); margin-bottom: 8px;">
                             Apenas os custos e despesas registrados no mês selecionado aparecem aqui. Vendas e outras entradas ficam na aba <strong>Vendas</strong>.
@@ -2117,7 +2180,7 @@
 
                 <!-- SEÇÃO 3: CALCULAR VALOR DA PEÇA (PRECIFICAÇÃO) -->
                 <button class="section-accordion-btn" onclick="toggleSection('precificarPecaSectionContent', this)">
-                    <span><i class="fa-solid fa-mug-hot" style="margin-right: 8px;"></i> Calcular Valor da Peça (Precificação)</span>
+                    <span><i class="fa-solid fa-mug-hot" style="margin-right: 8px;"></i> Valor da Peça (Precificação)</span>
                     <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s;"></i>
                 </button>
                 <div id="precificarPecaSectionContent" class="section-accordion-content">
@@ -2243,7 +2306,11 @@
                         <div id="periodoLabel" style="font-size: 0.95rem; font-weight: 700; color: var(--primary-purple);">Carregando...</div>
                     </div>
                     <div class="period-controls">
-                        <select id="selectMes" class="period-select" onchange="sincronizarPeriodoGlobal('resumo')">
+                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectMes', 'Selecionar Mês', 'fa-calendar-days')">
+                            <span id="selectMesDisplay">Dezembro</span>
+                            <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; color: var(--accent-purple);"></i>
+                        </button>
+                        <select id="selectMes" class="period-select" style="display: none;" onchange="sincronizarPeriodoGlobal('resumo')">
                             <option value="01">Janeiro</option>
                             <option value="02">Fevereiro</option>
                             <option value="03">Março</option>
@@ -2257,7 +2324,11 @@
                             <option value="11">Novembro</option>
                             <option value="12">Dezembro</option>
                         </select>
-                        <select id="selectAno" class="period-select" onchange="sincronizarPeriodoGlobal('resumo')">
+                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectAno', 'Selecionar Ano', 'fa-calendar')">
+                            <span id="selectAnoDisplay">2026</span>
+                            <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; color: var(--accent-purple);"></i>
+                        </button>
+                        <select id="selectAno" class="period-select" style="display: none;" onchange="sincronizarPeriodoGlobal('resumo')">
                             <option value="2025">2025</option>
                             <option value="2026" selected>2026</option>
                             <option value="2027">2027</option>
@@ -2636,6 +2707,21 @@
         </div>
     </div>
 
+    <!-- MODAL MODERNO GENÉRICO PARA TODOS OS SELETORES -->
+    <div class="custom-modal-overlay" id="genericSelectModal" onclick="if(event.target===this) fecharSeletorModerno()">
+        <div class="modern-report-modal" style="max-width: 460px;">
+            <div class="modal-header-modern">
+                <h3 id="genericSelectModalTitle" class="custom-modal-title" style="margin-bottom: 0;"><i class="fa-solid fa-list"></i> Selecionar</h3>
+                <button type="button" class="modal-close-modern" onclick="fecharSeletorModerno()" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="genericSelectSearchWrap" class="search-box-wrapper" style="margin-bottom: 10px; display: none;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="genericSelectSearchInput" class="search-input" placeholder="Filtrar opções..." oninput="renderizarOpcoesSeletorModerno()">
+            </div>
+            <div id="genericSelectModalList" class="catalogo-picker-list"></div>
+        </div>
+    </div>
+
     <script>
         const SAVED_PASSWORD_KEY = 'amorim_admin_saved_pass';
         const REMEMBER_PASSWORD_KEY = 'amorim_admin_remember_pass';
@@ -2988,6 +3074,7 @@
                 if (document.getElementById('selectAnoCustos')) document.getElementById('selectAnoCustos').value = anoOrigem;
             }
 
+            syncAllModernSelects();
             atualizarLabelsPeriodo();
             atualizarResumoConsolidadoGeral();
             renderizarListaVendasPresenciais();
@@ -3006,6 +3093,7 @@
             if (document.getElementById('selectMesCustos')) document.getElementById('selectMesCustos').value = mesAtual;
             if (document.getElementById('selectAnoCustos')) document.getElementById('selectAnoCustos').value = anoAtual;
 
+            syncAllModernSelects();
             atualizarLabelsPeriodo();
             atualizarResumoConsolidadoGeral();
             renderizarListaVendasPresenciais();
@@ -3061,6 +3149,7 @@
             atualizarLabelsPeriodo();
             atualizarCategoriasLancamento();
             atualizarCategoriasReceitaExtra();
+            syncAllModernSelects();
             calcularSimulacaoPeca();
             sincronizarCamposConfigPresencial();
             atualizarResumoCalculadoraPresencial('rapido');
@@ -3752,6 +3841,7 @@
 
         window.switchTab = function(tabName, save = false) {
             if (tabName === 'financeiro') tabName = 'resumo';
+            recolherTodasSecoes();
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
 
@@ -3806,17 +3896,41 @@
             processarEAtualizarEncomendas();
         }
 
+        function recolherTodasSecoes() {
+            document.querySelectorAll('.section-accordion-content.open').forEach(el => {
+                el.classList.remove('open');
+            });
+            document.querySelectorAll('.section-accordion-btn').forEach(btn => {
+                btn.classList.remove('active');
+                const icon = btn.querySelector('.fa-chevron-down');
+                if (icon) icon.style.transform = 'rotate(0deg)';
+            });
+        }
+
         window.toggleSection = function(contentId, btnEl) {
             const content = document.getElementById(contentId);
             const icon = btnEl?.querySelector('.fa-chevron-down');
             const isOpen = content?.classList.contains('open');
 
+            document.querySelectorAll('.section-accordion-content.open').forEach(el => {
+                if (el.id !== contentId) el.classList.remove('open');
+            });
+            document.querySelectorAll('.section-accordion-btn').forEach(b => {
+                if (b !== btnEl) {
+                    b.classList.remove('active');
+                    const bIcon = b.querySelector('.fa-chevron-down');
+                    if (bIcon) bIcon.style.transform = 'rotate(0deg)';
+                }
+            });
+
             if (content) {
                 if (isOpen) {
                     content.classList.remove('open');
+                    btnEl?.classList.remove('active');
                     if(icon) icon.style.transform = 'rotate(0deg)';
                 } else {
                     content.classList.add('open');
+                    btnEl?.classList.add('active');
                     if(icon) icon.style.transform = 'rotate(180deg)';
                 }
             }
@@ -4440,6 +4554,7 @@
             const select = document.getElementById('lancCategoria');
             if (!select) return;
             select.innerHTML = categoriasCusto.map(c => `<option value="${c}">${c}</option>`).join('');
+            if (typeof syncModernSelectLabel === 'function') syncModernSelectLabel('lancCategoria');
             atualizarExplicacaoCampo();
         }
 
@@ -4447,6 +4562,7 @@
             const select = document.getElementById('recCategoria');
             if (!select) return;
             select.innerHTML = categoriasReceitaExtra.map(c => `<option value="${c}">${c}</option>`).join('');
+            if (typeof syncModernSelectLabel === 'function') syncModernSelectLabel('recCategoria');
         }
 
         window.salvarReceitaExtra = function(e) {
@@ -4739,6 +4855,106 @@
             if (modalEl && modalEl.style.display === 'flex') {
                 renderizarListaCatalogoPecaModal();
             }
+        }
+
+        let currentGenericSelectId = null;
+
+        window.syncModernSelectLabel = function(selectId) {
+            const sel = document.getElementById(selectId);
+            const disp = document.getElementById(`${selectId}Display`);
+            if (!sel || !disp) return;
+            const opt = sel.options[sel.selectedIndex] || sel.options[0];
+            disp.textContent = opt ? opt.textContent.trim() : 'Selecione...';
+        }
+
+        window.syncAllModernSelects = function() {
+            document.querySelectorAll('select[id]').forEach(sel => {
+                if (document.getElementById(`${sel.id}Display`)) {
+                    syncModernSelectLabel(sel.id);
+                }
+            });
+        }
+
+        window.abrirSeletorModerno = function(selectId, titulo = 'Selecionar', icone = 'fa-list') {
+            const sel = document.getElementById(selectId);
+            if (!sel) return;
+            currentGenericSelectId = selectId;
+
+            const titleEl = document.getElementById('genericSelectModalTitle');
+            if (titleEl) {
+                titleEl.innerHTML = `<i class="fa-solid ${icone}"></i> ${titulo}`;
+            }
+
+            const searchWrap = document.getElementById('genericSelectSearchWrap');
+            const searchInput = document.getElementById('genericSelectSearchInput');
+            if (searchInput) searchInput.value = '';
+            if (searchWrap) {
+                searchWrap.style.display = sel.options.length > 8 ? 'flex' : 'none';
+            }
+
+            renderizarOpcoesSeletorModerno();
+            const modalEl = document.getElementById('genericSelectModal');
+            if (modalEl) modalEl.style.display = 'flex';
+            if (sel.options.length > 8) {
+                setTimeout(() => searchInput?.focus(), 100);
+            }
+        }
+
+        window.fecharSeletorModerno = function() {
+            const modalEl = document.getElementById('genericSelectModal');
+            if (modalEl) modalEl.style.display = 'none';
+            currentGenericSelectId = null;
+        }
+
+        window.renderizarOpcoesSeletorModerno = function() {
+            const listEl = document.getElementById('genericSelectModalList');
+            if (!listEl || !currentGenericSelectId) return;
+            const sel = document.getElementById(currentGenericSelectId);
+            if (!sel) return;
+
+            const termo = (document.getElementById('genericSelectSearchInput')?.value || '').trim().toLowerCase();
+            const valAtual = sel.value;
+
+            const buildOptionBtn = (opt) => {
+                const txt = opt.textContent.trim();
+                if (termo && !txt.toLowerCase().includes(termo)) return '';
+                const isSel = opt.value === valAtual;
+                const valEsc = opt.value.replace(/'/g, "\'");
+                return `
+                    <button type="button" class="catalogo-picker-item ${isSel ? 'selected' : ''}" onclick="selecionarOpcaoSeletorModerno('${valEsc}')">
+                        <div style="font-weight: 700; font-size: 0.86rem; color: var(--primary-purple); text-align: left; flex: 1;">${txt}</div>
+                        ${isSel ? '<span class="catalogo-picker-badge"><i class="fa-solid fa-check"></i></span>' : ''}
+                    </button>
+                `;
+            };
+
+            let htmlOut = '';
+            Array.from(sel.children).forEach(child => {
+                if (child.tagName === 'OPTGROUP') {
+                    const optsHtml = Array.from(child.children).map(buildOptionBtn).join('');
+                    if (optsHtml) {
+                        htmlOut += `<div class="generic-select-optgroup">${child.label}</div>${optsHtml}`;
+                    }
+                } else if (child.tagName === 'OPTION') {
+                    htmlOut += buildOptionBtn(child);
+                }
+            });
+
+            if (!htmlOut) {
+                htmlOut = `<div style="text-align: center; padding: 14px; font-size: 0.82rem; color: var(--accent-purple);">Nenhuma opção encontrada.</div>`;
+            }
+            listEl.innerHTML = htmlOut;
+        }
+
+        window.selecionarOpcaoSeletorModerno = function(valor) {
+            if (!currentGenericSelectId) return;
+            const sel = document.getElementById(currentGenericSelectId);
+            if (sel) {
+                sel.value = valor;
+                syncModernSelectLabel(currentGenericSelectId);
+                sel.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            fecharSeletorModerno();
         }
 
         window.abrirSeletorCatalogoPeca = function() {
