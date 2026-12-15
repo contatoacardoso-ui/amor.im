@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1336,10 +1337,14 @@
             text-overflow: ellipsis;
             margin-bottom: 0.4mm;
         }
-        .barcode-label-svg {
+        .barcode-label-svg,
+        .barcode-label-img {
             max-width: 100%;
+            max-height: 70%;
+            width: auto;
             height: auto;
             display: block;
+            object-fit: contain;
         }
         .barcode-label-price {
             font-size: 6.5pt;
@@ -1370,13 +1375,18 @@
             body.printing-labels #barcodePrintContainer {
                 display: block !important;
                 position: static !important;
+                visibility: visible !important;
+                opacity: 1 !important;
                 width: 100% !important;
+                height: auto !important;
                 margin: 0 !important;
                 padding: 0 !important;
                 overflow: visible !important;
+                background: #ffffff !important;
             }
             body.printing-labels .barcode-sheet {
                 box-shadow: none !important;
+                background: #ffffff !important;
                 page-break-after: always;
                 break-after: page;
                 -webkit-print-color-adjust: exact;
@@ -5912,13 +5922,14 @@
                     return `
                         <div class="barcode-label-cell ${borderClass}" style="width: ${cfg.w}mm; height: ${cfg.h}mm;">
                             ${titleHtml}
-                            <svg id="${uid}" class="barcode-label-svg" data-barcode-val="${codeVal.replace(/"/g, '&quot;')}"></svg>
+                            <img id="${uid}" class="barcode-label-img" data-barcode-val="${codeVal.replace(/"/g, '&quot;')}" alt="${codeVal.replace(/"/g, '&quot;')}">
                             ${priceHtml}
                         </div>
                     `;
                 }).join('');
 
-                const sheetStyle = `width: ${folha.width}mm; height: ${folha.height}mm; padding-top: ${cfg.mt}mm; padding-left: ${cfg.ml}mm; grid-template-columns: repeat(${cfg.cols}, ${cfg.w}mm); grid-auto-rows: ${cfg.h}mm; column-gap: ${cfg.gx}mm; row-gap: ${cfg.gy}mm;`;
+                const printSheetHeight = isPreview ? folha.height : Math.max(100, folha.height - 0.5);
+                const sheetStyle = `width: ${folha.width}mm; height: ${printSheetHeight}mm; padding-top: ${cfg.mt}mm; padding-left: ${cfg.ml}mm; grid-template-columns: repeat(${cfg.cols}, ${cfg.w}mm); grid-auto-rows: ${cfg.h}mm; column-gap: ${cfg.gx}mm; row-gap: ${cfg.gy}mm;`;
 
                 if (isPreview) {
                     const maxPreviewWidth = Math.min(540, Math.max(260, (containerEl.clientWidth || 340) - 24));
@@ -5943,22 +5954,31 @@
             containerEl.innerHTML = html;
 
             if (typeof JsBarcode !== 'undefined') {
-                containerEl.querySelectorAll('svg[data-barcode-val]').forEach(svgEl => {
-                    const val = svgEl.getAttribute('data-barcode-val') || 'AMR';
+                const barcodeCache = new Map();
+                containerEl.querySelectorAll('img[data-barcode-val]').forEach(imgEl => {
+                    const val = imgEl.getAttribute('data-barcode-val') || 'AMR';
+                    if (barcodeCache.has(val)) {
+                        imgEl.src = barcodeCache.get(val);
+                        return;
+                    }
                     try {
-                        JsBarcode(svgEl, val, {
+                        const canvas = document.createElement('canvas');
+                        JsBarcode(canvas, val, {
                             format: 'CODE128',
-                            width: 1.4,
-                            height: svgHeightPx,
+                            width: 2.2,
+                            height: Math.max(36, svgHeightPx * 2),
                             displayValue: true,
-                            fontSize: fontSizePx,
-                            textMargin: 1,
-                            margin: 0,
-                            background: 'transparent',
-                            lineColor: '#2D2438'
+                            fontSize: Math.max(14, fontSizePx * 2),
+                            textMargin: 2,
+                            margin: 2,
+                            background: '#ffffff',
+                            lineColor: '#000000'
                         });
+                        const dataUrl = canvas.toDataURL('image/png');
+                        barcodeCache.set(val, dataUrl);
+                        imgEl.src = dataUrl;
                     } catch (err) {
-                        svgEl.outerHTML = `<div style="font-size:7pt;font-weight:700;">${val}</div>`;
+                        imgEl.outerHTML = `<div style="font-size:7pt;font-weight:700;">${val}</div>`;
                     }
                 });
             }
@@ -6005,22 +6025,13 @@
                 document.body.classList.remove('printing-labels');
                 if (pageStyleEl) pageStyleEl.textContent = '';
                 window.removeEventListener('afterprint', limparEstadoImpressao);
-                window.removeEventListener('pointerdown', limparAoInteragir);
-            };
-            const limparAoInteragir = () => {
-                limparEstadoImpressao();
             };
 
             window.addEventListener('afterprint', limparEstadoImpressao, { once: true });
 
-            requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                    window.print();
-                    setTimeout(() => {
-                        window.addEventListener('pointerdown', limparAoInteragir, { once: true });
-                    }, 800);
-                });
-            });
+            setTimeout(() => {
+                window.print();
+            }, 150);
         };
 
         document.addEventListener('DOMContentLoaded', () => {
