@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1913,29 +1914,9 @@
                 <div id="vendaPresencialSectionContent" class="section-accordion-content open">
                     <div class="section-box" style="margin-bottom: 0;">
 
-                        <div class="presencial-rules-box">
-                            <div style="font-size: 0.88rem; font-weight: 700; color: var(--primary-purple); margin-bottom: 6px;">
-                                <i class="fa-solid fa-sliders"></i> Regras de Preço e Desconto Presencial (Restrito)
-                            </div>
-                            <p class="field-helper" style="margin-bottom: 10px;">
-                                Ajuste o percentual presencial em relação ao preço online (use <strong>+</strong> para aumentar no local, ex.: <code>10</code>, ou <strong>-</strong> para diminuir, ex.: <code>-10</code>) e defina o desconto para Pix ou dinheiro.
-                            </p>
-                            <div class="form-grid-2" style="margin-bottom: 6px;">
-                                <div class="form-group" style="margin-bottom: 4px;">
-                                    <label class="form-label">Ajuste Presencial vs. Online (%):</label>
-                                    <input type="number" id="configAjustePresencialPct" class="form-input" step="0.1" value="0" placeholder="Ex: 10 ou -10">
-                                    <span class="field-helper">Ex.: <code>15</code> = +15% sobre o preço online; <code>-10</code> = -10%.</span>
-                                </div>
-                                <div class="form-group" style="margin-bottom: 4px;">
-                                    <label class="form-label">Desconto Pix / Dinheiro (%):</label>
-                                    <input type="number" id="configDescontoPixDinheiroPct" class="form-input" step="0.1" min="0" max="90" value="5" placeholder="Ex: 5">
-                                    <span class="field-helper">Aplicado quando "Pix ou dinheiro" estiver marcado na calculadora.</span>
-                                </div>
-                            </div>
-                            <button type="button" class="btn-primary" onclick="salvarConfigPresencial()" style="margin-top: 4px; padding: 9px 14px; font-size: 0.82rem;">
-                                <i class="fa-solid fa-floppy-disk"></i> Salvar Percentuais Presenciais
-                            </button>
-                        </div>
+                        <button type="button" class="btn-secondary-modern" onclick="abrirModalRegrasPresenciais()" style="margin-bottom: 14px;">
+                            <i class="fa-solid fa-sliders"></i> Regras de Preço e Desconto Presencial
+                        </button>
 
                         <!-- LISTA DE LANÇAMENTOS PRESENCIAIS COM EXCLUSÃO -->
                         <div style="margin-top: 6px; padding-top: 4px;">
@@ -2344,6 +2325,37 @@
     <div id="portfolioPrintContainer"></div>
     <div id="barcodePrintContainer"></div>
     <style id="barcodePrintPageStyle"></style>
+
+    <!-- MODAL REGRAS DE PREÇO E DESCONTO PRESENCIAL -->
+    <div class="custom-modal-overlay" id="regrasPresenciaisModal" onclick="if(event.target===this) fecharModalRegrasPresenciais()">
+        <div class="custom-modal-card" style="text-align: left; max-width: 480px;">
+            <div class="modal-header-modern">
+                <h3 class="custom-modal-title" style="margin-bottom: 0; font-size: 1.05rem;"><i class="fa-solid fa-sliders"></i> Regras de Preço Presencial</h3>
+                <button type="button" class="modal-close-modern" onclick="fecharModalRegrasPresenciais()" title="Fechar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="custom-modal-msg" style="font-size: 0.8rem; color: var(--accent-purple); margin-bottom: 14px;">
+                Ajuste o percentual presencial em relação ao preço online (use <strong>+</strong> para aumentar no local, ex.: <code>10</code>, ou <strong>-</strong> para diminuir, ex.: <code>-10</code>) e defina o desconto para Pix ou dinheiro.
+            </p>
+            <div class="form-grid-2" style="margin-bottom: 8px;">
+                <div class="form-group" style="margin-bottom: 6px;">
+                    <label class="form-label">Ajuste Presencial vs. Online (%):</label>
+                    <input type="number" id="configAjustePresencialPct" class="form-input" step="0.1" value="0" placeholder="Ex: 10 ou -10">
+                    <span class="field-helper">Ex.: <code>15</code> = +15% sobre o preço online; <code>-10</code> = -10%.</span>
+                </div>
+                <div class="form-group" style="margin-bottom: 6px;">
+                    <label class="form-label">Desconto Pix / Dinheiro (%):</label>
+                    <input type="number" id="configDescontoPixDinheiroPct" class="form-input" step="0.1" min="0" max="90" value="5" placeholder="Ex: 5">
+                    <span class="field-helper">Aplicado quando "Pix ou dinheiro" estiver marcado na calculadora.</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 10px;">
+                <button type="button" class="btn-modal-cancel" onclick="fecharModalRegrasPresenciais()" style="flex: 1;">Cancelar</button>
+                <button type="button" class="btn-primary" onclick="salvarConfigPresencial()" style="flex: 2; margin: 0;">
+                    <i class="fa-solid fa-floppy-disk"></i> Salvar Percentuais
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- MODAL CALCULADORA RÁPIDA DE VENDA PRESENCIAL (TELA DE LOGIN) -->
     <div class="custom-modal-overlay" id="quickPresencialModal" onclick="if(event.target===this) fecharModalVendaPresencialRapida()">
@@ -3108,6 +3120,17 @@
             });
         }
 
+        window.abrirModalRegrasPresenciais = function() {
+            sincronizarCamposConfigPresencial();
+            const modal = document.getElementById('regrasPresenciaisModal');
+            if (modal) modal.style.display = 'flex';
+        }
+
+        window.fecharModalRegrasPresenciais = function() {
+            const modal = document.getElementById('regrasPresenciaisModal');
+            if (modal) modal.style.display = 'none';
+        }
+
         window.salvarConfigPresencial = function() {
             const ajusteVal = parseFloat(document.getElementById('configAjustePresencialPct')?.value);
             const descontoVal = parseFloat(document.getElementById('configDescontoPixDinheiroPct')?.value);
@@ -3125,6 +3148,7 @@
                 atualizarResumoCalculadoraPresencial('painel');
                 if (typeof renderBarcodeProductList === 'function') renderBarcodeProductList();
                 if (typeof atualizarPreviewSeVisivel === 'function') atualizarPreviewSeVisivel();
+                fecharModalRegrasPresenciais();
                 mostrarAvisoModal('Percentuais Salvos', `Ajuste presencial: ${ajusteClean >= 0 ? '+' : ''}${ajusteClean}% | Desconto Pix/Dinheiro: ${descontoClean}%`);
             });
         }
@@ -5136,6 +5160,7 @@
             const hoje = new Date();
             const todayStr = hoje.toLocaleDateString('pt-BR');
             const { mes: mesSel, ano: anoSel, periodo: periodoSel } = obterPeriodoSelecionado();
+            const nomeMesSel = nomesMes[mesSel] || mesSel;
 
             let tituloText = 'Relatório Presencial';
             let filteredSales = salesArray.filter(s => {
@@ -5144,10 +5169,10 @@
                     tituloText = `Relatório Diário (Feira de Hoje - ${todayStr})`;
                     return info.dataFormatada === todayStr;
                 } else if (tipo === 'mensal') {
-                    tituloText = `Relatório Mensal (${periodoSel})`;
+                    tituloText = `Relatório Mensal (${nomeMesSel}/${anoSel})`;
                     return info.mes === mesSel && info.ano === anoSel;
                 } else {
-                    tituloText = `Relatório Anual (${anoSel})`;
+                    tituloText = `Relatório Anual & Comparativo (${anoSel})`;
                     return info.ano === anoSel;
                 }
             });
@@ -5155,8 +5180,12 @@
             titleEl.innerHTML = `<i class="fa-solid fa-file-invoice-dollar"></i> ${tituloText}`;
 
             let totalFaturamento = 0;
-            let productCounts = {};
-            let mesesFaturamento = {};
+            let productStats = {};
+            let diasFaturamento = {};
+            const mesesAnoFaturamento = {
+                '01': 0, '02': 0, '03': 0, '04': 0, '05': 0, '06': 0,
+                '07': 0, '08': 0, '09': 0, '10': 0, '11': 0, '12': 0
+            };
 
             filteredSales.forEach(s => {
                 let cleanPrice = parseMoeda(s.price);
@@ -5164,42 +5193,101 @@
                 let t = s.title || 'Peça Presencial';
                 let code = s.code || '';
                 let keyName = code ? `${t} (${code})` : t;
-                productCounts[keyName] = (productCounts[keyName] || 0) + 1;
+                if (!productStats[keyName]) productStats[keyName] = { count: 0, total: 0 };
+                productStats[keyName].count += 1;
+                productStats[keyName].total += cleanPrice;
 
                 const info = extrairPeriodoEDataDeRegistro(s.dateStr, s.timestamp);
-                mesesFaturamento[info.periodo] = (mesesFaturamento[info.periodo] || 0) + cleanPrice;
+                if (info.dataFormatada) {
+                    diasFaturamento[info.dataFormatada] = (diasFaturamento[info.dataFormatada] || 0) + cleanPrice;
+                }
+                if (info.mes && mesesAnoFaturamento.hasOwnProperty(info.mes)) {
+                    mesesAnoFaturamento[info.mes] += cleanPrice;
+                }
             });
 
-            let sortedList = Object.keys(productCounts).map(name => ({ name, count: productCounts[name] })).sort((a, b) => b.count - a.count);
+            const totalPecas = filteredSales.length;
+            const ticketMedio = totalPecas > 0 ? (totalFaturamento / totalPecas) : 0;
+
+            let sortedList = Object.keys(productStats)
+                .map(name => ({ name, count: productStats[name].count, total: productStats[name].total }))
+                .sort((a, b) => b.count - a.count || b.total - a.total);
             let listaHtml = sortedList.length === 0 ? '<div style="font-size:0.8rem; color:var(--accent-purple); padding:6px;">Nenhuma peça registrada para este período.</div>' : '';
             sortedList.forEach((item, idx) => {
-                listaHtml += `<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid rgba(74,58,99,0.06); font-size:0.85rem;"><span>${idx+1}. ${item.name}</span><b>${item.count} un.</b></div>`;
+                listaHtml += `<div style="display:flex; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid rgba(74,58,99,0.06); font-size:0.82rem;"><span>${idx+1}. ${item.name}</span><span style="white-space:nowrap;"><b>${item.count} un.</b> (${formatMoeda(item.total)})</span></div>`;
             });
 
-            let labels = Object.keys(mesesFaturamento);
-            let dataValues = Object.values(mesesFaturamento);
+            let extraMetricLabel = 'Ticket Médio';
+            let extraMetricValue = formatMoeda(ticketMedio);
+            let extraMetricSub = `em ${totalPecas} peça(s)`;
+
+            let chartTitle = '';
+            let chartLabels = [];
+            let chartData = [];
+            let chartColors = '#4A3A63';
+
+            if (tipo === 'mensal') {
+                const diasOrdenados = Object.keys(diasFaturamento).sort((a, b) => {
+                    const [da, ma, aa] = a.split('/');
+                    const [db, mb, ab] = b.split('/');
+                    return new Date(`${aa}-${ma}-${da}`) - new Date(`${ab}-${mb}-${db}`);
+                });
+                const qtdDiasComVenda = diasOrdenados.length;
+                extraMetricLabel = 'Ticket Médio / Dias';
+                extraMetricValue = formatMoeda(ticketMedio);
+                extraMetricSub = `${qtdDiasComVenda} dia(s) com vendas no mês`;
+
+                chartTitle = `Faturamento por Dia em ${nomeMesSel}/${anoSel}`;
+                chartLabels = diasOrdenados.map(d => d.slice(0, 5));
+                chartData = diasOrdenados.map(d => diasFaturamento[d]);
+            } else if (tipo === 'anual') {
+                const mesesComVenda = Object.keys(mesesAnoFaturamento).filter(m => mesesAnoFaturamento[m] > 0);
+                const mediaMensal = mesesComVenda.length > 0 ? (totalFaturamento / mesesComVenda.length) : 0;
+                let melhorMesKey = null;
+                let melhorMesVal = 0;
+                mesesComVenda.forEach(m => {
+                    if (mesesAnoFaturamento[m] > melhorMesVal) {
+                        melhorMesVal = mesesAnoFaturamento[m];
+                        melhorMesKey = m;
+                    }
+                });
+                extraMetricLabel = 'Média Mensal & Melhor Mês';
+                extraMetricValue = formatMoeda(mediaMensal);
+                extraMetricSub = melhorMesKey ? `Pico: ${nomesMes[melhorMesKey]} (${formatMoeda(melhorMesVal)})` : 'Sem vendas no ano';
+
+                chartTitle = `Comparativo Mês a Mês em ${anoSel} (Jan a Dez)`;
+                const chavesMes = ['01','02','03','04','05','06','07','08','09','10','11','12'];
+                chartLabels = chavesMes.map(m => (nomesMes[m] || m).slice(0, 3));
+                chartData = chavesMes.map(m => mesesAnoFaturamento[m] || 0);
+                chartColors = chavesMes.map(m => m === melhorMesKey ? '#274e13' : (m === mesSel ? '#6B548E' : '#4A3A63'));
+            }
 
             content.innerHTML = `
-                <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                    <div style="background:var(--bg-yellow); padding:14px; border-radius:10px; text-align:center; border:1px solid rgba(74,58,99,0.1); display:flex; flex-direction:column; justify-content:center;">
-                        <div style="font-size:0.8rem; color:var(--accent-purple); font-weight:700;">Faturamento Total</div>
-                        <div style="font-size:1.4rem; font-weight:700; color:var(--primary-purple); margin-top:4px;">${formatMoeda(totalFaturamento)}</div>
-                        <div style="font-size:0.72rem; color:var(--accent-purple); margin-top:2px;">Total de itens vendidos: ${filteredSales.length} peças</div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                    <div style="background:var(--bg-yellow); padding:12px; border-radius:10px; text-align:center; border:1px solid rgba(74,58,99,0.1);">
+                        <div style="font-size:0.78rem; color:var(--accent-purple); font-weight:700;">Faturamento Total</div>
+                        <div style="font-size:1.3rem; font-weight:700; color:var(--primary-purple); margin-top:4px;">${formatMoeda(totalFaturamento)}</div>
+                        <div style="font-size:0.72rem; color:var(--accent-purple); margin-top:2px;">Total de itens vendidos: ${totalPecas} peças</div>
                     </div>
-                    <div style="background:var(--bg-yellow); padding:12px; border-radius:10px; border:1px solid rgba(74,58,99,0.1);">
-                        <div style="font-weight:700; color:var(--primary-purple); margin-bottom:6px; font-size:0.85rem;"><i class="fa-solid fa-ranking-star"></i> Peças Vendidas</div>
-                        <div style="max-height: 140px; overflow-y: auto;">${listaHtml}</div>
+                    <div style="background:var(--bg-yellow); padding:12px; border-radius:10px; text-align:center; border:1px solid rgba(74,58,99,0.1);">
+                        <div style="font-size:0.78rem; color:var(--accent-purple); font-weight:700;">${extraMetricLabel}</div>
+                        <div style="font-size:1.25rem; font-weight:700; color:var(--primary-purple); margin-top:4px;">${extraMetricValue}</div>
+                        <div style="font-size:0.72rem; color:var(--accent-purple); margin-top:2px;">${extraMetricSub}</div>
                     </div>
+                </div>
+                <div style="background:var(--bg-yellow); padding:12px; border-radius:10px; border:1px solid rgba(74,58,99,0.1);">
+                    <div style="font-weight:700; color:var(--primary-purple); margin-bottom:6px; font-size:0.85rem;"><i class="fa-solid fa-ranking-star"></i> Peças Vendidas</div>
+                    <div style="max-height: 150px; overflow-y: auto;">${listaHtml}</div>
                 </div>
                 ${tipo !== 'diario' ? `
                     <div style="margin-top: 10px; background: var(--bg-yellow); padding: 12px; border-radius: 10px; border: 1px solid rgba(74,58,99,0.1);">
-                        <div style="font-weight: 700; color: var(--primary-purple); margin-bottom: 8px; font-size: 0.85rem;"><i class="fa-solid fa-chart-bar"></i> Comparativo Mês a Mês (Faturamento Presencial)</div>
-                        <canvas id="chartPresencial" style="max-height: 200px;"></canvas>
+                        <div style="font-weight: 700; color: var(--primary-purple); margin-bottom: 8px; font-size: 0.85rem;"><i class="fa-solid fa-chart-bar"></i> ${chartTitle}</div>
+                        ${chartLabels.length > 0 ? '<div style="height: 200px; width: 100%;"><canvas id="chartPresencial"></canvas></div>' : '<div style="font-size:0.8rem; color:var(--accent-purple); padding:8px;">Sem vendas registradas neste período para exibir no gráfico.</div>'}
                     </div>
                 ` : ''}
             `;
 
-            if (tipo !== 'diario') {
+            if (tipo !== 'diario' && chartLabels.length > 0) {
                 setTimeout(() => {
                     const ctx = document.getElementById('chartPresencial')?.getContext('2d');
                     if (ctx) {
@@ -5207,15 +5295,19 @@
                         chartVendasInstance = new Chart(ctx, {
                             type: 'bar',
                             data: {
-                                labels: labels.length > 0 ? labels : ['Atual'],
+                                labels: chartLabels,
                                 datasets: [{
                                     label: 'Faturamento (R$)',
-                                    data: dataValues.length > 0 ? dataValues : [0],
-                                    backgroundColor: '#4A3A63',
+                                    data: chartData,
+                                    backgroundColor: chartColors,
                                     borderRadius: 6
                                 }]
                             },
-                            options: { responsive: true, maintainAspectRatio: false }
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: { legend: { display: false } }
+                            }
                         });
                     }
                 }, 100);
