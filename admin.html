@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1352,11 +1353,29 @@
         #portfolioPrintContainer, #barcodePrintContainer { display: none; }
 
         @media print {
-            body { background: white !important; color: #2D2438 !important; }
-            .admin-wrapper { display: none !important; }
+            html, body {
+                display: block !important;
+                background: white !important;
+                background-image: none !important;
+                color: #2D2438 !important;
+                width: auto !important;
+                height: auto !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            .admin-wrapper, .custom-modal-overlay { display: none !important; }
             #portfolioPrintContainer { display: block !important; width: 100%; }
             body.printing-labels #portfolioPrintContainer { display: none !important; }
-            body.printing-labels #barcodePrintContainer { display: block !important; width: 100%; margin: 0; padding: 0; }
+            body.printing-labels #barcodePrintContainer {
+                display: block !important;
+                position: static !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
             body.printing-labels .barcode-sheet {
                 box-shadow: none !important;
                 page-break-after: always;
@@ -5980,16 +5999,29 @@
             gerarHtmlFolhasEtiquetas(printContainer, cfg, selected, false);
             document.body.classList.add('printing-labels');
 
+            let limpo = false;
             const limparEstadoImpressao = () => {
+                if (limpo) return;
+                limpo = true;
                 document.body.classList.remove('printing-labels');
                 if (pageStyleEl) pageStyleEl.textContent = '';
+                window.removeEventListener('afterprint', limparEstadoImpressao);
+                window.removeEventListener('pointerdown', limparAoInteragir);
+            };
+            const limparAoInteragir = () => {
+                limparEstadoImpressao();
             };
 
             window.addEventListener('afterprint', limparEstadoImpressao, { once: true });
-            setTimeout(() => {
-                window.print();
-                setTimeout(limparEstadoImpressao, 1500);
-            }, 120);
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    window.print();
+                    setTimeout(() => {
+                        window.addEventListener('pointerdown', limparAoInteragir, { once: true });
+                    }, 800);
+                });
+            });
         };
 
         document.addEventListener('DOMContentLoaded', () => {
