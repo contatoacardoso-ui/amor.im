@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1491,7 +1492,8 @@
                     <button class="tab-btn" onclick="switchTab('catalogo', true)"><i class="fa-solid fa-boxes-stacked"></i> Catálogo</button>
                     <button class="tab-btn" onclick="switchTab('encomendas', true)"><i class="fa-solid fa-box-archive"></i> Encomendas</button>
                     <button class="tab-btn" onclick="switchTab('vendas', true)"><i class="fa-solid fa-chart-line"></i> Vendas</button>
-                    <button class="tab-btn" onclick="switchTab('financeiro', true)"><i class="fa-solid fa-wallet"></i> Financeiro</button>
+                    <button class="tab-btn" onclick="switchTab('custos', true)"><i class="fa-solid fa-receipt"></i> Custos</button>
+                    <button class="tab-btn" onclick="switchTab('resumo', true)"><i class="fa-solid fa-scale-balanced"></i> Resumo & Equilíbrio</button>
                 </div>
             </div>
 
@@ -1863,7 +1865,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
                         <h2 class="section-title" style="color: var(--white); margin-bottom: 0;"><i class="fa-solid fa-chart-pie"></i> Resumo Mensal Consolidado</h2>
                         <button type="button" onclick="abrirFinanceiroNoPeriodoAtual()" style="background: rgba(255,255,255,0.18); color: var(--white); border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; padding: 6px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer;">
-                            <i class="fa-solid fa-link"></i> Ver no Financeiro
+                            <i class="fa-solid fa-scale-balanced"></i> Ver Resumo & Equilíbrio
                         </button>
                     </div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px;">
@@ -1971,7 +1973,49 @@
                     </div>
                 </div>
 
-                <!-- SEÇÃO 3: RELATÓRIO GERAL -->
+                <!-- SEÇÃO 3: OUTRAS ENTRADAS (RECEITAS EXTRAS) -->
+                <button class="section-accordion-btn" onclick="toggleSection('outrasEntradasSectionContent', this)">
+                    <span><i class="fa-solid fa-hand-holding-dollar" style="margin-right: 8px;"></i> Outras Entradas (Receitas Extras)</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s;"></i>
+                </button>
+                <div id="outrasEntradasSectionContent" class="section-accordion-content">
+                    <div class="section-box" style="margin-bottom: 0;">
+                        <h2 class="section-title"><i class="fa-solid fa-plus-circle"></i> Registrar Outra Entrada</h2>
+                        <p style="font-size: 0.8rem; color: var(--accent-purple); margin-bottom: 12px;">
+                            Registre entradas que não passam pelo fluxo padrão de vendas (ex.: workshops, aulas, encomendas sob medida). Elas somam ao faturamento do mês e ao Resumo &amp; Equilíbrio.
+                        </p>
+                        <form id="receitaExtraForm" onsubmit="salvarReceitaExtra(event)">
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Categoria:</label>
+                                    <select id="recCategoria" class="form-select"></select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Valor (R$):</label>
+                                    <input type="text" id="recValor" class="form-input" required placeholder="R$ 0,00" oninput="mascaraMoeda(this)">
+                                </div>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Descrição:</label>
+                                    <input type="text" id="recDescricao" class="form-input" required placeholder="Ex: Workshop de cerâmica / Encomenda especial">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Data:</label>
+                                    <input type="date" id="recData" class="form-input" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary"><i class="fa-solid fa-check"></i> Salvar Entrada</button>
+                        </form>
+
+                        <h3 class="section-title" style="margin-top: 20px; font-size: 0.98rem;"><i class="fa-solid fa-list"></i> Outras Entradas do Período</h3>
+                        <div id="listaReceitasExtrasVendas" class="entry-list">
+                            <div style="text-align: center; padding: 14px; color: var(--accent-purple); font-size: 0.85rem;">Nenhuma outra entrada registrada neste mês.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEÇÃO 4: RELATÓRIO GERAL -->
                 <button class="section-accordion-btn" onclick="toggleSection('relatorioGeralSectionContent', this)">
                     <span><i class="fa-solid fa-file-lines" style="margin-right: 8px;"></i> Relatório Geral</span>
                     <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s;"></i>
@@ -1987,17 +2031,17 @@
                 </div>
             </div>
 
-            <!-- ABA FINANCEIRO -->
-            <div id="tab-financeiro" class="tab-content">
-                <h2 style="font-size: 1.15rem; color: var(--primary-purple); margin-bottom: 12px;"><i class="fa-solid fa-wallet"></i> Controle Financeiro</h2>
+            <!-- ABA CUSTOS -->
+            <div id="tab-custos" class="tab-content">
+                <h2 style="font-size: 1.15rem; color: var(--primary-purple); margin-bottom: 12px;"><i class="fa-solid fa-receipt"></i> Gestão de Custos &amp; Precificação</h2>
 
                 <div class="period-bar">
                     <div>
-                        <div style="font-size: 0.72rem; font-weight: 700; color: var(--accent-purple); text-transform: uppercase;">Período de Análise (Balanço Mensal)</div>
-                        <div id="periodoLabel" style="font-size: 0.95rem; font-weight: 700; color: var(--primary-purple);">Carregando...</div>
+                        <div style="font-size: 0.72rem; font-weight: 700; color: var(--accent-purple); text-transform: uppercase;">Período dos Lançamentos de Custos</div>
+                        <div id="custosPeriodoLabel" style="font-size: 0.95rem; font-weight: 700; color: var(--primary-purple);">Carregando...</div>
                     </div>
                     <div class="period-controls">
-                        <select id="selectMes" class="period-select" onchange="sincronizarPeriodoGlobal('financeiro')">
+                        <select id="selectMesCustos" class="period-select" onchange="sincronizarPeriodoGlobal('custos')">
                             <option value="01">Janeiro</option>
                             <option value="02">Fevereiro</option>
                             <option value="03">Março</option>
@@ -2011,7 +2055,7 @@
                             <option value="11">Novembro</option>
                             <option value="12">Dezembro</option>
                         </select>
-                        <select id="selectAno" class="period-select" onchange="sincronizarPeriodoGlobal('financeiro')">
+                        <select id="selectAnoCustos" class="period-select" onchange="sincronizarPeriodoGlobal('custos')">
                             <option value="2025">2025</option>
                             <option value="2026" selected>2026</option>
                             <option value="2027">2027</option>
@@ -2022,111 +2066,25 @@
                     </div>
                 </div>
 
-                <div class="finance-sub-tabs">
-                    <button class="finance-sub-btn active" onclick="switchFinanceSubTab('resumo', true)"><i class="fa-solid fa-scale-balanced"></i> Resumo & Equilíbrio</button>
-                    <button class="finance-sub-btn" onclick="switchFinanceSubTab('lancamentos', true)"><i class="fa-solid fa-receipt"></i> Lançamentos</button>
-                    <button class="finance-sub-btn" onclick="switchFinanceSubTab('custos-peca', true)"><i class="fa-solid fa-mug-hot"></i> Custos por Peça</button>
+                <div class="didactic-guide-box">
+                    <div class="didactic-guide-title"><i class="fa-solid fa-circle-info"></i> Controle de Custos e Precificação</div>
+                    <div>Registre aqui apenas os <strong>custos e despesas</strong> do ateliê (argila, queimas, esmaltes, embalagens, frete, aluguel, luz, internet) e utilize a calculadora abaixo para descobrir o custo real e o preço sugerido de cada peça.</div>
                 </div>
 
-                <div id="fin-sub-resumo" class="finance-sub-content active">
-                    <div class="kpi-grid kpi-grid-4">
-                        <div class="kpi-card">
-                            <span class="kpi-label">Receita Mensal</span>
-                            <span id="kpiReceita" class="kpi-value">R$ 0,00</span>
-                            <span id="kpiReceitaDetalhe" class="kpi-sub">Vendas + Extras</span>
-                        </div>
-                        <div class="kpi-card">
-                            <span class="kpi-label">Custos & Despesas</span>
-                            <span id="kpiCustos" class="kpi-value">R$ 0,00</span>
-                            <span id="kpiCustosDetalhe" class="kpi-sub">Produção + Fixos</span>
-                        </div>
-                        <div class="kpi-card">
-                            <span class="kpi-label">Lucro Líquido</span>
-                            <span id="kpiLucro" class="kpi-value">R$ 0,00</span>
-                            <span id="kpiMargem" class="kpi-sub">Margem: 0,0%</span>
-                        </div>
-                        <div class="kpi-card">
-                            <span class="kpi-label">Ponto de Equilíbrio</span>
-                            <span id="kpiPEValor" class="kpi-value">R$ 0,00</span>
-                            <span id="kpiPEUnidades" class="kpi-sub">~0 peças no ticket médio</span>
-                        </div>
-                    </div>
-
-                    <div class="section-box">
-                        <h2 class="section-title"><i class="fa-solid fa-bullseye"></i> Progresso do Ponto de Equilíbrio Mensal</h2>
-                        <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; color: var(--primary-purple);">
-                            <span id="peStatusTexto">Calculando...</span>
-                            <span id="pePercentualTexto">0%</span>
-                        </div>
-                        <div class="progress-track">
-                            <div id="peProgressBar" class="progress-fill" style="width: 0%;"></div>
-                        </div>
-                        <p id="peExplicacao" style="font-size: 0.78rem; color: var(--accent-purple); margin-top: 6px;">
-                            O ponto de equilíbrio indica quanto você precisa faturar no mês para cobrir todos os custos e despesas sem prejuízo.
-                        </p>
-                    </div>
-
-                    <div class="section-box">
-                        <h2 class="section-title"><i class="fa-solid fa-chart-column"></i> Comparativo Mensal (Receita vs. Custos vs. Lucro)</h2>
-                        <div style="height: 240px; width: 100%;">
-                            <canvas id="financeChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="fin-sub-lancamentos" class="finance-sub-content">
-                    <div class="didactic-guide-box">
-                        <div class="didactic-guide-title"><i class="fa-solid fa-circle-info"></i> Como funcionam os lançamentos do mês</div>
-                        <div>As <strong>vendas presenciais</strong> e <strong>pedidos online pagos</strong> entram automaticamente no balanço do mês (<code>MM/AAAA</code>). Quando vira o mês no dia 1º, a contagem passa a considerar o novo mês automaticamente.</div>
-                        <div class="didactic-grid">
-                            <div class="didactic-pill">
-                                <strong>1. Custos / Despesas (o que sai)</strong>
-                                Materiais e gastos do ateliê: pacotes de argila, queimas de biscoito e esmalte, esmaltes, embalagens, frete, aluguel, luz ou internet. Objetivo: mostrar o gasto real do mês e calcular o lucro líquido.
-                            </div>
-                            <div class="didactic-pill">
-                                <strong>2. Receitas Extras (o que entra fora das vendas)</strong>
-                                Entradas pontuais que não passam pelo fluxo padrão de vendas: workshops, aulas, encomendas sob medida ou ajustes extras. Objetivo: somar ao faturamento do mês.
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="section-box">
-                        <h2 class="section-title"><i class="fa-solid fa-plus-circle"></i> Novo Lançamento Financeiro</h2>
+                <!-- SEÇÃO 1: NOVO LANÇAMENTO DE CUSTO -->
+                <button class="section-accordion-btn active" onclick="toggleSection('novoCustoSectionContent', this)">
+                    <span><i class="fa-solid fa-plus-circle" style="margin-right: 8px;"></i> Novo Lançamento de Custo</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s; transform: rotate(180deg);"></i>
+                </button>
+                <div id="novoCustoSectionContent" class="section-accordion-content open">
+                    <div class="section-box" style="margin-bottom: 0;">
                         <form id="lancamentoForm" onsubmit="salvarLancamento(event)">
+                            <input type="hidden" id="lancTipo" value="custo">
                             <div class="form-grid-2">
                                 <div class="form-group">
-                                    <label class="form-label">Tipo:</label>
-                                    <select id="lancTipo" class="form-select" onchange="atualizarCategoriasLancamento()">
-                                        <option value="custo">Custo / Despesa (Produção / Fixo)</option>
-                                        <option value="receita">Receita Extra (Workshop / Outras Entradas)</option>
-                                    </select>
-                                    <span id="helperTipo" class="field-helper">Use para registrar gastos com produção ou contas do mês.</span>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Categoria:</label>
+                                    <label class="form-label">Categoria do Custo:</label>
                                     <select id="lancCategoria" class="form-select" onchange="atualizarExplicacaoCampo()"></select>
-                                    <span id="helperCategoria" class="field-helper">Agrupa o lançamento nos relatórios para você ver onde o dinheiro atua.</span>
-                                </div>
-                            </div>
-
-                            <div class="form-grid-2">
-                                <div class="form-group">
-                                    <label class="form-label">Descrição:</label>
-                                    <input type="text" id="lancDescricao" class="form-input" required placeholder="Ex: 10kg argila grês / Workshop / Frete">
-                                    <span class="field-helper">Objetivo: identificar o item com clareza na lista do mês (ex.: "10kg argila grês", "Fornada esmalte").</span>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Valor (R$):</label>
-                                    <input type="text" id="lancValor" class="form-input" required placeholder="R$ 0,00" oninput="mascaraMoeda(this)">
-                                    <span class="field-helper">Objetivo: informar o valor total pago ou recebido neste lançamento.</span>
-                                </div>
-                            </div>
-
-                            <div class="form-grid-2">
-                                <div class="form-group">
-                                    <label class="form-label">Data:</label>
-                                    <input type="date" id="lancData" class="form-input" required>
-                                    <span class="field-helper">Objetivo: define em qual mês/ano (<code>MM/AAAA</code>) o lançamento será contado.</span>
+                                    <span id="helperCategoria" class="field-helper">Agrupa o custo nos relatórios para você ver onde o dinheiro atua.</span>
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Classificação para Ponto de Equilíbrio:</label>
@@ -2138,29 +2096,57 @@
                                 </div>
                             </div>
 
-                            <button type="submit" class="btn-primary"><i class="fa-solid fa-check"></i> Salvar Lançamento</button>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Descrição:</label>
+                                    <input type="text" id="lancDescricao" class="form-input" required placeholder="Ex: 10kg argila grês / Fornada esmalte / Frete">
+                                    <span class="field-helper">Identifique o item com clareza na lista do mês.</span>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Valor (R$):</label>
+                                    <input type="text" id="lancValor" class="form-input" required placeholder="R$ 0,00" oninput="mascaraMoeda(this)">
+                                    <span class="field-helper">Valor total pago neste custo/despesa.</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">Data:</label>
+                                <input type="date" id="lancData" class="form-input" required>
+                                <span class="field-helper">Define em qual mês/ano (<code>MM/AAAA</code>) o custo será contado.</span>
+                            </div>
+
+                            <button type="submit" class="btn-primary"><i class="fa-solid fa-check"></i> Salvar Custo</button>
                         </form>
                     </div>
+                </div>
 
-                    <div class="section-box">
-                        <h2 class="section-title"><i class="fa-solid fa-list"></i> Lançamentos do Período Selecionado</h2>
+                <!-- SEÇÃO 2: CUSTOS LANÇADOS NO PERÍODO -->
+                <button class="section-accordion-btn active" onclick="toggleSection('listaCustosSectionContent', this)">
+                    <span><i class="fa-solid fa-list" style="margin-right: 8px;"></i> Custos Lançados no Período</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s; transform: rotate(180deg);"></i>
+                </button>
+                <div id="listaCustosSectionContent" class="section-accordion-content open">
+                    <div class="section-box" style="margin-bottom: 0;">
                         <p style="font-size: 0.76rem; color: var(--accent-purple); margin-bottom: 8px;">
-                            Linhas tracejadas (<strong>VENDA AUTO</strong>) vêm automaticamente das vendas presenciais e pedidos online pagos no mês escolhido; você pode excluir qualquer lançamento manual (e vendas presenciais também podem ser excluídas na aba <strong>Vendas &gt; Venda Presencial</strong>).
+                            Apenas os custos e despesas registrados no mês selecionado aparecem aqui. Vendas e outras entradas ficam na aba <strong>Vendas</strong>.
                         </p>
                         <div id="listaLancamentos" class="entry-list">
-                            <div style="text-align: center; padding: 16px; color: var(--accent-purple); font-size: 0.85rem;">Carregando lançamentos...</div>
+                            <div style="text-align: center; padding: 16px; color: var(--accent-purple); font-size: 0.85rem;">Carregando custos...</div>
                         </div>
                     </div>
                 </div>
 
-                <div id="fin-sub-custos-peca" class="finance-sub-content">
-                    <div class="didactic-guide-box">
-                        <div class="didactic-guide-title"><i class="fa-solid fa-mug-hot"></i> Para que serve a Ficha de Custo por Peça</div>
-                        <div>Ajuda a descobrir quanto custa produzir <strong>uma única peça</strong> somando argila (calculada automaticamente pelo peso e pacote de 10kg), queimas, insumos/embalagem e mão de obra (calculada automaticamente pelo tempo e valor/hora), sugerindo um preço de venda com a margem desejada.</div>
-                    </div>
-
-                    <div class="section-box">
-                        <h2 class="section-title"><i class="fa-solid fa-calculator"></i> Ficha de Custo & Preço Sugerido por Peça</h2>
+                <!-- SEÇÃO 3: CALCULAR VALOR DA PEÇA (PRECIFICAÇÃO) -->
+                <button class="section-accordion-btn" onclick="toggleSection('precificarPecaSectionContent', this)">
+                    <span><i class="fa-solid fa-mug-hot" style="margin-right: 8px;"></i> Calcular Valor da Peça (Precificação)</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s;"></i>
+                </button>
+                <div id="precificarPecaSectionContent" class="section-accordion-content">
+                    <div class="section-box" style="margin-bottom: 14px;">
+                        <div class="didactic-guide-box" style="margin-bottom: 12px;">
+                            <div class="didactic-guide-title"><i class="fa-solid fa-calculator"></i> Ficha de Custo &amp; Preço Sugerido por Peça</div>
+                            <div>Descubra quanto custa produzir <strong>uma única peça</strong> somando argila (pelo peso e pacote de 10kg), mão de obra (tempo &times; valor/hora), queimas e insumos, sugerindo o preço de venda com a margem desejada.</div>
+                        </div>
                         <form id="custoPecaForm" onsubmit="salvarFichaPeca(event)">
                             <div class="form-grid-2">
                                 <div class="form-group">
@@ -2197,14 +2183,14 @@
                                 <div class="form-group" style="margin-bottom: 0;">
                                     <label class="form-label">Argila / Massa na Peça (Calculado Automaticamente):</label>
                                     <input type="text" id="pecaArgila" class="form-input" value="R$ 0,00" readonly>
-                                    <span id="helperCalculoArgila" class="field-helper">Fórmula: (Peso em g ÷ 10.000g) × Valor de 10kg.</span>
+                                    <span id="helperCalculoArgila" class="field-helper">Fórmula: (Peso em g &divide; 10.000g) &times; Valor de 10kg.</span>
                                 </div>
                             </div>
 
                             <!-- CÁLCULO AUTOMÁTICO DE MÃO DE OBRA -->
                             <div class="clay-calc-subbox">
                                 <div class="clay-calc-header">
-                                    <i class="fa-solid fa-clock"></i> Cálculo Automático de Mão de Obra (Tempo × Valor/Hora)
+                                    <i class="fa-solid fa-clock"></i> Cálculo Automático de Mão de Obra (Tempo &times; Valor/Hora)
                                 </div>
                                 <div class="form-grid-2">
                                     <div class="form-group" style="margin-bottom: 6px;">
@@ -2221,7 +2207,7 @@
                                 <div class="form-group" style="margin-bottom: 0;">
                                     <label class="form-label">Mão de Obra na Peça (Calculado Automaticamente):</label>
                                     <input type="text" id="pecaMaoDeObra" class="form-input" value="R$ 0,00" readonly>
-                                    <span id="helperCalculoMaoDeObra" class="field-helper">Fórmula: Tempo (horas) × Valor da Hora Trabalhada.</span>
+                                    <span id="helperCalculoMaoDeObra" class="field-helper">Fórmula: Tempo (horas) &times; Valor da Hora Trabalhada.</span>
                                 </div>
                             </div>
 
@@ -2232,7 +2218,7 @@
                                     <span class="field-helper">Rateio do custo das fornadas por peça.</span>
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label">Esmaltes, Engobes & Embalagem (R$):</label>
+                                    <label class="form-label">Esmaltes, Engobes &amp; Embalagem (R$):</label>
                                     <input type="text" id="pecaInsumos" class="form-input" placeholder="R$ 0,00" oninput="mascaraMoeda(this); calcularSimulacaoPeca()">
                                     <span class="field-helper">Esmaltes, pigmentos, lixas, caixa e proteção de envio.</span>
                                 </div>
@@ -2259,11 +2245,91 @@
                         </form>
                     </div>
 
-                    <div class="section-box">
+                    <div class="section-box" style="margin-bottom: 0;">
                         <h2 class="section-title"><i class="fa-solid fa-mug-saucer"></i> Fichas de Custo Salvas</h2>
                         <div id="listaFichasPeca" class="entry-list">
                             <div style="text-align: center; padding: 16px; color: var(--accent-purple); font-size: 0.85rem;">Nenhuma ficha salva ainda.</div>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA RESUMO & EQUILÍBRIO -->
+            <div id="tab-resumo" class="tab-content">
+                <h2 style="font-size: 1.15rem; color: var(--primary-purple); margin-bottom: 12px;"><i class="fa-solid fa-scale-balanced"></i> Resumo &amp; Equilíbrio Financeiro</h2>
+
+                <div class="period-bar">
+                    <div>
+                        <div style="font-size: 0.72rem; font-weight: 700; color: var(--accent-purple); text-transform: uppercase;">Período de Análise (Balanço Mensal)</div>
+                        <div id="periodoLabel" style="font-size: 0.95rem; font-weight: 700; color: var(--primary-purple);">Carregando...</div>
+                    </div>
+                    <div class="period-controls">
+                        <select id="selectMes" class="period-select" onchange="sincronizarPeriodoGlobal('resumo')">
+                            <option value="01">Janeiro</option>
+                            <option value="02">Fevereiro</option>
+                            <option value="03">Março</option>
+                            <option value="04">Abril</option>
+                            <option value="05">Maio</option>
+                            <option value="06">Junho</option>
+                            <option value="07">Julho</option>
+                            <option value="08">Agosto</option>
+                            <option value="09">Setembro</option>
+                            <option value="10">Outubro</option>
+                            <option value="11">Novembro</option>
+                            <option value="12">Dezembro</option>
+                        </select>
+                        <select id="selectAno" class="period-select" onchange="sincronizarPeriodoGlobal('resumo')">
+                            <option value="2025">2025</option>
+                            <option value="2026" selected>2026</option>
+                            <option value="2027">2027</option>
+                        </select>
+                        <button type="button" class="btn-mini-action" onclick="irParaMesAtual()" title="Voltar para o mês vigente">
+                            <i class="fa-solid fa-rotate-left"></i> Mês Atual
+                        </button>
+                    </div>
+                </div>
+
+                <div class="kpi-grid kpi-grid-4">
+                    <div class="kpi-card">
+                        <span class="kpi-label">Receita Mensal</span>
+                        <span id="kpiReceita" class="kpi-value">R$ 0,00</span>
+                        <span id="kpiReceitaDetalhe" class="kpi-sub">Vendas + Extras</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Custos &amp; Despesas</span>
+                        <span id="kpiCustos" class="kpi-value">R$ 0,00</span>
+                        <span id="kpiCustosDetalhe" class="kpi-sub">Produção + Fixos</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Lucro Líquido</span>
+                        <span id="kpiLucro" class="kpi-value">R$ 0,00</span>
+                        <span id="kpiMargem" class="kpi-sub">Margem: 0,0%</span>
+                    </div>
+                    <div class="kpi-card">
+                        <span class="kpi-label">Ponto de Equilíbrio</span>
+                        <span id="kpiPEValor" class="kpi-value">R$ 0,00</span>
+                        <span id="kpiPEUnidades" class="kpi-sub">~0 peças no ticket médio</span>
+                    </div>
+                </div>
+
+                <div class="section-box">
+                    <h2 class="section-title"><i class="fa-solid fa-bullseye"></i> Progresso do Ponto de Equilíbrio Mensal</h2>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; color: var(--primary-purple);">
+                        <span id="peStatusTexto">Calculando...</span>
+                        <span id="pePercentualTexto">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div id="peProgressBar" class="progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <p id="peExplicacao" style="font-size: 0.78rem; color: var(--accent-purple); margin-top: 6px;">
+                        O ponto de equilíbrio indica quanto você precisa faturar no mês para cobrir todos os custos e despesas sem prejuízo.
+                    </p>
+                </div>
+
+                <div class="section-box">
+                    <h2 class="section-title"><i class="fa-solid fa-chart-column"></i> Comparativo Mensal (Receita vs. Custos vs. Lucro)</h2>
+                    <div style="height: 240px; width: 100%;">
+                        <canvas id="financeChart"></canvas>
                     </div>
                 </div>
             </div>
@@ -2888,26 +2954,28 @@
             const hoje = new Date();
             const mesPadrao = String(hoje.getMonth() + 1).padStart(2, '0');
             const anoPadrao = String(hoje.getFullYear());
-            const mes = document.getElementById('selectMes')?.value || document.getElementById('selectMesVendas')?.value || mesPadrao;
-            const ano = document.getElementById('selectAno')?.value || document.getElementById('selectAnoVendas')?.value || anoPadrao;
+            const mes = document.getElementById('selectMes')?.value || document.getElementById('selectMesVendas')?.value || document.getElementById('selectMesCustos')?.value || mesPadrao;
+            const ano = document.getElementById('selectAno')?.value || document.getElementById('selectAnoVendas')?.value || document.getElementById('selectAnoCustos')?.value || anoPadrao;
             return { mes, ano, periodo: `${mes}/${ano}` };
         }
 
         window.sincronizarPeriodoGlobal = function(origem) {
             const mesOrigem = origem === 'vendas'
                 ? document.getElementById('selectMesVendas')?.value
-                : document.getElementById('selectMes')?.value;
+                : (origem === 'custos' ? document.getElementById('selectMesCustos')?.value : document.getElementById('selectMes')?.value);
             const anoOrigem = origem === 'vendas'
                 ? document.getElementById('selectAnoVendas')?.value
-                : document.getElementById('selectAno')?.value;
+                : (origem === 'custos' ? document.getElementById('selectAnoCustos')?.value : document.getElementById('selectAno')?.value);
 
             if (mesOrigem) {
                 if (document.getElementById('selectMes')) document.getElementById('selectMes').value = mesOrigem;
                 if (document.getElementById('selectMesVendas')) document.getElementById('selectMesVendas').value = mesOrigem;
+                if (document.getElementById('selectMesCustos')) document.getElementById('selectMesCustos').value = mesOrigem;
             }
             if (anoOrigem) {
                 if (document.getElementById('selectAno')) document.getElementById('selectAno').value = anoOrigem;
                 if (document.getElementById('selectAnoVendas')) document.getElementById('selectAnoVendas').value = anoOrigem;
+                if (document.getElementById('selectAnoCustos')) document.getElementById('selectAnoCustos').value = anoOrigem;
             }
 
             atualizarLabelsPeriodo();
@@ -2925,6 +2993,8 @@
             if (document.getElementById('selectAno')) document.getElementById('selectAno').value = anoAtual;
             if (document.getElementById('selectMesVendas')) document.getElementById('selectMesVendas').value = mesAtual;
             if (document.getElementById('selectAnoVendas')) document.getElementById('selectAnoVendas').value = anoAtual;
+            if (document.getElementById('selectMesCustos')) document.getElementById('selectMesCustos').value = mesAtual;
+            if (document.getElementById('selectAnoCustos')) document.getElementById('selectAnoCustos').value = anoAtual;
 
             atualizarLabelsPeriodo();
             atualizarResumoConsolidadoGeral();
@@ -2945,6 +3015,11 @@
             const vendasPeriodoLabel = document.getElementById('vendasPeriodoLabel');
             if (vendasPeriodoLabel) {
                 vendasPeriodoLabel.textContent = `${periodo} • ${nomeMes}/${ano} (ciclo 01 a ${String(ultimoDia).padStart(2, '0')})`;
+            }
+
+            const custosPeriodoLabel = document.getElementById('custosPeriodoLabel');
+            if (custosPeriodoLabel) {
+                custosPeriodoLabel.textContent = `${nomeMes} de ${ano} (01/${mes} a ${String(ultimoDia).padStart(2, '0')}/${mes})`;
             }
         }
 
@@ -2968,10 +3043,14 @@
             if (document.getElementById('selectAno')) document.getElementById('selectAno').value = anoAtual;
             if (document.getElementById('selectMesVendas')) document.getElementById('selectMesVendas').value = mesAtual;
             if (document.getElementById('selectAnoVendas')) document.getElementById('selectAnoVendas').value = anoAtual;
+            if (document.getElementById('selectMesCustos')) document.getElementById('selectMesCustos').value = mesAtual;
+            if (document.getElementById('selectAnoCustos')) document.getElementById('selectAnoCustos').value = anoAtual;
             if (document.getElementById('lancData')) document.getElementById('lancData').value = hoje.toISOString().split('T')[0];
+            if (document.getElementById('recData')) document.getElementById('recData').value = hoje.toISOString().split('T')[0];
 
             atualizarLabelsPeriodo();
             atualizarCategoriasLancamento();
+            atualizarCategoriasReceitaExtra();
             calcularSimulacaoPeca();
             sincronizarCamposConfigPresencial();
             atualizarResumoCalculadoraPresencial('rapido');
@@ -3650,10 +3729,11 @@
         }
 
         window.switchTab = function(tabName, save = false) {
+            if (tabName === 'financeiro') tabName = 'resumo';
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
 
-            const tabMap = { 'site': 0, 'catalogo': 1, 'encomendas': 2, 'vendas': 3, 'financeiro': 4 };
+            const tabMap = { 'site': 0, 'catalogo': 1, 'encomendas': 2, 'vendas': 3, 'custos': 4, 'resumo': 5 };
             const targetContent = document.getElementById(`tab-${tabName}`);
             const btnIdx = tabMap[tabName];
             const allBtns = document.querySelectorAll('.tab-btn');
@@ -3674,10 +3754,9 @@
                 atualizarResumoCalculadoraPresencial('painel');
                 atualizarResumoConsolidadoGeral();
                 renderizarListaVendasPresenciais();
-            } else if (tabName === 'financeiro') {
+                atualizarPainelFinanceiro();
+            } else if (tabName === 'custos' || tabName === 'resumo') {
                 fecharLeitorCamera();
-                const activeFinSub = sessionStorage.getItem('amorim_fin_subtab') || 'resumo';
-                switchFinanceSubTab(activeFinSub, false);
                 atualizarPainelFinanceiro();
             } else {
                 fecharLeitorCamera();
@@ -3688,24 +3767,9 @@
             const { mes, ano } = obterPeriodoSelecionado();
             if (document.getElementById('selectMes')) document.getElementById('selectMes').value = mes;
             if (document.getElementById('selectAno')) document.getElementById('selectAno').value = ano;
-            sessionStorage.setItem('amorim_fin_subtab', 'lancamentos');
-            switchTab('financeiro', true);
-        }
-
-        window.switchFinanceSubTab = function(subTab, save = false) {
-            currentFinanceSubTab = subTab;
-            if (save) sessionStorage.setItem('amorim_fin_subtab', subTab);
-
-            document.querySelectorAll('.finance-sub-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.finance-sub-btn').forEach(btn => {
-                btn.classList.remove('active');
-                const onclickAttr = btn.getAttribute('onclick') || '';
-                if (onclickAttr.includes(`'${subTab}'`)) btn.classList.add('active');
-            });
-
-            const target = document.getElementById(`fin-sub-${subTab}`);
-            if (target) target.classList.add('active');
-            if (subTab === 'resumo' || subTab === 'lancamentos') atualizarPainelFinanceiro();
+            if (document.getElementById('selectMesCustos')) document.getElementById('selectMesCustos').value = mes;
+            if (document.getElementById('selectAnoCustos')) document.getElementById('selectAnoCustos').value = ano;
+            switchTab('resumo', true);
         }
 
         window.switchOrderTab = function(subTab, save = false) {
@@ -4351,21 +4415,60 @@
         }
 
         window.atualizarCategoriasLancamento = function() {
-            const tipo = document.getElementById('lancTipo')?.value || 'custo';
             const select = document.getElementById('lancCategoria');
-            const classPE = document.getElementById('lancClassificacaoPE');
             if (!select) return;
-            const lista = tipo === 'receita' ? categoriasReceitaExtra : categoriasCusto;
-            select.innerHTML = lista.map(c => `<option value="${c}">${c}</option>`).join('');
-            if (classPE && tipo === 'receita') {
-                classPE.value = 'variavel';
-            }
+            select.innerHTML = categoriasCusto.map(c => `<option value="${c}">${c}</option>`).join('');
             atualizarExplicacaoCampo();
+        }
+
+        window.atualizarCategoriasReceitaExtra = function() {
+            const select = document.getElementById('recCategoria');
+            if (!select) return;
+            select.innerHTML = categoriasReceitaExtra.map(c => `<option value="${c}">${c}</option>`).join('');
+        }
+
+        window.salvarReceitaExtra = function(e) {
+            e.preventDefault();
+            const categoria = document.getElementById('recCategoria').value;
+            const descricao = document.getElementById('recDescricao').value.trim();
+            const valor = parseMoeda(document.getElementById('recValor').value);
+            const dataStr = document.getElementById('recData').value;
+
+            if (!descricao || valor <= 0 || !dataStr) {
+                mostrarAvisoModal('Atenção', 'Preencha descrição, data e um valor maior que zero.');
+                return;
+            }
+
+            const [ano, mes, dia] = dataStr.split('-');
+            const periodo = `${mes}/${ano}`;
+
+            set(push(ref(db, 'amorim/financeiro/lancamentos')), {
+                tipo: 'receita',
+                categoria,
+                descricao,
+                valor,
+                data: dataStr,
+                dataFormatada: `${dia}/${mes}/${ano}`,
+                periodo,
+                classificacaoPE: 'variavel',
+                createdAt: Date.now()
+            }).then(() => {
+                document.getElementById('recDescricao').value = '';
+                document.getElementById('recValor').value = '';
+                if (document.getElementById('selectMes')) document.getElementById('selectMes').value = mes;
+                if (document.getElementById('selectAno')) document.getElementById('selectAno').value = ano;
+                if (document.getElementById('selectMesVendas')) document.getElementById('selectMesVendas').value = mes;
+                if (document.getElementById('selectAnoVendas')) document.getElementById('selectAnoVendas').value = ano;
+                if (document.getElementById('selectMesCustos')) document.getElementById('selectMesCustos').value = mes;
+                if (document.getElementById('selectAnoCustos')) document.getElementById('selectAnoCustos').value = ano;
+                atualizarLabelsPeriodo();
+                mostrarAvisoModal('Salvo', `Entrada registrada no período ${periodo}!`);
+            });
         }
 
         window.salvarLancamento = function(e) {
             e.preventDefault();
-            const tipo = document.getElementById('lancTipo').value;
+            const tipo = 'custo';
             const categoria = document.getElementById('lancCategoria').value;
             const descricao = document.getElementById('lancDescricao').value.trim();
             const valor = parseMoeda(document.getElementById('lancValor').value);
@@ -4397,8 +4500,10 @@
                 if (document.getElementById('selectAno')) document.getElementById('selectAno').value = ano;
                 if (document.getElementById('selectMesVendas')) document.getElementById('selectMesVendas').value = mes;
                 if (document.getElementById('selectAnoVendas')) document.getElementById('selectAnoVendas').value = ano;
+                if (document.getElementById('selectMesCustos')) document.getElementById('selectMesCustos').value = mes;
+                if (document.getElementById('selectAnoCustos')) document.getElementById('selectAnoCustos').value = ano;
                 atualizarLabelsPeriodo();
-                mostrarAvisoModal('Salvo', `Lançamento registrado no período ${periodo}!`);
+                mostrarAvisoModal('Salvo', `Custo registrado no período ${periodo}!`);
             });
         }
 
@@ -4494,18 +4599,49 @@
                 }
             }
 
-            const todosLancamentosPeriodo = [...vendasPeriodo.vendasItens, ...manuaisPeriodo]
+            const custosPeriodo = manuaisPeriodo
+                .filter(item => item.tipo !== 'receita')
                 .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
-            renderizarListaLancamentos(todosLancamentosPeriodo);
+            const receitasExtrasPeriodo = manuaisPeriodo
+                .filter(item => item.tipo === 'receita')
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            renderizarListaLancamentos(custosPeriodo);
+            renderizarListaReceitasExtrasVendas(receitasExtrasPeriodo);
             renderizarGraficoFinanceiro(receitaTotal, custoTotal, lucroLiquido);
+        }
+
+        function renderizarListaReceitasExtrasVendas(lista) {
+            const container = document.getElementById('listaReceitasExtrasVendas');
+            if (!container) return;
+            if (!lista.length) {
+                container.innerHTML = '<div style="text-align: center; padding: 14px; color: var(--accent-purple); font-size: 0.85rem;">Nenhuma outra entrada registrada neste mês.</div>';
+                return;
+            }
+
+            container.innerHTML = lista.map(item => `
+                <div class="entry-row">
+                    <div class="entry-main">
+                        <div class="entry-title">
+                            <span class="entry-badge badge-receita">ENTRADA EXTRA</span>
+                            ${item.descricao}
+                        </div>
+                        <div class="entry-meta">${item.categoria} • ${item.dataFormatada || item.data}</div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <span class="entry-amount amount-receita">+ ${formatMoeda(parseMoeda(item.valor))}</span>
+                        <button type="button" class="delete-btn" onclick="excluirLancamento('${item.id}')" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
         }
 
         function renderizarListaLancamentos(lista) {
             const container = document.getElementById('listaLancamentos');
             if (!container) return;
             if (!lista.length) {
-                container.innerHTML = '<div style="text-align: center; padding: 16px; color: var(--accent-purple); font-size: 0.85rem;">Nenhum lançamento ou venda registrada neste mês.</div>';
+                container.innerHTML = '<div style="text-align: center; padding: 16px; color: var(--accent-purple); font-size: 0.85rem;">Nenhum custo registrado neste mês.</div>';
                 return;
             }
 
