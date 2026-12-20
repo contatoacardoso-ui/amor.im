@@ -104,8 +104,8 @@
         .admin-subtitle { font-size: 0.8rem; color: var(--accent-purple); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
 
         .admin-nav-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid rgba(74, 58, 99, 0.1); padding-bottom: 8px; gap: 8px; flex-wrap: nowrap; }
-        .admin-tabs { display: flex; gap: 6px; overflow-x: auto; flex-shrink: 1; width: 100%; }
-        .tab-btn { background: transparent; border: none; padding: 8px 12px; font-size: 0.82rem; font-weight: 700; color: var(--accent-purple); cursor: pointer; border-radius: 8px; white-space: nowrap; }
+        .admin-tabs { display: flex; gap: 6px; overflow-x: auto; scroll-behavior: smooth; flex-shrink: 1; width: 100%; scrollbar-width: thin; }
+        .tab-btn { background: transparent; border: none; padding: 8px 12px; font-size: 0.82rem; font-weight: 700; color: var(--accent-purple); cursor: pointer; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
         .tab-btn.active { background: var(--primary-purple); color: var(--white); }
         .tab-content { display: none; width: 100%; }
         .tab-content.active { display: block; }
@@ -116,10 +116,9 @@
         .btn-mini-action { padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.25); background: var(--bg-yellow); color: var(--primary-purple); font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
         .btn-mini-action.active { background: var(--primary-purple); color: var(--white); border-color: var(--primary-purple); }
 
-        .field-helper { font-size: 0.72rem; color: var(--accent-purple); line-height: 1.35; }
         .kpi-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
         @media (min-width: 600px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (min-width: 820px) { .kpi-grid-4 { grid-template-columns: repeat(4, 1fr); } .kpi-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 820px) { .kpi-grid-4 { grid-template-columns: repeat(4, 1fr); } }
         .kpi-card { background: var(--white); border-radius: 12px; padding: 12px 14px; border: 1px solid rgba(74, 58, 99, 0.14); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 3px; }
         .section-box .kpi-card { background: var(--bg-yellow); box-shadow: none; }
         .kpi-label { font-size: 0.73rem; font-weight: 700; color: var(--accent-purple); text-transform: uppercase; letter-spacing: 0.4px; }
@@ -167,6 +166,9 @@
         .section-title { font-family: 'Playfair Display', serif; font-size: clamp(0.95rem, 3.6vw, 1.05rem); color: var(--primary-purple); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; text-align: left; }
 
         .section-accordion-btn { width: 100%; background: var(--white); border: 1.5px solid rgba(74, 58, 99, 0.2); border-radius: var(--radius); padding: 13px 16px; font-family: 'Playfair Display', serif; font-size: clamp(0.93rem, 3.5vw, 1.03rem); font-weight: 700; color: var(--primary-purple); text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; margin-bottom: 12px; box-shadow: var(--shadow); }
+        .section-accordion-btn.active { border-color: var(--primary-purple); background: #f8f6ea; }
+        .section-accordion-btn .fa-chevron-down { transition: transform 0.25s ease; }
+        .section-accordion-btn.active .fa-chevron-down { transform: rotate(180deg); }
         .section-accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; display: flex; flex-direction: column; gap: 12px; }
         .section-accordion-content.open { max-height: 6500px; margin-bottom: 16px; }
 
@@ -296,12 +298,12 @@
 
                 <div class="admin-nav-bar">
                     <div class="admin-tabs">
-                        <button class="tab-btn active" onclick="switchTab('site', true)"><i class="fa-solid fa-store"></i> Site</button>
-                        <button class="tab-btn" onclick="switchTab('catalogo', true)"><i class="fa-solid fa-boxes-stacked"></i> Catálogo</button>
-                        <button class="tab-btn" onclick="switchTab('encomendas', true)"><i class="fa-solid fa-box-archive"></i> Encomendas</button>
-                        <button class="tab-btn" onclick="switchTab('vendas', true)"><i class="fa-solid fa-chart-line"></i> Vendas</button>
-                        <button class="tab-btn" onclick="switchTab('custos', true)"><i class="fa-solid fa-receipt"></i> Custos</button>
-                        <button class="tab-btn" onclick="switchTab('resumo', true)"><i class="fa-solid fa-scale-balanced"></i> Resumo & Equilíbrio</button>
+                        <button class="tab-btn active" data-tab="site" onclick="switchTab('site', true)"><i class="fa-solid fa-store"></i> Site</button>
+                        <button class="tab-btn" data-tab="catalogo" onclick="switchTab('catalogo', true)"><i class="fa-solid fa-boxes-stacked"></i> Catálogo</button>
+                        <button class="tab-btn" data-tab="encomendas" onclick="switchTab('encomendas', true)"><i class="fa-solid fa-box-archive"></i> Encomendas</button>
+                        <button class="tab-btn" data-tab="vendas" onclick="switchTab('vendas', true)"><i class="fa-solid fa-chart-line"></i> Vendas</button>
+                        <button class="tab-btn" data-tab="custos" onclick="switchTab('custos', true)"><i class="fa-solid fa-receipt"></i> Custos</button>
+                        <button class="tab-btn" data-tab="resumo" onclick="switchTab('resumo', true)"><i class="fa-solid fa-scale-balanced"></i> Resumo & Equilíbrio</button>
                     </div>
                 </div>
             </div>
@@ -379,9 +381,8 @@
                     <button class="btn-portfolio-elegant" onclick="gerarPortfolioPDF()"><i class="fa-solid fa-download"></i> Gerar PDF</button>
                 </div>
 
-                <div class="kpi-grid kpi-grid-3">
-                    <div class="kpi-card"><span class="kpi-label">Unidades em Estoque</span><span id="kpiEstoqueTotalUnidades" class="kpi-value">0 un.</span><span class="kpi-sub">Soma de todas as peças</span></div>
-                    <div class="kpi-card"><span class="kpi-label">Peças Disponíveis</span><span id="kpiEstoqueItensDisponiveis" class="kpi-value">0</span><span class="kpi-sub">Com saldo maior que zero</span></div>
+                <div class="kpi-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="kpi-card"><span class="kpi-label">Peças em Estoque</span><span id="kpiEstoqueTotalUnidades" class="kpi-value">0 un.</span><span class="kpi-sub">Saldo total disponível</span></div>
                     <div class="kpi-card"><span class="kpi-label">Zeradas / Críticas</span><span id="kpiEstoqueCriticos" class="kpi-value" style="color: var(--danger-text);">0</span><span class="kpi-sub">Saldo 0 ou até 2 un.</span></div>
                 </div>
 
@@ -417,7 +418,7 @@
                     <span><i class="fa-solid fa-boxes-stacked" style="margin-right: 8px;"></i> Ajuste de Estoque</span>
                     <i class="fa-solid fa-chevron-down"></i>
                 </button>
-                <div id="pecasCadastradasContent" class="section-accordion-content open">
+                <div id="pecasCadastradasContent" class="section-accordion-content">
                     <div class="section-box" style="margin-bottom: 0;">
                         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
                             <h2 class="section-title" style="margin-bottom: 0;"><i class="fa-solid fa-boxes-stacked"></i> Ajuste de Estoque</h2>
@@ -1171,10 +1172,9 @@
         window.definirEstoqueExato = (id, val) => update(ref(db, `amorim/products/${id}`), { stock: Math.max(0, parseInt(val, 10) || 0) });
 
         window.renderKpisEstoqueCatalogo = function() {
-            let totalUnidades = 0, disponiveis = 0, criticos = 0;
-            allProducts.forEach(p => { const s = getStockNumber(p); totalUnidades += s; if (s > 0) disponiveis += 1; if (s <= 2) criticos += 1; });
+            let totalUnidades = 0, criticos = 0;
+            allProducts.forEach(p => { const s = getStockNumber(p); totalUnidades += s; if (s <= 2) criticos += 1; });
             if (document.getElementById('kpiEstoqueTotalUnidades')) document.getElementById('kpiEstoqueTotalUnidades').textContent = `${totalUnidades} un.`;
-            if (document.getElementById('kpiEstoqueItensDisponiveis')) document.getElementById('kpiEstoqueItensDisponiveis').textContent = String(disponiveis);
             if (document.getElementById('kpiEstoqueCriticos')) document.getElementById('kpiEstoqueCriticos').textContent = String(criticos);
         };
 
@@ -1240,6 +1240,19 @@
         window.escolherOpcaoSeletorModerno = (val) => { const sel = document.getElementById(selectTargetId); if (sel) { sel.value = val; sel.dispatchEvent(new Event('change')); } fecharSeletorModerno(); };
         window.fecharSeletorModerno = () => { document.getElementById('genericSelectModal').style.display = 'none'; };
 
+        function rolarMenuParaAbaAtiva(tabName, smooth = true) {
+            const nav = document.querySelector('.admin-tabs');
+            const btn = nav?.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+            if (!nav || !btn) return;
+            const targetLeft = Math.max(0, btn.offsetLeft - (nav.clientWidth - btn.offsetWidth) / 2);
+            nav.scrollTo({ left: targetLeft, behavior: smooth ? 'smooth' : 'auto' });
+        }
+
+        function recolherTodasSecoes() {
+            document.querySelectorAll('.section-accordion-content.open').forEach(el => el.classList.remove('open'));
+            document.querySelectorAll('.section-accordion-btn.active').forEach(btn => btn.classList.remove('active'));
+        }
+
         window.addEventListener('DOMContentLoaded', () => {
             irParaMesAtual();
             document.getElementById('lancData').value = new Date().toISOString().split('T')[0];
@@ -1251,7 +1264,9 @@
             if (sessionStorage.getItem('amorim_admin_logged') === 'true') {
                 document.getElementById('loginScreen').style.display = 'none';
                 document.getElementById('adminPanel').style.display = 'block';
-                switchTab(sessionStorage.getItem('amorim_activetab') || 'site', false);
+                const savedTab = sessionStorage.getItem('amorim_activetab') || 'site';
+                switchTab(savedTab, false);
+                requestAnimationFrame(() => rolarMenuParaAbaAtiva(savedTab, false));
             }
 
             onValue(ref(db, 'amorim/logo'), (s) => { const v = s.val(); if (!v) return; ['inputLogoUrl', 'logoPreview', 'loginLogoImg', 'headerLogoImg'].forEach(id => { const el = document.getElementById(id); if (!el) return; if (id === 'inputLogoUrl') el.value = v; else { el.src = v; el.style.display = 'inline-block'; } }); });
@@ -1295,16 +1310,15 @@
 
         window.switchTab = function(tabName, save = false) {
             if (tabName === 'financeiro' || tabName === 'estoque') tabName = tabName === 'estoque' ? 'catalogo' : 'resumo';
-            document.querySelectorAll('.section-accordion-content.open').forEach(el => el.classList.remove('open'));
+            recolherTodasSecoes();
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-            const tabMap = { site: 0, catalogo: 1, encomendas: 2, vendas: 3, custos: 4, resumo: 5 };
             document.getElementById(`tab-${tabName}`)?.classList.add('active');
-            document.querySelectorAll('.tab-btn')[tabMap[tabName]]?.classList.add('active');
+            document.querySelector(`.tab-btn[data-tab="${tabName}"]`)?.classList.add('active');
             if (save) sessionStorage.setItem('amorim_activetab', tabName);
+            rolarMenuParaAbaAtiva(tabName, save);
             atualizarLabelsPeriodo();
             if (tabName === 'catalogo') {
-                document.getElementById('pecasCadastradasContent')?.classList.add('open');
                 renderKpisEstoqueCatalogo();
                 renderAdminProductsList();
                 renderBarcodeProductsList();
@@ -1315,7 +1329,21 @@
         };
 
         window.switchOrderTab = (subTab, save = false) => { currentOrderSubTab = subTab; if (save) sessionStorage.setItem('amorim_subtab', subTab); processarEAtualizarEncomendas(); };
-        window.toggleSection = (id, btn) => { const c = document.getElementById(id); const open = c?.classList.contains('open'); if (c) { c.classList.toggle('open', !open); btn?.classList.toggle('active', !open); } };
+
+        window.toggleSection = (id, btn) => {
+            const targetContent = document.getElementById(id);
+            if (!targetContent) return;
+            const willOpen = !targetContent.classList.contains('open');
+            const parentTab = targetContent.closest('.tab-content') || document;
+            parentTab.querySelectorAll('.section-accordion-content.open').forEach(el => {
+                if (el !== targetContent) el.classList.remove('open');
+            });
+            parentTab.querySelectorAll('.section-accordion-btn.active').forEach(b => {
+                if (b !== btn) b.classList.remove('active');
+            });
+            targetContent.classList.toggle('open', willOpen);
+            btn?.classList.toggle('active', willOpen);
+        };
 
         window.salvarProduto = (e) => {
             e.preventDefault();
