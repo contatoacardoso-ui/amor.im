@@ -117,20 +117,21 @@
         .btn-mini-action.active { background: var(--primary-purple); color: var(--white); border-color: var(--primary-purple); }
 
         .field-helper { font-size: 0.72rem; color: var(--accent-purple); line-height: 1.35; }
-        .kpi-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
+        .kpi-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
         @media (min-width: 600px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (min-width: 820px) { .kpi-grid-4 { grid-template-columns: repeat(4, 1fr); } .kpi-grid-3 { grid-template-columns: repeat(3, 1fr); } }
-        .kpi-card { background: var(--white); border-radius: var(--radius); padding: 14px; border: 1px solid rgba(74, 58, 99, 0.12); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 4px; }
-        .kpi-label { font-size: 0.75rem; font-weight: 700; color: var(--accent-purple); text-transform: uppercase; letter-spacing: 0.4px; }
-        .kpi-value { font-size: 1.25rem; font-weight: 700; color: var(--primary-purple); }
-        .kpi-sub { font-size: 0.74rem; color: var(--text-dark); opacity: 0.82; }
+        .kpi-card { background: var(--bg-yellow); border-radius: 12px; padding: 12px 14px; border: 1px solid rgba(74, 58, 99, 0.14); display: flex; flex-direction: column; gap: 3px; }
+        .section-box .kpi-card { background: var(--bg-yellow); }
+        #tab-resumo .kpi-card { background: var(--white); box-shadow: var(--shadow); }
+        .kpi-label { font-size: 0.73rem; font-weight: 700; color: var(--accent-purple); text-transform: uppercase; letter-spacing: 0.4px; }
+        .kpi-value { font-size: 1.22rem; font-weight: 700; color: var(--primary-purple); }
+        .kpi-sub { font-size: 0.73rem; color: var(--text-dark); opacity: 0.82; }
         .progress-track { width: 100%; height: 12px; background: #ece8d5; border-radius: 99px; overflow: hidden; margin: 8px 0; }
         .progress-fill { height: 100%; background: var(--primary-purple); border-radius: 99px; transition: width 0.35s ease; }
         .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
         @media (min-width: 600px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
 
-        /* Performance em listas longas (Android / TV Box) */
-        .entry-list, .admin-list { display: flex; flex-direction: column; gap: 8px; max-height: 380px; overflow-y: auto; margin-top: 10px; width: 100%; contain: layout style; }
+        .entry-list, .admin-list { display: flex; flex-direction: column; gap: 8px; max-height: 440px; overflow-y: auto; margin-top: 10px; width: 100%; contain: layout style; }
         .entry-row, .admin-row {
             display: flex; justify-content: space-between; align-items: center;
             background: var(--bg-yellow); padding: 10px 12px; border-radius: 10px;
@@ -147,13 +148,16 @@
         .amount-receita { color: var(--success-text); }
         .amount-custo { color: var(--danger-text); }
 
-        .stock-badge { font-size: 0.75rem; font-weight: 700; padding: 4px 9px; border-radius: 99px; white-space: nowrap; background: var(--success-bg); color: var(--success-text); }
+        .stock-badge { font-size: 0.73rem; font-weight: 700; padding: 4px 9px; border-radius: 99px; white-space: nowrap; background: var(--success-bg); color: var(--success-text); }
         .stock-badge.low { background: #fff2cc; color: #7f6000; }
         .stock-badge.zero { background: var(--danger-bg); color: var(--danger-text); }
         .stock-stepper { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
-        .stock-step-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.25); background: var(--white); color: var(--primary-purple); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+        .stock-step-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.25); background: var(--white); color: var(--primary-purple); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
         .stock-step-btn:hover { background: var(--primary-purple); color: var(--white); }
-        .stock-qty-input { width: 58px; text-align: center; padding: 5px 4px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.25); background: var(--white); color: var(--primary-purple); font-weight: 700; font-size: 0.84rem; }
+        .stock-qty-input { width: 54px; text-align: center; padding: 4px 4px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.25); background: var(--white); color: var(--primary-purple); font-weight: 700; font-size: 0.82rem; }
+
+        .sub-panel { margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(74, 58, 99, 0.18); }
+        .sub-panel-title { font-size: 0.86rem; font-weight: 700; color: var(--primary-purple); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
         .order-sub-tabs { display: flex; gap: 6px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; }
         .order-sub-btn { background: var(--white); border: 1px solid rgba(74, 58, 99, 0.2); padding: 6px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; color: var(--primary-purple); cursor: pointer; white-space: nowrap; }
@@ -168,7 +172,7 @@
 
         .section-accordion-btn { width: 100%; background: var(--white); border: 1.5px solid rgba(74, 58, 99, 0.2); border-radius: var(--radius); padding: 13px 16px; font-family: 'Playfair Display', serif; font-size: clamp(0.93rem, 3.5vw, 1.03rem); font-weight: 700; color: var(--primary-purple); text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; margin-bottom: 12px; box-shadow: var(--shadow); }
         .section-accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; display: flex; flex-direction: column; gap: 12px; }
-        .section-accordion-content.open { max-height: 4500px; margin-bottom: 16px; }
+        .section-accordion-content.open { max-height: 5500px; margin-bottom: 16px; }
 
         .maintenance-bar { background: var(--white); border: 1px solid rgba(74, 58, 99, 0.1); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow); }
         .maintenance-info { display: flex; flex-direction: column; gap: 2px; }
@@ -188,7 +192,7 @@
         .form-input[readonly] { background: #f5f2e2; font-weight: 700; color: var(--primary-purple); }
         .form-textarea { resize: vertical; min-height: 80px; }
 
-        .search-box-wrapper { position: relative; margin-bottom: 12px; width: 100%; }
+        .search-box-wrapper { position: relative; margin-bottom: 10px; width: 100%; }
         .search-box-wrapper i.fa-magnifying-glass { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--accent-purple); font-size: 0.85rem; }
         .search-input { padding: 10px 12px 10px 35px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.2); background: var(--bg-yellow); font-size: 0.85rem; outline: none; color: var(--text-dark); width: 100%; }
 
@@ -221,7 +225,6 @@
         .camera-video-el { width: 100%; max-height: 220px; object-fit: cover; display: block; }
         .camera-status-msg { font-size: 0.74rem; color: var(--accent-purple); margin-top: 8px; line-height: 1.35; }
 
-        /* Sem backdrop-filter blur para aliviar GPU no Android/TV Box */
         .custom-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(45, 36, 56, 0.62); z-index: 1100; display: none; align-items: center; justify-content: center; padding: 16px; }
         .custom-modal-card, .modern-report-modal, .edit-product-modal-card { background: var(--white); width: 100%; border-radius: var(--modal-radius); box-shadow: var(--modal-shadow); border: 1.5px solid rgba(74, 58, 99, 0.16); border-top: 4px solid var(--primary-purple); overflow: hidden; }
         .custom-modal-card { max-width: 440px; max-height: 92vh; overflow-y: auto; padding: 22px; text-align: center; display: flex; flex-direction: column; gap: 12px; }
@@ -289,7 +292,6 @@
                     <div class="admin-tabs">
                         <button class="tab-btn active" onclick="switchTab('site', true)"><i class="fa-solid fa-store"></i> Site</button>
                         <button class="tab-btn" onclick="switchTab('catalogo', true)"><i class="fa-solid fa-boxes-stacked"></i> Catálogo</button>
-                        <button class="tab-btn" onclick="switchTab('estoque', true)"><i class="fa-solid fa-warehouse"></i> Estoque</button>
                         <button class="tab-btn" onclick="switchTab('encomendas', true)"><i class="fa-solid fa-box-archive"></i> Encomendas</button>
                         <button class="tab-btn" onclick="switchTab('vendas', true)"><i class="fa-solid fa-chart-line"></i> Vendas</button>
                         <button class="tab-btn" onclick="switchTab('custos', true)"><i class="fa-solid fa-receipt"></i> Custos</button>
@@ -400,16 +402,54 @@
                 </div>
 
                 <button class="section-accordion-btn" onclick="toggleSection('pecasCadastradasContent', this)">
-                    <span><i class="fa-solid fa-boxes-stacked" style="margin-right: 8px;"></i> Peças Cadastradas</span>
+                    <span><i class="fa-solid fa-boxes-stacked" style="margin-right: 8px;"></i> Peças Cadastradas & Ajuste de Estoque</span>
                     <i class="fa-solid fa-chevron-down"></i>
                 </button>
-                <div id="pecasCadastradasContent" class="section-accordion-content">
+                <div id="pecasCadastradasContent" class="section-accordion-content open">
                     <div class="section-box" style="margin-bottom: 0;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+                            <h2 class="section-title" style="margin-bottom: 0;"><i class="fa-solid fa-boxes-stacked"></i> Peças Cadastradas</h2>
+                            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                <button type="button" id="btnFiltroEstoqueTodos" class="btn-mini-action active" onclick="setFiltroEstoque('todos')">Todas</button>
+                                <button type="button" id="btnFiltroEstoqueAlerta" class="btn-mini-action" onclick="setFiltroEstoque('alerta')">Baixo / Zerado</button>
+                                <button type="button" id="btnFiltroEstoqueOk" class="btn-mini-action" onclick="setFiltroEstoque('ok')">Em estoque</button>
+                            </div>
+                        </div>
                         <div class="search-box-wrapper">
                             <i class="fa-solid fa-magnifying-glass"></i>
-                            <input type="text" id="inputBuscaPeca" class="search-input" placeholder="Buscar por nome ou código..." oninput="renderAdminProductsList()">
+                            <input type="text" id="inputBuscaPeca" class="search-input" placeholder="Buscar por nome, grupo ou código..." oninput="renderAdminProductsList()">
                         </div>
                         <div class="admin-list" id="adminProductsList"><div class="loading">A carregar peças...</div></div>
+                    </div>
+                </div>
+
+                <button class="section-accordion-btn" onclick="toggleSection('controleEstoqueContent', this)">
+                    <span><i class="fa-solid fa-warehouse" style="margin-right: 8px;"></i> Controle de Estoque</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div id="controleEstoqueContent" class="section-accordion-content open">
+                    <div class="section-box" style="margin-bottom: 0;">
+                        <h2 class="section-title"><i class="fa-solid fa-warehouse"></i> Controle de Estoque</h2>
+                        <div class="kpi-grid kpi-grid-3">
+                            <div class="kpi-card"><span class="kpi-label">Unidades em Estoque</span><span id="kpiEstoqueTotalUnidades" class="kpi-value">0 un.</span><span class="kpi-sub">Soma de todas as peças</span></div>
+                            <div class="kpi-card"><span class="kpi-label">Peças Disponíveis</span><span id="kpiEstoqueItensDisponiveis" class="kpi-value">0</span><span class="kpi-sub">Com saldo maior que zero</span></div>
+                            <div class="kpi-card"><span class="kpi-label">Zeradas / Críticas</span><span id="kpiEstoqueCriticos" class="kpi-value" style="color: var(--danger-text);">0</span><span class="kpi-sub">Saldo 0 ou até 2 un.</span></div>
+                        </div>
+                        <p class="field-helper">Vendas presenciais e pedidos online confirmados descontam automaticamente deste saldo.</p>
+
+                        <div class="sub-panel">
+                            <div class="sub-panel-title">
+                                <span><i class="fa-solid fa-scale-balanced"></i> Saldo por Peça</span>
+                                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                    <button type="button" id="btnSubEstoqueAlerta" class="btn-mini-action active" onclick="setSubSaldoFiltro('alerta')">Baixo / Zerado</button>
+                                    <button type="button" id="btnSubEstoqueOk" class="btn-mini-action" onclick="setSubSaldoFiltro('ok')">Em estoque</button>
+                                    <button type="button" id="btnSubEstoqueTodos" class="btn-mini-action" onclick="setSubSaldoFiltro('todos')">Todos</button>
+                                </div>
+                            </div>
+                            <div id="estoqueSaldoSubList" class="entry-list" style="max-height: 280px;">
+                                <div class="loading">A carregar saldo...</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -438,28 +478,6 @@
                         </div>
                         <div id="barcodePreviewContainer" class="barcode-preview-wrapper" style="display: none;"></div>
                     </div>
-                </div>
-            </div>
-
-            <div id="tab-estoque" class="tab-content">
-                <h2 style="font-size: 1.15rem; color: var(--primary-purple); margin-bottom: 12px;"><i class="fa-solid fa-warehouse"></i> Controle de Estoque</h2>
-                <div class="kpi-grid kpi-grid-3">
-                    <div class="kpi-card"><span class="kpi-label">Unidades em Estoque</span><span id="kpiEstoqueTotalUnidades" class="kpi-value">0 un.</span><span class="kpi-sub">Soma de todas as peças</span></div>
-                    <div class="kpi-card"><span class="kpi-label">Peças Disponíveis</span><span id="kpiEstoqueItensDisponiveis" class="kpi-value">0</span><span class="kpi-sub">Com saldo maior que zero</span></div>
-                    <div class="kpi-card"><span class="kpi-label">Zeradas / Críticas</span><span id="kpiEstoqueCriticos" class="kpi-value" style="color: var(--danger-text);">0</span><span class="kpi-sub">Saldo 0 ou até 2 un.</span></div>
-                </div>
-                <div class="section-box">
-                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
-                        <h2 class="section-title" style="margin-bottom: 0;"><i class="fa-solid fa-boxes-packing"></i> Saldo por Peça</h2>
-                        <div style="display: flex; gap: 6px;">
-                            <button type="button" id="btnFiltroEstoqueTodos" class="btn-mini-action active" onclick="setFiltroEstoque('todos')">Todas</button>
-                            <button type="button" id="btnFiltroEstoqueAlerta" class="btn-mini-action" onclick="setFiltroEstoque('alerta')">Baixo / Zerado</button>
-                            <button type="button" id="btnFiltroEstoqueOk" class="btn-mini-action" onclick="setFiltroEstoque('ok')">Em estoque</button>
-                        </div>
-                    </div>
-                    <p class="field-helper" style="margin-bottom: 10px;">Vendas presenciais e pedidos online confirmados descontam automaticamente deste saldo.</p>
-                    <div class="search-box-wrapper"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="inputBuscaEstoque" class="search-input" placeholder="Buscar peça..." oninput="renderEstoqueList()"></div>
-                    <div id="estoqueListContainer" class="admin-list" style="max-height: 560px;"><div class="loading">A carregar estoque...</div></div>
                 </div>
             </div>
 
@@ -854,6 +872,7 @@
         let currentOrderSubTab = sessionStorage.getItem('amorim_subtab') || 'aguardando_pagamento';
         let modoFiltroPresencial = 'mes';
         let filtroEstoqueAtual = 'todos';
+        let filtroSubSaldoAtual = 'alerta';
 
         let chartFinanceInstance = null;
         let cachedOrders = {}, rawOrders1 = {}, rawOrders2 = {};
@@ -1045,31 +1064,64 @@
             if (document.getElementById('resumoFatFinanceiro')) document.getElementById('resumoFatFinanceiro').textContent = `Receitas Extras: ${formatMoeda(ex)}`;
         };
 
-        window.setFiltroEstoque = (f) => { filtroEstoqueAtual = f; ['todos', 'alerta', 'ok'].forEach(k => document.getElementById(`btnFiltroEstoque${k[0].toUpperCase() + k.slice(1)}`)?.classList.toggle('active', f === k)); renderEstoqueList(); };
+        window.setFiltroEstoque = (f) => {
+            filtroEstoqueAtual = f;
+            ['todos', 'alerta', 'ok'].forEach(k => document.getElementById(`btnFiltroEstoque${k[0].toUpperCase() + k.slice(1)}`)?.classList.toggle('active', f === k));
+            renderAdminProductsList();
+        };
+
+        window.setSubSaldoFiltro = (f) => {
+            filtroSubSaldoAtual = f;
+            document.getElementById('btnSubEstoqueAlerta')?.classList.toggle('active', f === 'alerta');
+            document.getElementById('btnSubEstoqueOk')?.classList.toggle('active', f === 'ok');
+            document.getElementById('btnSubEstoqueTodos')?.classList.toggle('active', f === 'todos');
+            renderControleEstoque();
+        };
+
         window.ajustarEstoqueDelta = (id, delta) => runTransaction(ref(db, `amorim/products/${id}/stock`), (c) => Math.max(0, (parseInt(c, 10) || 0) + delta));
         window.definirEstoqueExato = (id, val) => update(ref(db, `amorim/products/${id}`), { stock: Math.max(0, parseInt(val, 10) || 0) });
 
-        window.renderEstoqueList = function() {
-            const listEl = document.getElementById('estoqueListContainer');
+        window.renderControleEstoque = function() {
             let totalUnidades = 0, disponiveis = 0, criticos = 0;
             allProducts.forEach(p => { const s = getStockNumber(p); totalUnidades += s; if (s > 0) disponiveis += 1; if (s <= 2) criticos += 1; });
             if (document.getElementById('kpiEstoqueTotalUnidades')) document.getElementById('kpiEstoqueTotalUnidades').textContent = `${totalUnidades} un.`;
             if (document.getElementById('kpiEstoqueItensDisponiveis')) document.getElementById('kpiEstoqueItensDisponiveis').textContent = String(disponiveis);
             if (document.getElementById('kpiEstoqueCriticos')) document.getElementById('kpiEstoqueCriticos').textContent = String(criticos);
-            if (!listEl) return;
 
-            const termo = normalizarTexto(document.getElementById('inputBuscaEstoque')?.value || '');
-            const lista = allProducts.filter(p => {
+            const subEl = document.getElementById('estoqueSaldoSubList');
+            if (!subEl) return;
+            const lista = allProducts
+                .filter(p => {
+                    const s = getStockNumber(p);
+                    if (filtroSubSaldoAtual === 'alerta') return s <= 2;
+                    if (filtroSubSaldoAtual === 'ok') return s > 2;
+                    return true;
+                })
+                .sort((a, b) => getStockNumber(a) - getStockNumber(b));
+
+            subEl.innerHTML = lista.length ? lista.map(p => {
+                const s = getStockNumber(p);
+                const cls = s === 0 ? 'zero' : (s <= 2 ? 'low' : '');
+                const lbl = s === 0 ? 'Zerado' : (s <= 2 ? `${s} un. (baixo)` : `${s} un. em estoque`);
+                return `<div class="entry-row"><div class="entry-main"><div class="entry-title">${p.title || 'Peça'}</div><div class="entry-meta">${p.category || 'Sem grupo'} • ${p.code || 'S/C'}</div></div><span class="stock-badge ${cls}">${lbl}</span></div>`;
+            }).join('') : '<div class="loading">Nenhuma peça nesta faixa de saldo.</div>';
+        };
+
+        window.renderAdminProductsList = () => {
+            const l = document.getElementById('adminProductsList');
+            if (!l) return;
+            const t = normalizarTexto(document.getElementById('inputBuscaPeca')?.value || '');
+            const filtered = allProducts.filter(p => {
                 const s = getStockNumber(p);
                 if (filtroEstoqueAtual === 'alerta' && s > 2) return false;
                 if (filtroEstoqueAtual === 'ok' && s <= 0) return false;
-                return !termo || normalizarTexto(p.title).includes(termo) || normalizarTexto(p.category).includes(termo) || normalizarTexto(p.code).includes(termo);
+                return !t || normalizarTexto(p.title).includes(t) || normalizarTexto(p.code).includes(t) || normalizarTexto(p.category).includes(t);
             });
-            listEl.innerHTML = lista.length ? lista.map(p => {
-                const saldo = getStockNumber(p);
-                const cls = saldo === 0 ? 'zero' : (saldo <= 2 ? 'low' : '');
-                const lbl = saldo === 0 ? 'Zerado' : (saldo <= 2 ? `${saldo} un. (baixo)` : `${saldo} un.`);
-                return `<div class="admin-row" style="flex-wrap:wrap;"><div class="admin-row-info"><div class="admin-thumb-container"><img src="${p.image || ''}" class="admin-thumb" loading="lazy" alt=""></div><div><b>${p.title || 'Peça'}</b><div style="font-size:0.73rem;color:var(--accent-purple);">${p.category || 'Sem grupo'} • ${p.code || 'S/C'} • ${p.price || ''}</div></div></div><div style="display:flex;align-items:center;gap:8px;"><span class="stock-badge ${cls}">${lbl}</span><div class="stock-stepper"><button type="button" class="stock-step-btn" onclick="ajustarEstoqueDelta('${p.id}',-1)">-</button><input type="number" class="stock-qty-input" min="0" value="${saldo}" onchange="definirEstoqueExato('${p.id}',this.value)"><button type="button" class="stock-step-btn" onclick="ajustarEstoqueDelta('${p.id}',1)">+</button></div></div></div>`;
+            l.innerHTML = filtered.length ? filtered.map(p => {
+                const s = getStockNumber(p);
+                const cls = s === 0 ? 'zero' : (s <= 2 ? 'low' : '');
+                const lbl = s === 0 ? 'Zerado' : (s <= 2 ? `${s} un. (baixo)` : `${s} un.`);
+                return `<div class="admin-row" style="flex-wrap:wrap;"><div class="admin-row-info"><div class="admin-thumb-container"><img src="${p.image || ''}" class="admin-thumb" loading="lazy" alt=""></div><div><b>${p.title}</b><div style="font-size:0.73rem;color:var(--accent-purple);">${p.price} • ${p.category || 'Geral'} • ${p.code || ''}</div></div></div><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span class="stock-badge ${cls}">${lbl}</span><div class="stock-stepper"><button type="button" class="stock-step-btn" onclick="ajustarEstoqueDelta('${p.id}',-1)">-</button><input type="number" class="stock-qty-input" min="0" value="${s}" onchange="definirEstoqueExato('${p.id}',this.value)"><button type="button" class="stock-step-btn" onclick="ajustarEstoqueDelta('${p.id}',1)">+</button></div><div class="admin-actions"><button class="action-btn edit-btn" onclick="abrirModalEdicao('${p.id}')"><i class="fa-solid fa-pen"></i></button><button class="action-btn delete-btn" onclick="remove(ref(db,'amorim/products/${p.id}'))"><i class="fa-solid fa-trash"></i></button></div></div></div>`;
             }).join('') : '<div class="loading">Nenhuma peça encontrada.</div>';
         };
 
@@ -1131,7 +1183,6 @@
                 switchTab(sessionStorage.getItem('amorim_activetab') || 'site', false);
             }
 
-            // Listeners segmentados (mais leves que baixar o nó raiz amorim inteiro)
             onValue(ref(db, 'amorim/logo'), (s) => { const v = s.val(); if (!v) return; ['inputLogoUrl', 'logoPreview', 'loginLogoImg', 'headerLogoImg'].forEach(id => { const el = document.getElementById(id); if (!el) return; if (id === 'inputLogoUrl') el.value = v; else { el.src = v; el.style.display = 'inline-block'; } }); });
             onValue(ref(db, 'amorim/brandPhone'), (s) => { if (s.val()) document.getElementById('inputBrandPhone').value = s.val(); });
             onValue(ref(db, 'amorim/maintenanceMode'), (s) => { if (s.val() !== null) document.getElementById('inputMaintenanceMode').checked = !!s.val(); });
@@ -1140,7 +1191,7 @@
                 const d = s.val() || {};
                 allProducts = Object.keys(d).map(k => ({ id: k, ...d[k] }));
                 renderAdminProductsList();
-                renderEstoqueList();
+                renderControleEstoque();
                 sincronizarBaixasEstoquePedidosPagos();
             });
             onValue(ref(db, 'amorim/presencial_config'), (s) => {
@@ -1171,23 +1222,28 @@
         };
 
         window.switchTab = function(tabName, save = false) {
-            if (tabName === 'financeiro') tabName = 'resumo';
+            if (tabName === 'financeiro' || tabName === 'estoque') tabName = tabName === 'estoque' ? 'catalogo' : 'resumo';
             document.querySelectorAll('.section-accordion-content.open').forEach(el => el.classList.remove('open'));
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-            const tabMap = { site: 0, catalogo: 1, estoque: 2, encomendas: 3, vendas: 4, custos: 5, resumo: 6 };
+            const tabMap = { site: 0, catalogo: 1, encomendas: 2, vendas: 3, custos: 4, resumo: 5 };
             document.getElementById(`tab-${tabName}`)?.classList.add('active');
             document.querySelectorAll('.tab-btn')[tabMap[tabName]]?.classList.add('active');
             if (save) sessionStorage.setItem('amorim_activetab', tabName);
             atualizarLabelsPeriodo();
-            if (tabName === 'estoque') renderEstoqueList();
+            if (tabName === 'catalogo') {
+                document.getElementById('pecasCadastradasContent')?.classList.add('open');
+                document.getElementById('controleEstoqueContent')?.classList.add('open');
+                renderAdminProductsList();
+                renderControleEstoque();
+            }
             if (tabName === 'encomendas') processarEAtualizarEncomendas();
             if (tabName === 'custos') renderizarLancamentos();
             if (tabName === 'vendas' || tabName === 'resumo') agendarAtualizacaoAbas(false);
         };
 
         window.switchOrderTab = (subTab, save = false) => { currentOrderSubTab = subTab; if (save) sessionStorage.setItem('amorim_subtab', subTab); processarEAtualizarEncomendas(); };
-        window.toggleSection = (id, btn) => { const c = document.getElementById(id); const open = c?.classList.contains('open'); document.querySelectorAll('.section-accordion-content.open').forEach(el => el.classList.remove('open')); if (c && !open) { c.classList.add('open'); btn?.classList.add('active'); } };
+        window.toggleSection = (id, btn) => { const c = document.getElementById(id); const open = c?.classList.contains('open'); if (c) { c.classList.toggle('open', !open); btn?.classList.toggle('active', !open); } };
 
         window.salvarProduto = (e) => {
             e.preventDefault();
@@ -1314,7 +1370,6 @@
             if (document.getElementById('calcDescontoRapido')) document.getElementById('calcDescontoRapido').textContent = `- ${formatMoeda(Math.max(0, sub - total))}`;
             if (document.getElementById('calcTotalRapido')) document.getElementById('calcTotalRapido').textContent = formatMoeda(total);
         };
-        window.renderAdminProductsList = () => { const l = document.getElementById('adminProductsList'); if (!l) return; const t = normalizarTexto(document.getElementById('inputBuscaPeca')?.value || ''); l.innerHTML = allProducts.filter(p => !t || normalizarTexto(p.title).includes(t) || normalizarTexto(p.code).includes(t)).map(p => `<div class="admin-row"><div class="admin-row-info"><div class="admin-thumb-container"><img src="${p.image || ''}" class="admin-thumb" loading="lazy"></div><div><b>${p.title}</b><div style="font-size:0.73rem;color:var(--accent-purple);">${p.price} • Estoque: <b>${getStockNumber(p)} un.</b> • ${p.code || ''}</div></div></div><div class="admin-actions"><button class="action-btn edit-btn" onclick="abrirModalEdicao('${p.id}')"><i class="fa-solid fa-pen"></i></button><button class="action-btn delete-btn" onclick="remove(ref(db,'amorim/products/${p.id}'))"><i class="fa-solid fa-trash"></i></button></div></div>`).join(''); };
         window.processarEAtualizarEncomendas = () => { const c = document.getElementById('ordersListContainer'); if (!c) return; const b = normalizarTexto(document.getElementById('inputBuscaEncomendaGlobal')?.value || ''); const orders = Object.keys(cachedOrders).map(k => ({ id: k, ...cachedOrders[k] })).filter(o => !b || normalizarTexto(o.id).includes(b) || normalizarTexto(o.clientName).includes(b)); c.innerHTML = orders.length ? orders.map(o => `<div class="order-card"><div class="order-header-row"><b>#${o.id.slice(-6).toUpperCase()}</b><span>${o.status || 'Aguardando'}</span></div><div><b>${o.clientName || 'Cliente'}</b></div><button class="btn-mini-action" onclick="atualizarStatusPedido('${o.id}','Pedido Enviado','Em Trânsito')">Marcar Enviado</button></div>`).join('') : '<div class="loading">Nenhuma encomenda.</div>'; };
         window.salvarLogo = () => update(ref(db, 'amorim'), { logo: document.getElementById('inputLogoUrl').value });
         window.toggleMaintenanceMode = () => set(ref(db, 'amorim/maintenanceMode'), document.getElementById('inputMaintenanceMode').checked);
