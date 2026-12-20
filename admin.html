@@ -168,7 +168,7 @@
 
         .section-accordion-btn { width: 100%; background: var(--white); border: 1.5px solid rgba(74, 58, 99, 0.2); border-radius: var(--radius); padding: 13px 16px; font-family: 'Playfair Display', serif; font-size: clamp(0.93rem, 3.5vw, 1.03rem); font-weight: 700; color: var(--primary-purple); text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; margin-bottom: 12px; box-shadow: var(--shadow); }
         .section-accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; display: flex; flex-direction: column; gap: 12px; }
-        .section-accordion-content.open { max-height: 5500px; margin-bottom: 16px; }
+        .section-accordion-content.open { max-height: 6500px; margin-bottom: 16px; }
 
         .maintenance-bar { background: var(--white); border: 1px solid rgba(74, 58, 99, 0.1); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow); }
         .maintenance-info { display: flex; flex-direction: column; gap: 2px; }
@@ -237,9 +237,17 @@
         .install-footer { margin-top: auto; padding-top: 24px; padding-bottom: 14px; text-align: center; }
         .btn-install-discreto { background: var(--white); border: 1px solid rgba(74, 58, 99, 0.25); color: var(--primary-purple); font-size: 0.78rem; font-weight: 700; padding: 8px 16px; border-radius: 20px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; box-shadow: var(--shadow); }
 
-        .barcode-config-box { background: #f8f6ea; border: 1px solid rgba(74, 58, 99, 0.16); border-left: 4px solid var(--accent-purple); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+        .barcode-config-box { background: #f8f6ea; border: 1px solid rgba(74, 58, 99, 0.16); border-left: 4px solid var(--accent-purple); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+        .barcode-options-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; font-size: 0.78rem; font-weight: 700; color: var(--primary-purple); }
+        .barcode-options-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; background: var(--bg-yellow); padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.16); }
         .barcode-products-list { max-height: 270px; overflow-y: auto; border: 1px solid rgba(74, 58, 99, 0.15); border-radius: 12px; background: var(--white); padding: 6px; display: flex; flex-direction: column; gap: 6px; }
+        .barcode-item-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--bg-yellow); border: 1px solid rgba(74, 58, 99, 0.1); flex-wrap: wrap; }
         .barcode-preview-wrapper { margin-top: 14px; display: flex; flex-direction: column; gap: 14px; align-items: center; overflow-x: auto; padding: 10px; background: #f5f3e8; border-radius: 12px; border: 1px dashed rgba(74, 58, 99, 0.28); }
+        .barcode-sheet { width: 210mm; min-height: 297mm; background: #ffffff; padding: 10mm 12mm; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(10, 1fr); gap: 3mm; box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+        .barcode-label-cell { border: 0.6px dashed rgba(74, 58, 99, 0.25); border-radius: 4px; padding: 3px 5px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; overflow: hidden; }
+        .barcode-label-title { font-size: 7.2pt; font-weight: 700; color: #2D2438; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+        .barcode-label-meta { font-size: 6.6pt; font-weight: 700; color: #4A3A63; display: flex; justify-content: space-between; width: 100%; gap: 4px; }
+        .barcode-label-svg { max-width: 100%; height: 28px; }
 
         #portfolioPrintContainer, #barcodePrintContainer { display: none; }
         @media print {
@@ -248,6 +256,8 @@
             #portfolioPrintContainer { display: block !important; width: 100%; }
             body.printing-labels #portfolioPrintContainer { display: none !important; }
             body.printing-labels #barcodePrintContainer { display: block !important; width: 100%; background: #ffffff !important; }
+            body.printing-labels .barcode-sheet { box-shadow: none; width: 100%; page-break-after: always; }
+            body.printing-labels .barcode-label-cell { border: 0.4px solid #ddd; }
             @page { size: A4; margin: 10mm 12mm; }
         }
     </style>
@@ -435,16 +445,37 @@
                             <div class="form-grid-2">
                                 <div class="form-group" style="margin-bottom: 0;">
                                     <label class="form-label">Tamanho da Folha:</label>
-                                    <select id="barcodeSheetSize" class="form-select"><option value="A4">A4</option><option value="letter">Carta</option></select>
+                                    <select id="barcodeSheetSize" class="form-select" onchange="atualizarResumoEtiquetas()">
+                                        <option value="A4">A4 (210 × 297 mm)</option>
+                                        <option value="letter">Carta (216 × 279 mm)</option>
+                                    </select>
                                 </div>
                                 <div class="form-group" style="margin-bottom: 0;">
-                                    <label class="form-label">Capacidade:</label>
-                                    <div id="barcodeCapacidadeBadge" style="padding: 10px 12px; background: var(--white); border-radius: 10px; font-size: 0.82rem; font-weight: 700; color: var(--primary-purple);">30 etiquetas / folha</div>
+                                    <label class="form-label">Resumo da Seleção:</label>
+                                    <div id="barcodeCapacidadeBadge" style="padding: 10px 12px; background: var(--white); border-radius: 10px; font-size: 0.82rem; font-weight: 700; color: var(--primary-purple);">0 etiquetas • 0 folhas (30/folha)</div>
                                 </div>
                             </div>
                         </div>
+
+                        <div class="barcode-options-row">
+                            <label><input type="checkbox" id="lblShowPrice" checked onchange="renderBarcodePreview()"> Preço</label>
+                            <label><input type="checkbox" id="lblShowCode" checked onchange="renderBarcodePreview()"> Código (#)</label>
+                            <label><input type="checkbox" id="lblShowStock" onchange="renderBarcodePreview()"> Saldo em estoque</label>
+                        </div>
+
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+                            <div class="search-box-wrapper" style="flex: 1; min-width: 190px; margin-bottom: 0;">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="inputBuscaEtiqueta" class="search-input" placeholder="Filtrar peças para etiqueta..." oninput="renderBarcodeProductsList()">
+                            </div>
+                            <button type="button" class="btn-mini-action" onclick="selecionarEtiquetasDisponiveis()"><i class="fa-solid fa-check-double"></i> Marcar em estoque</button>
+                            <button type="button" class="btn-mini-action" onclick="limparEtiquetasSelecionadas()"><i class="fa-solid fa-eraser"></i> Limpar</button>
+                        </div>
+
                         <div id="barcodeProductsList" class="barcode-products-list"></div>
+
                         <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
+                            <button type="button" class="btn-secondary-modern" onclick="renderBarcodePreview()" style="flex: 1; margin-top: 0;"><i class="fa-solid fa-eye"></i> Atualizar Prévia</button>
                             <button type="button" class="btn-primary btn-etiqueta-pdf" onclick="baixarPdfEtiquetasCodigoBarras()" style="flex: 1; margin-top: 0; background: #274e13;"><i class="fa-solid fa-file-pdf"></i> Baixar PDF</button>
                             <button type="button" class="btn-primary btn-etiqueta-imprimir" onclick="imprimirEtiquetasCodigoBarras()" style="flex: 1; margin-top: 0;"><i class="fa-solid fa-print"></i> Imprimir</button>
                         </div>
@@ -841,6 +872,7 @@
         let stockDeductionsObj = {};
         let presencialConfig = { ajustePresencialPct: 0, descontoPixDinheiroPct: 5 };
         let calcItemsRapido = [];
+        let barcodeQuantities = {};
         let currentOrderSubTab = sessionStorage.getItem('amorim_subtab') || 'aguardando_pagamento';
         let modoFiltroPresencial = 'mes';
         let filtroEstoqueAtual = 'todos';
@@ -944,6 +976,100 @@
             });
         }
 
+        // --- ETIQUETAS (CÓDIGO DE BARRAS) ---
+        window.setEtiquetaQtd = (id, qtd) => {
+            const n = Math.max(0, Math.min(90, parseInt(qtd, 10) || 0));
+            if (n === 0) delete barcodeQuantities[id];
+            else barcodeQuantities[id] = n;
+            atualizarResumoEtiquetas();
+        };
+        window.ajustarEtiquetaQtd = (id, delta) => {
+            const curr = barcodeQuantities[id] || 0;
+            window.setEtiquetaQtd(id, curr + delta);
+            renderBarcodeProductsList();
+        };
+        window.selecionarEtiquetasDisponiveis = () => {
+            barcodeQuantities = {};
+            allProducts.forEach(p => { const s = getStockNumber(p); if (s > 0) barcodeQuantities[p.id] = Math.min(s, 30); });
+            renderBarcodeProductsList();
+            atualizarResumoEtiquetas();
+        };
+        window.limparEtiquetasSelecionadas = () => {
+            barcodeQuantities = {};
+            renderBarcodeProductsList();
+            atualizarResumoEtiquetas();
+            const prev = document.getElementById('barcodePreviewContainer');
+            if (prev) { prev.style.display = 'none'; prev.innerHTML = ''; }
+        };
+        function atualizarResumoEtiquetas() {
+            const total = Object.values(barcodeQuantities).reduce((acc, v) => acc + (parseInt(v, 10) || 0), 0);
+            const folhas = total > 0 ? Math.ceil(total / 30) : 0;
+            const badge = document.getElementById('barcodeCapacidadeBadge');
+            if (badge) badge.textContent = `${total} etiqueta(s) • ${folhas} folha(s) (30/folha)`;
+        }
+        window.renderBarcodeProductsList = () => {
+            const el = document.getElementById('barcodeProductsList');
+            if (!el) return;
+            const busca = normalizarTexto(document.getElementById('inputBuscaEtiqueta')?.value || '');
+            const list = allProducts.filter(p => !busca || normalizarTexto(p.title).includes(busca) || normalizarTexto(p.code).includes(busca));
+            el.innerHTML = list.length ? list.map(p => {
+                const q = barcodeQuantities[p.id] || 0;
+                const stock = getStockNumber(p);
+                return `<div class="barcode-item-row"><div style="min-width:0;flex:1;"><b>${p.title}</b><div style="font-size:0.72rem;color:var(--accent-purple);">${p.code || 'S/C'} • ${p.price || ''} • Estoque: ${stock} un.</div></div><div class="stock-stepper"><button type="button" class="stock-step-btn" onclick="ajustarEtiquetaQtd('${p.id}',-1)">-</button><input type="number" class="stock-qty-input" min="0" max="90" value="${q}" onchange="setEtiquetaQtd('${p.id}',this.value);renderBarcodeProductsList();"><button type="button" class="stock-step-btn" onclick="ajustarEtiquetaQtd('${p.id}',1)">+</button></div></div>`;
+            }).join('') : '<div class="loading">Nenhuma peça encontrada.</div>';
+            atualizarResumoEtiquetas();
+        };
+
+        async function montarFolhasEtiquetasHtml() {
+            await window.loadScriptOnce('https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js');
+            const showPrice = document.getElementById('lblShowPrice')?.checked !== false;
+            const showCode = document.getElementById('lblShowCode')?.checked !== false;
+            const showStock = !!document.getElementById('lblShowStock')?.checked;
+
+            const labels = [];
+            allProducts.forEach(p => {
+                const q = barcodeQuantities[p.id] || 0;
+                for (let i = 0; i < q; i++) labels.push(p);
+            });
+            if (!labels.length) return '';
+
+            const sheets = [];
+            for (let i = 0; i < labels.length; i += 30) {
+                const slice = labels.slice(i, i + 30);
+                const cells = slice.map((p, idx) => {
+                    const rawCode = String(p.code || p.id || 'AMR').replace(/[^a-zA-Z0-9-]/g, '').slice(0, 14) || 'AMR';
+                    const svgId = `bc_${i + idx}_${Math.random().toString(36).slice(2, 6)}`;
+                    const metaParts = [];
+                    if (showCode) metaParts.push(`<span>${p.code || rawCode}</span>`);
+                    if (showPrice) metaParts.push(`<span>${p.price || ''}</span>`);
+                    if (showStock) metaParts.push(`<span>Est: ${getStockNumber(p)}</span>`);
+                    return `<div class="barcode-label-cell"><div class="barcode-label-title">${p.title || 'Peça'}</div><svg id="${svgId}" class="barcode-label-svg" data-code="${rawCode}"></svg><div class="barcode-label-meta">${metaParts.join('')}</div></div>`;
+                }).join('');
+                sheets.push(`<div class="barcode-sheet">${cells}</div>`);
+            }
+            return sheets.join('');
+        }
+
+        function renderizarSvgsBarcode(container) {
+            if (!container || typeof JsBarcode === 'undefined') return;
+            container.querySelectorAll('svg[data-code]').forEach(svg => {
+                try {
+                    JsBarcode(svg, svg.getAttribute('data-code'), { format: 'CODE128', width: 1.2, height: 22, displayValue: false, margin: 0 });
+                } catch (_) {}
+            });
+        }
+
+        window.renderBarcodePreview = async () => {
+            const prev = document.getElementById('barcodePreviewContainer');
+            if (!prev) return;
+            const html = await montarFolhasEtiquetasHtml();
+            if (!html) { prev.style.display = 'none'; prev.innerHTML = ''; return mostrarAvisoModal('Etiquetas', 'Selecione ao menos 1 etiqueta.'); }
+            prev.innerHTML = html;
+            prev.style.display = 'flex';
+            renderizarSvgsBarcode(prev);
+        };
+
+        // --- PAINEL FINANCEIRO & ESTOQUE ---
         window.atualizarPainelFinanceiro = function() {
             const { mes, ano, periodo } = obterPeriodoSelecionado();
             let receitaOnline = 0, receitaPresencial = 0, receitaExtra = 0, custoFixo = 0, custoVariavel = 0, unidadesVendidas = 0;
@@ -1137,6 +1263,7 @@
                 allProducts = Object.keys(d).map(k => ({ id: k, ...d[k] }));
                 renderKpisEstoqueCatalogo();
                 renderAdminProductsList();
+                renderBarcodeProductsList();
                 sincronizarBaixasEstoquePedidosPagos();
             });
             onValue(ref(db, 'amorim/presencial_config'), (s) => {
@@ -1180,6 +1307,7 @@
                 document.getElementById('pecasCadastradasContent')?.classList.add('open');
                 renderKpisEstoqueCatalogo();
                 renderAdminProductsList();
+                renderBarcodeProductsList();
             }
             if (tabName === 'encomendas') processarEAtualizarEncomendas();
             if (tabName === 'custos') renderizarLancamentos();
@@ -1323,8 +1451,27 @@
         window.converterArquivoParaBase64 = (inp, tipo) => { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = e => { if (tipo === 'logo') { document.getElementById('inputLogoUrl').value = e.target.result; document.getElementById('logoPreview').src = e.target.result; } else { document.getElementById('prodImage').value = e.target.result; document.getElementById('mainImgPreview').src = e.target.result; document.getElementById('mainImgContainer').style.display = 'flex'; } }; r.readAsDataURL(f); };
         window.converterArquivoParaBase64Modal = (inp) => { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = e => { document.getElementById('modalProdImage').value = e.target.result; document.getElementById('modalMainImgPreview').src = e.target.result; document.getElementById('modalMainImgContainer').style.display = 'flex'; }; r.readAsDataURL(f); };
         window.gerarPortfolioPDF = async () => { await window.loadScriptOnce('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'); window.print(); };
-        window.baixarPdfEtiquetasCodigoBarras = async () => { await window.loadScriptOnce('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'); window.print(); };
-        window.imprimirEtiquetasCodigoBarras = async () => { await window.loadScriptOnce('https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js'); document.body.classList.add('printing-labels'); window.print(); document.body.classList.remove('printing-labels'); };
+        window.baixarPdfEtiquetasCodigoBarras = async () => {
+            const html = await montarFolhasEtiquetasHtml();
+            if (!html) return mostrarAvisoModal('Etiquetas', 'Selecione ao menos 1 etiqueta.');
+            const printEl = document.getElementById('barcodePrintContainer');
+            printEl.innerHTML = html;
+            renderizarSvgsBarcode(printEl);
+            await window.loadScriptOnce('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js');
+            document.body.classList.add('printing-labels');
+            window.print();
+            document.body.classList.remove('printing-labels');
+        };
+        window.imprimirEtiquetasCodigoBarras = async () => {
+            const html = await montarFolhasEtiquetasHtml();
+            if (!html) return mostrarAvisoModal('Etiquetas', 'Selecione ao menos 1 etiqueta.');
+            const printEl = document.getElementById('barcodePrintContainer');
+            printEl.innerHTML = html;
+            renderizarSvgsBarcode(printEl);
+            document.body.classList.add('printing-labels');
+            window.print();
+            document.body.classList.remove('printing-labels');
+        };
         window.abrirLeitorCameraRapido = async () => { await window.loadScriptOnce('https://unpkg.com/html5-qrcode'); document.getElementById('cameraScannerRapidoWrapper').style.display = 'block'; };
         window.fecharLeitorCameraRapido = () => { document.getElementById('cameraScannerRapidoWrapper').style.display = 'none'; };
     </script>
