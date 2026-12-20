@@ -9,17 +9,14 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="AMOR.IM Admin">
     <title>AMOR.IM CERÂMICAS - Administração</title>
-    
+
     <link rel="icon" type="image/png" href="https://amorimceramicas-default-rtdb.firebaseio.com/amorim/logo.png">
     <link rel="apple-touch-icon" href="https://amorimceramicas-default-rtdb.firebaseio.com/amorim/logo.png">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 
     <style>
         :root {
@@ -28,8 +25,8 @@
             --accent-purple: #6B548E;
             --text-dark: #2D2438;
             --white: #FFFFFF;
-            --shadow: 0 8px 24px rgba(74, 58, 99, 0.08);
-            --modal-shadow: 0 20px 50px rgba(45, 36, 56, 0.22);
+            --shadow: 0 6px 18px rgba(74, 58, 99, 0.08);
+            --modal-shadow: 0 16px 36px rgba(45, 36, 56, 0.22);
             --radius: 16px;
             --modal-radius: 18px;
             --success-bg: #e2f0d9;
@@ -49,335 +46,81 @@
             justify-content: flex-start;
             align-items: stretch;
             overflow-x: clip;
-            background-image: 
-                linear-gradient(45deg, rgba(240, 235, 210, 0.3) 25%, transparent 25%), 
-                linear-gradient(-45deg, rgba(240, 235, 210, 0.3) 25%, transparent 25%), 
-                linear-gradient(45deg, transparent 75%, rgba(240, 235, 210, 0.3) 75%), 
+            background-image:
+                linear-gradient(45deg, rgba(240, 235, 210, 0.3) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(240, 235, 210, 0.3) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(240, 235, 210, 0.3) 75%),
                 linear-gradient(-45deg, transparent 75%, rgba(240, 235, 210, 0.3) 75%);
             background-size: 40px 40px;
             background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
         }
 
-        .admin-wrapper {
-            width: 100%;
-            max-width: 100%;
-            min-height: 100vh;
-            background: var(--bg-yellow);
-            display: flex;
-            flex-direction: column;
-            overflow-x: clip;
-        }
-
-        body.device-desktop .admin-wrapper {
-            width: 100%;
-            max-width: 100%;
-            margin: 0;
-            border: none;
-        }
-
-        body.device-desktop #adminPanel {
-            padding: 20px 32px;
-        }
-
+        .admin-wrapper { width: 100%; max-width: 100%; min-height: 100vh; background: var(--bg-yellow); display: flex; flex-direction: column; overflow-x: clip; }
+        body.device-desktop #adminPanel { padding: 20px 32px; }
         body.device-mobile .btn-etiqueta-imprimir { display: none !important; }
         body.device-desktop .btn-etiqueta-pdf { display: none !important; }
 
         @media (min-width: 1100px) {
-            body.device-desktop #ordersListContainer {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 16px;
-            }
+            body.device-desktop #ordersListContainer { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
             body.device-desktop #ordersListContainer .loading { grid-column: 1 / -1; }
         }
 
-        #loginScreen {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            min-height: 100vh;
-            padding: 15vh 24px 24px 24px;
-            text-align: center;
-            background: var(--bg-yellow);
-        }
-
-        .login-content-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            max-width: 380px;
-            width: 100%;
-            gap: 16px;
-        }
-
-        .login-logo {
-            max-width: 140px;
-            height: auto;
-            border-radius: 12px;
-            object-fit: contain;
-            background: transparent;
-            box-shadow: none;
-            margin-bottom: 4px;
-        }
-
+        #loginScreen { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-height: 100vh; padding: 15vh 24px 24px 24px; text-align: center; background: var(--bg-yellow); }
+        .login-content-box { display: flex; flex-direction: column; align-items: center; justify-content: center; max-width: 380px; width: 100%; gap: 16px; }
+        .login-logo { max-width: 140px; height: auto; border-radius: 12px; object-fit: contain; margin-bottom: 4px; }
         .login-title { font-family: 'Playfair Display', serif; font-size: 1.55rem; color: var(--primary-purple); font-weight: 700; white-space: nowrap; }
         .login-sub { font-size: 0.95rem; color: var(--accent-purple); font-weight: 500; margin-top: -8px; }
+        .remember-password-row { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; font-weight: 600; color: var(--primary-purple); cursor: pointer; user-select: none; }
+        .remember-password-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary-purple); cursor: pointer; }
 
-        .remember-password-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--primary-purple);
-            cursor: pointer;
-            user-select: none;
-            padding: 2px 2px;
-        }
-
-        .remember-password-row input[type="checkbox"] {
-            width: 16px;
-            height: 16px;
-            accent-color: var(--primary-purple);
-            cursor: pointer;
-            border-radius: 4px;
-        }
-
-        .btn-quick-presencial {
-            background: var(--white);
-            color: var(--primary-purple);
-            border: 1.5px solid rgba(74, 58, 99, 0.28);
-            padding: 10px 14px;
-            border-radius: 8px;
-            font-size: 0.84rem;
-            font-weight: 700;
-            cursor: pointer;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            margin-top: 6px;
-            box-shadow: var(--shadow);
-            transition: all 0.2s;
-        }
+        .btn-quick-presencial { background: var(--white); color: var(--primary-purple); border: 1.5px solid rgba(74, 58, 99, 0.28); padding: 10px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 6px; box-shadow: var(--shadow); }
         .btn-quick-presencial:hover { background: var(--accent-purple); color: var(--white); border-color: var(--accent-purple); }
 
-        .calc-box {
-            background: var(--bg-yellow);
-            border: 1px solid rgba(74, 58, 99, 0.16);
-            border-radius: 12px;
-            padding: 10px 12px;
-            margin-top: 8px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
+        .calc-box { background: var(--bg-yellow); border: 1px solid rgba(74, 58, 99, 0.16); border-radius: 12px; padding: 10px 12px; margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
         .calc-search-wrapper { position: relative; width: 100%; }
-        .calc-suggestions-list {
-            display: none;
-            flex-direction: column;
-            background: var(--white);
-            border: 1.5px solid var(--accent-purple);
-            border-radius: 10px;
-            margin-top: 6px;
-            max-height: 210px;
-            overflow-y: auto;
-            box-shadow: var(--shadow);
-        }
+        .calc-suggestions-list { display: none; flex-direction: column; background: var(--white); border: 1.5px solid var(--accent-purple); border-radius: 10px; margin-top: 6px; max-height: 210px; overflow-y: auto; box-shadow: var(--shadow); }
         .calc-suggestions-list.active { display: flex; }
-        .calc-suggestion-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 8px 10px;
-            border-bottom: 1px solid rgba(74, 58, 99, 0.08);
-            cursor: pointer;
-            background: var(--white);
-            text-align: left;
-            transition: background 0.15s;
-        }
-        .calc-suggestion-item:last-child { border-bottom: none; }
+        .calc-suggestion-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-bottom: 1px solid rgba(74, 58, 99, 0.08); cursor: pointer; background: var(--white); text-align: left; }
         .calc-suggestion-item:hover { background: #f8f6ea; }
         .calc-items-list { display: flex; flex-direction: column; gap: 6px; max-height: 190px; overflow-y: auto; }
-        .calc-item-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--white);
-            border: 1px solid rgba(74, 58, 99, 0.12);
-            border-radius: 8px;
-            padding: 8px 10px;
-            font-size: 0.78rem;
-            gap: 6px;
-        }
-        .calc-summary-panel {
-            background: var(--white);
-            border: 1px solid rgba(74, 58, 99, 0.14);
-            border-radius: 10px;
-            padding: 9px 11px;
-            font-size: 0.78rem;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
+        .calc-item-row { display: flex; justify-content: space-between; align-items: center; background: var(--white); border: 1px solid rgba(74, 58, 99, 0.12); border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; gap: 6px; }
+        .calc-summary-panel { background: var(--white); border: 1px solid rgba(74, 58, 99, 0.14); border-radius: 10px; padding: 9px 11px; font-size: 0.78rem; display: flex; flex-direction: column; gap: 4px; }
         .calc-summary-line { display: flex; justify-content: space-between; align-items: center; color: var(--text-dark); }
-        .calc-summary-total {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--primary-purple);
-            border-top: 1px dashed rgba(74, 58, 99, 0.2);
-            padding-top: 5px;
-            margin-top: 2px;
-        }
-        .pix-cash-toggle-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            background: #f5f2e2;
-            border: 1px solid rgba(74, 58, 99, 0.16);
-            border-radius: 8px;
-            padding: 8px 10px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--primary-purple);
-            cursor: pointer;
-        }
+        .calc-summary-total { display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; font-weight: 700; color: var(--primary-purple); border-top: 1px dashed rgba(74, 58, 99, 0.2); padding-top: 5px; margin-top: 2px; }
+        .pix-cash-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #f5f2e2; border: 1px solid rgba(74, 58, 99, 0.16); border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; font-weight: 700; color: var(--primary-purple); cursor: pointer; }
         .pix-cash-toggle-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary-purple); cursor: pointer; }
 
-        .clay-calc-subbox {
-            background: #f8f6ea;
-            border: 1px solid rgba(74, 58, 99, 0.16);
-            border-left: 4px solid var(--accent-purple);
-            border-radius: 12px;
-            padding: 12px 14px;
-            margin-bottom: 12px;
-        }
+        .clay-calc-subbox { background: #f8f6ea; border: 1px solid rgba(74, 58, 99, 0.16); border-left: 4px solid var(--accent-purple); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
         .clay-calc-header { font-size: 0.84rem; font-weight: 700; color: var(--primary-purple); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
 
         #adminPanel { display: none; padding: 16px; flex-grow: 1; width: 100%; max-width: 100%; background: var(--bg-yellow); }
-
-        .admin-sticky-header {
-            position: sticky;
-            top: 0;
-            z-index: 200;
-            background: var(--bg-yellow);
-            margin: -16px -16px 16px -16px;
-            padding: 14px 16px 0 16px;
-            box-shadow: 0 4px 14px rgba(74, 58, 99, 0.06);
-        }
-
+        .admin-sticky-header { position: sticky; top: 0; z-index: 200; background: var(--bg-yellow); margin: -16px -16px 16px -16px; padding: 14px 16px 0 16px; box-shadow: 0 4px 14px rgba(74, 58, 99, 0.06); }
         body.device-desktop .admin-sticky-header { margin: -20px -32px 20px -32px; padding: 16px 32px 0 32px; }
 
-        .admin-header {
-            text-align: center;
-            margin-bottom: 10px;
-            border-bottom: 1px solid rgba(74, 58, 99, 0.1);
-            padding-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-        }
-        .header-logo { width: 55px; height: 55px; object-fit: contain; background: transparent; }
+        .admin-header { text-align: center; margin-bottom: 10px; border-bottom: 1px solid rgba(74, 58, 99, 0.1); padding-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 14px; }
+        .header-logo { width: 55px; height: 55px; object-fit: contain; }
         .header-text-box { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
         .admin-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--primary-purple); white-space: nowrap; }
         .admin-subtitle { font-size: 0.8rem; color: var(--accent-purple); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
 
-        .admin-nav-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid rgba(74, 58, 99, 0.1);
-            margin-bottom: 0;
-            padding-bottom: 8px;
-            gap: 8px;
-            flex-wrap: nowrap;
-        }
-
+        .admin-nav-bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid rgba(74, 58, 99, 0.1); padding-bottom: 8px; gap: 8px; flex-wrap: nowrap; }
         .admin-tabs { display: flex; gap: 6px; overflow-x: auto; flex-shrink: 1; width: 100%; }
-
-        .tab-btn {
-            background: transparent;
-            border: none;
-            padding: 8px 12px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--accent-purple);
-            cursor: pointer;
-            border-radius: 8px;
-            transition: all 0.2s;
-            white-space: nowrap;
-        }
+        .tab-btn { background: transparent; border: none; padding: 8px 12px; font-size: 0.82rem; font-weight: 700; color: var(--accent-purple); cursor: pointer; border-radius: 8px; white-space: nowrap; }
         .tab-btn.active { background: var(--primary-purple); color: var(--white); }
         .tab-content { display: none; width: 100%; }
         .tab-content.active { display: block; }
 
-        .period-bar {
-            background: var(--white);
-            border: 1px solid rgba(74, 58, 99, 0.14);
-            border-radius: var(--radius);
-            padding: 12px 14px;
-            margin-bottom: 14px;
-            box-shadow: var(--shadow);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
+        .period-bar { background: var(--white); border: 1px solid rgba(74, 58, 99, 0.14); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 14px; box-shadow: var(--shadow); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
         .period-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .period-select {
-            padding: 8px 12px;
-            border-radius: 8px;
-            border: 1px solid rgba(74, 58, 99, 0.25);
-            background: var(--bg-yellow);
-            color: var(--primary-purple);
-            font-weight: 700;
-            font-size: 0.82rem;
-            cursor: pointer;
-            outline: none;
-        }
-        .btn-mini-action {
-            padding: 7px 10px;
-            border-radius: 8px;
-            border: 1px solid rgba(74, 58, 99, 0.25);
-            background: var(--bg-yellow);
-            color: var(--primary-purple);
-            font-size: 0.75rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
+        .period-select { padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.25); background: var(--bg-yellow); color: var(--primary-purple); font-weight: 700; font-size: 0.82rem; cursor: pointer; outline: none; }
+        .btn-mini-action { padding: 7px 10px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.25); background: var(--bg-yellow); color: var(--primary-purple); font-size: 0.75rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
         .btn-mini-action.active { background: var(--primary-purple); color: var(--white); border-color: var(--primary-purple); }
 
         .field-helper { font-size: 0.72rem; color: var(--accent-purple); line-height: 1.35; }
-
         .kpi-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
         @media (min-width: 600px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (min-width: 820px) {
-            .kpi-grid-4 { grid-template-columns: repeat(4, 1fr); }
-            .kpi-grid-3 { grid-template-columns: repeat(3, 1fr); }
-        }
-        .kpi-card {
-            background: var(--white);
-            border-radius: var(--radius);
-            padding: 14px;
-            border: 1px solid rgba(74, 58, 99, 0.12);
-            box-shadow: var(--shadow);
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
+        @media (min-width: 820px) { .kpi-grid-4 { grid-template-columns: repeat(4, 1fr); } .kpi-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+        .kpi-card { background: var(--white); border-radius: var(--radius); padding: 14px; border: 1px solid rgba(74, 58, 99, 0.12); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 4px; }
         .kpi-label { font-size: 0.75rem; font-weight: 700; color: var(--accent-purple); text-transform: uppercase; letter-spacing: 0.4px; }
         .kpi-value { font-size: 1.25rem; font-weight: 700; color: var(--primary-purple); }
         .kpi-sub { font-size: 0.74rem; color: var(--text-dark); opacity: 0.82; }
@@ -385,17 +128,14 @@
         .progress-fill { height: 100%; background: var(--primary-purple); border-radius: 99px; transition: width 0.35s ease; }
         .form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
         @media (min-width: 600px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
-        .entry-list { display: flex; flex-direction: column; gap: 8px; max-height: 380px; overflow-y: auto; margin-top: 10px; }
-        .entry-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--bg-yellow);
-            padding: 10px 12px;
-            border-radius: 10px;
-            font-size: 0.83rem;
-            border: 1px solid rgba(74, 58, 99, 0.1);
-            gap: 10px;
+
+        /* Performance em listas longas (Android / TV Box) */
+        .entry-list, .admin-list { display: flex; flex-direction: column; gap: 8px; max-height: 380px; overflow-y: auto; margin-top: 10px; width: 100%; contain: layout style; }
+        .entry-row, .admin-row {
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--bg-yellow); padding: 10px 12px; border-radius: 10px;
+            font-size: 0.83rem; border: 1px solid rgba(74, 58, 99, 0.1); gap: 10px; width: 100%;
+            content-visibility: auto; contain-intrinsic-size: 64px;
         }
         .entry-main { display: flex; flex-direction: column; gap: 2px; flex-grow: 1; }
         .entry-title { font-weight: 700; color: var(--primary-purple); }
@@ -411,294 +151,88 @@
         .stock-badge.low { background: #fff2cc; color: #7f6000; }
         .stock-badge.zero { background: var(--danger-bg); color: var(--danger-text); }
         .stock-stepper { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
-        .stock-step-btn {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
-            border: 1px solid rgba(74, 58, 99, 0.25);
-            background: var(--white);
-            color: var(--primary-purple);
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
+        .stock-step-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.25); background: var(--white); color: var(--primary-purple); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
         .stock-step-btn:hover { background: var(--primary-purple); color: var(--white); }
-        .stock-qty-input {
-            width: 58px;
-            text-align: center;
-            padding: 5px 4px;
-            border-radius: 8px;
-            border: 1px solid rgba(74, 58, 99, 0.25);
-            background: var(--white);
-            color: var(--primary-purple);
-            font-weight: 700;
-            font-size: 0.84rem;
-        }
+        .stock-qty-input { width: 58px; text-align: center; padding: 5px 4px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.25); background: var(--white); color: var(--primary-purple); font-weight: 700; font-size: 0.84rem; }
 
         .order-sub-tabs { display: flex; gap: 6px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; }
-        .order-sub-btn {
-            background: var(--white);
-            border: 1px solid rgba(74, 58, 99, 0.2);
-            padding: 6px 12px;
-            border-radius: 10px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: var(--primary-purple);
-            cursor: pointer;
-            white-space: nowrap;
-        }
+        .order-sub-btn { background: var(--white); border: 1px solid rgba(74, 58, 99, 0.2); padding: 6px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; color: var(--primary-purple); cursor: pointer; white-space: nowrap; }
         .order-sub-btn.active { background: var(--accent-purple); color: var(--white); border-color: var(--accent-purple); }
 
         #ordersListContainer { display: flex; flex-direction: column; gap: 16px; width: 100%; }
-        .order-card {
-            background: var(--white);
-            border-radius: var(--radius);
-            border: 1px solid rgba(74, 58, 99, 0.15);
-            box-shadow: var(--shadow);
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            width: 100%;
-            overflow: hidden;
-        }
-        .order-header-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid rgba(74, 58, 99, 0.08);
-            padding-bottom: 10px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--accent-purple);
-            gap: 8px;
-        }
+        .order-card { background: var(--white); border-radius: var(--radius); border: 1px solid rgba(74, 58, 99, 0.15); box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 12px; width: 100%; overflow: hidden; }
+        .order-header-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(74, 58, 99, 0.08); padding-bottom: 10px; font-size: 0.82rem; font-weight: 600; color: var(--accent-purple); gap: 8px; }
 
-        .section-box {
-            background: var(--white);
-            border-radius: var(--radius);
-            padding: 16px;
-            margin-bottom: 16px;
-            border: 1px solid rgba(74, 58, 99, 0.1);
-            width: 100%;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-        }
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(0.95rem, 3.6vw, 1.05rem);
-            color: var(--primary-purple);
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-align: left;
-        }
+        .section-box { background: var(--white); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; border: 1px solid rgba(74, 58, 99, 0.1); width: 100%; overflow: hidden; box-shadow: var(--shadow); }
+        .section-title { font-family: 'Playfair Display', serif; font-size: clamp(0.95rem, 3.6vw, 1.05rem); color: var(--primary-purple); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; text-align: left; }
 
-        .section-accordion-btn {
-            width: 100%;
-            background: var(--white);
-            border: 1.5px solid rgba(74, 58, 99, 0.2);
-            border-radius: var(--radius);
-            padding: 13px 16px;
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(0.93rem, 3.5vw, 1.03rem);
-            font-weight: 700;
-            color: var(--primary-purple);
-            text-align: left;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            cursor: pointer;
-            margin-bottom: 12px;
-            box-shadow: var(--shadow);
-            transition: all 0.2s ease;
-        }
-        .section-accordion-btn > span {
-            display: inline-flex;
-            align-items: center;
-            text-align: left;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            min-width: 0;
-            flex: 1;
-        }
-        .section-accordion-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.35s ease;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+        .section-accordion-btn { width: 100%; background: var(--white); border: 1.5px solid rgba(74, 58, 99, 0.2); border-radius: var(--radius); padding: 13px 16px; font-family: 'Playfair Display', serif; font-size: clamp(0.93rem, 3.5vw, 1.03rem); font-weight: 700; color: var(--primary-purple); text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; margin-bottom: 12px; box-shadow: var(--shadow); }
+        .section-accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; display: flex; flex-direction: column; gap: 12px; }
         .section-accordion-content.open { max-height: 4500px; margin-bottom: 16px; }
 
-        .maintenance-bar {
-            background: var(--white);
-            border: 1px solid rgba(74, 58, 99, 0.1);
-            border-radius: var(--radius);
-            padding: 12px 16px;
-            margin-bottom: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            box-shadow: var(--shadow);
-        }
+        .maintenance-bar { background: var(--white); border: 1px solid rgba(74, 58, 99, 0.1); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow); }
         .maintenance-info { display: flex; flex-direction: column; gap: 2px; }
         .maintenance-label { font-size: 0.9rem; font-weight: 700; color: var(--primary-purple); }
         .maintenance-desc { font-size: 0.72rem; color: var(--accent-purple); }
 
         .switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
         .switch input { opacity: 0; width: 0; height: 0; }
-        .slider {
-            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
-            background-color: #d4d0be; transition: .3s; border-radius: 26px;
-        }
-        .slider:before {
-            position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px;
-            background-color: white; transition: .3s; border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-        }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #d4d0be; transition: .25s; border-radius: 26px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .25s; border-radius: 50%; }
         input:checked + .slider { background-color: var(--primary-purple); }
         input:checked + .slider:before { transform: translateX(22px); }
 
         .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; width: 100%; }
         .form-label { font-size: 0.8rem; font-weight: 600; color: var(--primary-purple); }
-        .form-input, .form-select, .form-textarea {
-            padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.2);
-            background: var(--white); font-size: 0.88rem; outline: none; color: var(--text-dark);
-            width: 100%; max-width: 100%;
-        }
+        .form-input, .form-select, .form-textarea { padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.2); background: var(--white); font-size: 0.88rem; outline: none; color: var(--text-dark); width: 100%; }
         .form-input[readonly] { background: #f5f2e2; font-weight: 700; color: var(--primary-purple); }
         .form-textarea { resize: vertical; min-height: 80px; }
 
         .search-box-wrapper { position: relative; margin-bottom: 12px; width: 100%; }
-        .search-box-wrapper i.fa-magnifying-glass {
-            position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-            color: var(--accent-purple); font-size: 0.85rem;
-        }
-        .search-input {
-            padding: 10px 12px 10px 35px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.2);
-            background: var(--bg-yellow); font-size: 0.85rem; outline: none; color: var(--text-dark); width: 100%;
-        }
+        .search-box-wrapper i.fa-magnifying-glass { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--accent-purple); font-size: 0.85rem; }
+        .search-input { padding: 10px 12px 10px 35px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.2); background: var(--bg-yellow); font-size: 0.85rem; outline: none; color: var(--text-dark); width: 100%; }
 
-        .select-modern-trigger {
-            padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.2);
-            background: var(--white); font-size: 0.85rem; color: var(--text-dark);
-            width: 100%; display: flex; justify-content: space-between; align-items: center; cursor: pointer;
-            gap: 8px;
-        }
-        .period-select-modern-trigger {
-            padding: 7px 11px;
-            border: 1.5px solid rgba(74, 58, 99, 0.25);
-            border-radius: 8px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--primary-purple);
-            background: var(--white);
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            user-select: none;
-        }
+        .period-select-modern-trigger { padding: 7px 11px; border: 1.5px solid rgba(74, 58, 99, 0.25); border-radius: 8px; font-size: 0.82rem; font-weight: 700; color: var(--primary-purple); background: var(--white); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; user-select: none; }
+        .catalogo-picker-list { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-height: 52vh; }
+        .catalogo-picker-item { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(74, 58, 99, 0.16); background: var(--bg-yellow); color: var(--primary-purple); font-weight: 700; text-align: left; cursor: pointer; }
 
-        .catalogo-picker-list { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-height: 52vh; padding-right: 2px; }
-
-        .btn-primary {
-            background: var(--primary-purple); color: white; border: none; padding: 12px 18px;
-            border-radius: 10px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
-            width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px;
-            margin-top: 8px; -webkit-appearance: none; transition: all 0.2s;
-        }
+        .btn-primary { background: var(--primary-purple); color: white; border: none; padding: 12px 18px; border-radius: 10px; font-size: 0.88rem; font-weight: 600; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 8px; }
         .modal-action-row { display: flex; gap: 8px; margin-top: 12px; }
-        .btn-modal-thin, .btn-modal-cancel {
-            padding: 9px 14px; font-size: 0.82rem; border-radius: 10px; font-weight: 700;
-            cursor: pointer; border: 1px solid rgba(74, 58, 99, 0.14); background: var(--bg-yellow);
-            color: var(--primary-purple); width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px;
-        }
-        .btn-secondary-modern {
-            background: var(--accent-purple); color: white; border: none; padding: 12px 16px;
-            border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
-            box-shadow: var(--shadow);
-        }
+        .btn-modal-thin, .btn-modal-cancel { padding: 9px 14px; font-size: 0.82rem; border-radius: 10px; font-weight: 700; cursor: pointer; border: 1px solid rgba(74, 58, 99, 0.14); background: var(--bg-yellow); color: var(--primary-purple); width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .btn-secondary-modern { background: var(--accent-purple); color: white; border: none; padding: 12px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; box-shadow: var(--shadow); }
 
-        .portfolio-top-bar {
-            background: var(--white); border: 1px solid rgba(74, 58, 99, 0.15); border-radius: var(--radius);
-            padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between;
-            box-shadow: var(--shadow); gap: 12px;
-        }
-        .portfolio-top-info { display: flex; flex-direction: column; gap: 2px; }
+        .portfolio-top-bar { background: var(--white); border: 1px solid rgba(74, 58, 99, 0.15); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow); gap: 12px; }
         .portfolio-top-title { font-size: 0.9rem; font-weight: 700; color: var(--primary-purple); font-family: 'Playfair Display', serif; }
         .portfolio-top-desc { font-size: 0.73rem; color: var(--accent-purple); }
-        .btn-portfolio-elegant {
-            background: transparent; color: var(--primary-purple); border: 1.5px solid rgba(74, 58, 99, 0.3);
-            padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
-            display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0;
-        }
+        .btn-portfolio-elegant { background: transparent; color: var(--primary-purple); border: 1.5px solid rgba(74, 58, 99, 0.3); padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 
-        .admin-list { display: flex; flex-direction: column; gap: 8px; max-height: 350px; overflow-y: auto; margin-top: 10px; width: 100%; }
-        .admin-row {
-            display: flex; justify-content: space-between; align-items: center;
-            background: var(--bg-yellow); padding: 8px 12px; border-radius: 8px;
-            font-size: 0.82rem; border: 1px solid rgba(74, 58, 99, 0.08); gap: 8px; width: 100%;
-        }
         .admin-row-info { display: flex; align-items: center; gap: 10px; overflow: hidden; flex-grow: 1; }
-        .admin-thumb-container {
-            width: 40px; height: 40px; border-radius: 6px; display: flex; align-items: center; justify-content: center;
-            flex-shrink: 0; overflow: hidden; background-color: #FEFEF0;
-        }
+        .admin-thumb-container { width: 40px; height: 40px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; background-color: #FEFEF0; }
         .admin-thumb { width: 100%; height: 100%; object-fit: contain; }
-        .main-thumb-container {
-            width: 50px; height: 50px; border-radius: 6px; display: flex; align-items: center; justify-content: center;
-            overflow: hidden; margin-top: 4px; background-color: #FEFEF0;
-        }
+        .main-thumb-container { width: 50px; height: 50px; border-radius: 6px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-top: 4px; background-color: #FEFEF0; }
         .admin-actions { display: flex; gap: 6px; flex-shrink: 0; }
         .action-btn { background: transparent; border: none; cursor: pointer; font-size: 0.9rem; padding: 4px; }
         .edit-btn { color: var(--primary-purple); }
         .delete-btn { color: #d9534f; }
 
-        .camera-scanner-card {
-            display: none;
-            margin-top: 12px;
-            border: 1.5px solid var(--accent-purple);
-            border-radius: 12px;
-            padding: 12px;
-            background: var(--white);
-            text-align: center;
-            box-shadow: var(--shadow);
-            max-width: 340px;
-            margin-left: auto;
-            margin-right: auto;
-        }
+        .camera-scanner-card { display: none; margin-top: 12px; border: 1.5px solid var(--accent-purple); border-radius: 12px; padding: 12px; background: var(--white); text-align: center; max-width: 340px; margin-left: auto; margin-right: auto; }
         .camera-scanner-header { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--primary-purple); font-weight: 700; margin-bottom: 8px; }
         .camera-preview-box { position: relative; width: 100%; max-width: 290px; margin: 0 auto; border-radius: 10px; overflow: hidden; border: 1px solid rgba(74, 58, 99, 0.2); background: #14101a; min-height: 180px; display: flex; align-items: center; justify-content: center; }
         .camera-video-el { width: 100%; max-height: 220px; object-fit: cover; display: block; }
         .camera-status-msg { font-size: 0.74rem; color: var(--accent-purple); margin-top: 8px; line-height: 1.35; }
 
-        .custom-modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(45, 36, 56, 0.52); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
-            z-index: 1100; display: none; align-items: center; justify-content: center; padding: 16px;
-        }
-        .custom-modal-card, .modern-report-modal, .edit-product-modal-card {
-            background: var(--white); width: 100%; border-radius: var(--modal-radius); box-shadow: var(--modal-shadow);
-            border: 1.5px solid rgba(74, 58, 99, 0.16); border-top: 4px solid var(--primary-purple); overflow: hidden;
-        }
+        /* Sem backdrop-filter blur para aliviar GPU no Android/TV Box */
+        .custom-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(45, 36, 56, 0.62); z-index: 1100; display: none; align-items: center; justify-content: center; padding: 16px; }
+        .custom-modal-card, .modern-report-modal, .edit-product-modal-card { background: var(--white); width: 100%; border-radius: var(--modal-radius); box-shadow: var(--modal-shadow); border: 1.5px solid rgba(74, 58, 99, 0.16); border-top: 4px solid var(--primary-purple); overflow: hidden; }
         .custom-modal-card { max-width: 440px; max-height: 92vh; overflow-y: auto; padding: 22px; text-align: center; display: flex; flex-direction: column; gap: 12px; }
         .modern-report-modal { max-width: 650px; max-height: 88vh; padding: 22px; display: flex; flex-direction: column; text-align: left; }
         .edit-product-modal-card { max-width: 520px; max-height: 90vh; padding: 22px; display: flex; flex-direction: column; text-align: left; }
         .modal-header-modern { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(74, 58, 99, 0.12); padding-bottom: 12px; margin-bottom: 10px; gap: 10px; }
         .modal-close-modern { background: var(--bg-yellow); border: 1px solid rgba(74, 58, 99, 0.18); width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; color: var(--primary-purple); cursor: pointer; flex-shrink: 0; }
-        .modern-report-body { overflow-y: auto; max-height: calc(88vh - 90px); padding-right: 4px; display: flex; flex-direction: column; gap: 14px; }
         .custom-modal-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--primary-purple); font-weight: 700; display: flex; align-items: center; gap: 8px; }
         .custom-modal-msg { font-size: 0.88rem; color: var(--text-dark); line-height: 1.48; }
         .edit-product-modal-body { overflow-y: auto; max-height: calc(90vh - 80px); padding-right: 4px; display: flex; flex-direction: column; gap: 12px; }
-        .logo-preview { width: 50px; height: 50px; object-fit: contain; background: transparent; }
+        .logo-preview { width: 50px; height: 50px; object-fit: contain; }
         .loading { text-align: center; padding: 20px; color: var(--accent-purple); font-size: 0.88rem; }
         .file-upload-input { font-size: 0.8rem; padding: 6px; background: white; border: 1px dashed var(--accent-purple); border-radius: 8px; cursor: pointer; width: 100%; }
         .install-footer { margin-top: auto; padding-top: 24px; padding-bottom: 14px; text-align: center; }
@@ -722,7 +256,6 @@
 <body>
 
     <div class="admin-wrapper">
-        
         <div id="loginScreen">
             <div class="login-content-box">
                 <img id="loginLogoImg" src="" class="login-logo" alt="Logo" style="display: none;">
@@ -768,19 +301,19 @@
             <div id="tab-site" class="tab-content active">
                 <button class="section-accordion-btn" onclick="toggleSection('logoSectionContent', this)">
                     <span><i class="fa-solid fa-image" style="margin-right: 8px;"></i> Logotipo do Catálogo</span>
-                    <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s;"></i>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem;"></i>
                 </button>
                 <div id="logoSectionContent" class="section-accordion-content">
                     <div class="section-box" style="margin-bottom: 0;">
                         <h2 class="section-title"><i class="fa-solid fa-image"></i> Logotipo do Catálogo</h2>
                         <div class="form-group">
-                            <label class="form-label">Selecionar Imagem da Logo (Dispositivo):</label>
+                            <label class="form-label">Selecionar Imagem da Logo:</label>
                             <input type="file" id="inputLogoFile" class="file-upload-input" accept="image/*" onchange="converterArquivoParaBase64(this, 'logo')">
                             <input type="hidden" id="inputLogoUrl">
                         </div>
                         <div style="display: flex; align-items: center; gap: 10px; margin-top: 6px;">
                             <img id="logoPreview" src="" class="logo-preview" alt="Logo">
-                            <span style="font-size: 0.8rem; color: var(--accent-purple);">Prévia atual (transparente)</span>
+                            <span style="font-size: 0.8rem; color: var(--accent-purple);">Prévia atual</span>
                         </div>
                         <button class="btn-primary" onclick="salvarLogo()" style="margin-top: 10px;"><i class="fa-solid fa-floppy-disk"></i> Atualizar Logo</button>
                     </div>
@@ -789,7 +322,7 @@
                 <div class="maintenance-bar">
                     <div class="maintenance-info">
                         <span class="maintenance-label"><i class="fa-solid fa-store-slash" style="color: var(--primary-purple); margin-right: 6px;"></i> Modo Manutenção / Pausa</span>
-                        <span class="maintenance-desc">Pausa o catálogo mantendo a sacola visível para consultas</span>
+                        <span class="maintenance-desc">Pausa o catálogo mantendo a sacola visível</span>
                     </div>
                     <label class="switch">
                         <input type="checkbox" id="inputMaintenanceMode" onchange="toggleMaintenanceMode()">
@@ -799,16 +332,15 @@
 
                 <button class="section-accordion-btn" onclick="toggleSection('formatacaoContent', this)">
                     <span><i class="fa-solid fa-paintbrush" style="margin-right: 8px;"></i> Formatação</span>
-                    <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s;"></i>
+                    <i class="fa-solid fa-chevron-down"></i>
                 </button>
                 <div id="formatacaoContent" class="section-accordion-content">
                     <div class="section-box" style="margin-bottom: 0;">
-                        <h2 class="section-title"><i class="fa-solid fa-palette"></i> Fundo das Fotos (Cards e Detalhes)</h2>
+                        <h2 class="section-title"><i class="fa-solid fa-palette"></i> Fundo das Fotos</h2>
                         <div class="form-group">
-                            <label class="form-label">Cor de Fundo das Fotos:</label>
                             <div style="display: flex; gap: 10px; align-items: center;">
                                 <input type="color" id="adminPhotoBgColor" value="#E2A679" style="width: 50px; height: 38px; border: none; border-radius: 8px; cursor: pointer; background: transparent;">
-                                <button type="button" class="btn-primary" onclick="setTransparentPhotoBg()" style="background: var(--accent-purple); padding: 8px 12px; font-size: 0.8rem; margin-top: 0; width: auto;"><i class="fa-solid fa-ghost"></i> Deixar Transparente</button>
+                                <button type="button" class="btn-primary" onclick="setTransparentPhotoBg()" style="background: var(--accent-purple); padding: 8px 12px; font-size: 0.8rem; margin-top: 0; width: auto;"><i class="fa-solid fa-ghost"></i> Transparente</button>
                             </div>
                         </div>
                         <button class="btn-primary" onclick="salvarCorFundoFotos()"><i class="fa-solid fa-floppy-disk"></i> Atualizar Cor de Fundo</button>
@@ -817,86 +349,51 @@
 
                 <button class="section-accordion-btn" onclick="toggleSection('contatosContent', this)">
                     <span><i class="fa-solid fa-address-book" style="margin-right: 8px;"></i> Contatos</span>
-                    <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s;"></i>
+                    <i class="fa-solid fa-chevron-down"></i>
                 </button>
                 <div id="contatosContent" class="section-accordion-content">
                     <div class="section-box" style="margin-bottom: 0;">
                         <h2 class="section-title"><i class="fa-brands fa-whatsapp"></i> WhatsApp de Atendimento</h2>
                         <div class="form-group">
-                            <label class="form-label">Número de Celular da Marca:</label>
                             <input type="text" id="inputBrandPhone" class="form-input" placeholder="Ex: (21) 99477-8733">
                         </div>
-                        <button class="btn-primary" onclick="salvarTelefoneMarca()"><i class="fa-solid fa-floppy-disk"></i> Atualizar Número da Marca</button>
+                        <button class="btn-primary" onclick="salvarTelefoneMarca()"><i class="fa-solid fa-floppy-disk"></i> Atualizar Número</button>
                     </div>
                 </div>
             </div>
 
             <div id="tab-catalogo" class="tab-content">
                 <div class="portfolio-top-bar">
-                    <div class="portfolio-top-info">
-                        <span class="portfolio-top-title"><i class="fa-solid fa-file-pdf" style="color: var(--primary-purple); margin-right: 6px;"></i> Portfólio Corporativo</span>
-                        <span class="portfolio-top-desc">Gere o catálogo autoral em PDF pronto para envio</span>
+                    <div>
+                        <div class="portfolio-top-title"><i class="fa-solid fa-file-pdf" style="color: var(--primary-purple); margin-right: 6px;"></i> Portfólio Corporativo</div>
+                        <div class="portfolio-top-desc">Gere o catálogo autoral em PDF</div>
                     </div>
-                    <button class="btn-portfolio-elegant" onclick="gerarPortfolioPDF()">
-                        <i class="fa-solid fa-download"></i> Gerar PDF
-                    </button>
+                    <button class="btn-portfolio-elegant" onclick="gerarPortfolioPDF()"><i class="fa-solid fa-download"></i> Gerar PDF</button>
                 </div>
 
                 <button class="section-accordion-btn" onclick="toggleSection('cadastrarPecaContent', this)">
                     <span><i class="fa-solid fa-plus-circle" style="margin-right: 8px;"></i> Cadastrar Peça</span>
-                    <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s;"></i>
+                    <i class="fa-solid fa-chevron-down"></i>
                 </button>
                 <div id="cadastrarPecaContent" class="section-accordion-content">
                     <div class="section-box" style="margin-bottom: 0;">
-                        <h2 class="section-title"><i class="fa-solid fa-plus-circle"></i> Cadastrar Peça</h2>
                         <form id="productForm" onsubmit="salvarProduto(event)">
-                            <div class="form-group">
-                                <label class="form-label">Título da Peça:</label>
-                                <input type="text" id="prodTitle" class="form-input" required placeholder="Ex: Xícara Afetiva">
+                            <div class="form-group"><label class="form-label">Título da Peça:</label><input type="text" id="prodTitle" class="form-input" required></div>
+                            <div class="form-grid-2">
+                                <div class="form-group"><label class="form-label">Preço:</label><input type="text" id="prodPrice" class="form-input" required placeholder="R$ 0,00" oninput="mascaraMoeda(this)"></div>
+                                <div class="form-group"><label class="form-label">Estoque Inicial (un.):</label><input type="number" id="prodStock" class="form-input" min="0" step="1" value="0"></div>
                             </div>
                             <div class="form-grid-2">
-                                <div class="form-group">
-                                    <label class="form-label">Preço:</label>
-                                    <input type="text" id="prodPrice" class="form-input" required placeholder="R$ 0,00" oninput="mascaraMoeda(this)">
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Estoque Inicial (un.):</label>
-                                    <input type="number" id="prodStock" class="form-input" min="0" step="1" value="0" placeholder="0">
-                                </div>
+                                <div class="form-group"><label class="form-label">Categoria / Grupo:</label><input type="text" id="prodCategorySelect" class="form-input" required placeholder="Ex: Canecas"></div>
+                                <div class="form-group"><label class="form-label">Subgrupo:</label><input type="text" id="prodSubgroupSelect" class="form-input" placeholder="Opcional"></div>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Categoria / Grupo:</label>
-                                <div class="select-modern-trigger" onclick="abrirSeletorGrupo()">
-                                    <span id="prodCategoryDisplay">Selecione um grupo...</span>
-                                    <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; color: var(--accent-purple);"></i>
-                                </div>
-                                <input type="hidden" id="prodCategorySelect" required>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label">Subgrupo:</label>
-                                <div class="select-modern-trigger" onclick="abrirSeletorSubgrupo()">
-                                    <span id="prodSubgroupDisplay">Nenhum</span>
-                                    <i class="fa-solid fa-chevron-down" style="font-size: 0.75rem; color: var(--accent-purple);"></i>
-                                </div>
-                                <input type="hidden" id="prodSubgroupSelect">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label">Imagem Principal (Dispositivo):</label>
+                                <label class="form-label">Imagem Principal:</label>
                                 <input type="file" id="prodImageFile" class="file-upload-input" accept="image/*" onchange="converterArquivoParaBase64(this, 'mainImage')">
                                 <input type="hidden" id="prodImage">
-                                <div id="mainImgContainer" class="main-thumb-container" style="display: none;">
-                                    <img id="mainImgPreview" src="" class="admin-thumb">
-                                </div>
+                                <div id="mainImgContainer" class="main-thumb-container" style="display: none;"><img id="mainImgPreview" src="" class="admin-thumb"></div>
                             </div>
-                            <div class="form-group">
-                                <label class="form-label">Imagens Extras (Galeria):</label>
-                                <div id="extraImagesContainer"></div>
-                                <button type="button" class="btn-primary" onclick="adicionarCampoExtraImg()" style="background: var(--accent-purple); padding: 8px; font-size: 0.8rem; margin-top: 4px;"><i class="fa-solid fa-plus"></i> Adicionar Foto Extra</button>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label">Detalhes e Medidas (Descrição):</label>
-                                <textarea id="prodDesc" class="form-textarea" placeholder="Descreva as medidas, capacidade ou detalhes da peça..."></textarea>
-                            </div>
+                            <div class="form-group"><label class="form-label">Detalhes e Medidas:</label><textarea id="prodDesc" class="form-textarea"></textarea></div>
                             <button type="submit" class="btn-primary"><i class="fa-solid fa-check"></i> Salvar Peça</button>
                         </form>
                     </div>
@@ -904,47 +401,40 @@
 
                 <button class="section-accordion-btn" onclick="toggleSection('pecasCadastradasContent', this)">
                     <span><i class="fa-solid fa-boxes-stacked" style="margin-right: 8px;"></i> Peças Cadastradas</span>
-                    <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s;"></i>
+                    <i class="fa-solid fa-chevron-down"></i>
                 </button>
                 <div id="pecasCadastradasContent" class="section-accordion-content">
                     <div class="section-box" style="margin-bottom: 0;">
-                        <h2 class="section-title"><i class="fa-solid fa-boxes-stacked"></i> Peças Cadastradas</h2>
                         <div class="search-box-wrapper">
                             <i class="fa-solid fa-magnifying-glass"></i>
                             <input type="text" id="inputBuscaPeca" class="search-input" placeholder="Buscar por nome ou código..." oninput="renderAdminProductsList()">
                         </div>
-                        <div class="admin-list" id="adminProductsList">
-                            <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> A carregar peças...</div>
-                        </div>
+                        <div class="admin-list" id="adminProductsList"><div class="loading">A carregar peças...</div></div>
                     </div>
                 </div>
 
                 <button class="section-accordion-btn" onclick="toggleSection('etiquetasBarcodeContent', this)">
                     <span><i class="fa-solid fa-barcode" style="margin-right: 8px;"></i> Etiquetas (Código de Barras)</span>
-                    <i class="fa-solid fa-chevron-down" style="font-size: 0.85rem; transition: transform 0.3s;"></i>
+                    <i class="fa-solid fa-chevron-down"></i>
                 </button>
                 <div id="etiquetasBarcodeContent" class="section-accordion-content">
                     <div class="section-box" style="margin-bottom: 0;">
-                        <h2 class="section-title"><i class="fa-solid fa-barcode"></i> Gerador de Etiquetas com Código de Barras</h2>
                         <div class="barcode-config-box">
-                            <div class="form-grid-2" style="margin-bottom: 8px;">
-                                <div class="form-group" style="margin-bottom: 4px;">
+                            <div class="form-grid-2">
+                                <div class="form-group" style="margin-bottom: 0;">
                                     <label class="form-label">Tamanho da Folha:</label>
-                                    <select id="barcodeSheetSize" class="form-select">
-                                        <option value="A4">A4 (210 × 297 mm)</option>
-                                        <option value="letter">Carta (215,9 × 279,4 mm)</option>
-                                    </select>
+                                    <select id="barcodeSheetSize" class="form-select"><option value="A4">A4</option><option value="letter">Carta</option></select>
                                 </div>
-                                <div class="form-group" style="margin-bottom: 4px;">
-                                    <label class="form-label">Capacidade da Folha:</label>
-                                    <div id="barcodeCapacidadeBadge" style="padding: 10px 12px; background: var(--white); border: 1.5px solid rgba(74, 58, 99, 0.2); border-radius: 10px; font-size: 0.82rem; font-weight: 700; color: var(--primary-purple);">30 etiquetas / folha</div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label class="form-label">Capacidade:</label>
+                                    <div id="barcodeCapacidadeBadge" style="padding: 10px 12px; background: var(--white); border-radius: 10px; font-size: 0.82rem; font-weight: 700; color: var(--primary-purple);">30 etiquetas / folha</div>
                                 </div>
                             </div>
                         </div>
                         <div id="barcodeProductsList" class="barcode-products-list"></div>
                         <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
-                            <button type="button" class="btn-primary btn-etiqueta-pdf" onclick="baixarPdfEtiquetasCodigoBarras()" style="flex: 1; min-width: 150px; margin-top: 0; background: #274e13;"><i class="fa-solid fa-file-pdf"></i> Baixar PDF</button>
-                            <button type="button" class="btn-primary btn-etiqueta-imprimir" onclick="imprimirEtiquetasCodigoBarras()" style="flex: 1; min-width: 150px; margin-top: 0;"><i class="fa-solid fa-print"></i> Imprimir</button>
+                            <button type="button" class="btn-primary btn-etiqueta-pdf" onclick="baixarPdfEtiquetasCodigoBarras()" style="flex: 1; margin-top: 0; background: #274e13;"><i class="fa-solid fa-file-pdf"></i> Baixar PDF</button>
+                            <button type="button" class="btn-primary btn-etiqueta-imprimir" onclick="imprimirEtiquetasCodigoBarras()" style="flex: 1; margin-top: 0;"><i class="fa-solid fa-print"></i> Imprimir</button>
                         </div>
                         <div id="barcodePreviewContainer" class="barcode-preview-wrapper" style="display: none;"></div>
                     </div>
@@ -953,81 +443,54 @@
 
             <div id="tab-estoque" class="tab-content">
                 <h2 style="font-size: 1.15rem; color: var(--primary-purple); margin-bottom: 12px;"><i class="fa-solid fa-warehouse"></i> Controle de Estoque</h2>
-
                 <div class="kpi-grid kpi-grid-3">
-                    <div class="kpi-card">
-                        <span class="kpi-label">Unidades em Estoque</span>
-                        <span id="kpiEstoqueTotalUnidades" class="kpi-value">0 un.</span>
-                        <span class="kpi-sub">Soma de todas as peças</span>
-                    </div>
-                    <div class="kpi-card">
-                        <span class="kpi-label">Peças Disponíveis</span>
-                        <span id="kpiEstoqueItensDisponiveis" class="kpi-value">0</span>
-                        <span class="kpi-sub">Com saldo maior que zero</span>
-                    </div>
-                    <div class="kpi-card">
-                        <span class="kpi-label">Zeradas / Críticas</span>
-                        <span id="kpiEstoqueCriticos" class="kpi-value" style="color: var(--danger-text);">0</span>
-                        <span class="kpi-sub">Saldo 0 ou até 2 un.</span>
-                    </div>
+                    <div class="kpi-card"><span class="kpi-label">Unidades em Estoque</span><span id="kpiEstoqueTotalUnidades" class="kpi-value">0 un.</span><span class="kpi-sub">Soma de todas as peças</span></div>
+                    <div class="kpi-card"><span class="kpi-label">Peças Disponíveis</span><span id="kpiEstoqueItensDisponiveis" class="kpi-value">0</span><span class="kpi-sub">Com saldo maior que zero</span></div>
+                    <div class="kpi-card"><span class="kpi-label">Zeradas / Críticas</span><span id="kpiEstoqueCriticos" class="kpi-value" style="color: var(--danger-text);">0</span><span class="kpi-sub">Saldo 0 ou até 2 un.</span></div>
                 </div>
-
                 <div class="section-box">
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
                         <h2 class="section-title" style="margin-bottom: 0;"><i class="fa-solid fa-boxes-packing"></i> Saldo por Peça</h2>
-                        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                        <div style="display: flex; gap: 6px;">
                             <button type="button" id="btnFiltroEstoqueTodos" class="btn-mini-action active" onclick="setFiltroEstoque('todos')">Todas</button>
                             <button type="button" id="btnFiltroEstoqueAlerta" class="btn-mini-action" onclick="setFiltroEstoque('alerta')">Baixo / Zerado</button>
                             <button type="button" id="btnFiltroEstoqueOk" class="btn-mini-action" onclick="setFiltroEstoque('ok')">Em estoque</button>
                         </div>
                     </div>
-                    <p class="field-helper" style="margin-bottom: 10px;">
-                        Vendas presenciais e pedidos online confirmados descontam automaticamente deste saldo (sem duplicar ao recarregar).
-                    </p>
-                    <div class="search-box-wrapper">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" id="inputBuscaEstoque" class="search-input" placeholder="Buscar peça por nome, grupo ou código..." oninput="renderEstoqueList()">
-                    </div>
-                    <div id="estoqueListContainer" class="admin-list" style="max-height: 560px;">
-                        <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> A carregar estoque...</div>
-                    </div>
+                    <p class="field-helper" style="margin-bottom: 10px;">Vendas presenciais e pedidos online confirmados descontam automaticamente deste saldo.</p>
+                    <div class="search-box-wrapper"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="inputBuscaEstoque" class="search-input" placeholder="Buscar peça..." oninput="renderEstoqueList()"></div>
+                    <div id="estoqueListContainer" class="admin-list" style="max-height: 560px;"><div class="loading">A carregar estoque...</div></div>
                 </div>
             </div>
 
             <div id="tab-encomendas" class="tab-content">
                 <h2 style="font-size: 1.15rem; color: var(--primary-purple); margin-bottom: 10px;"><i class="fa-solid fa-truck-fast"></i> Acompanhamento</h2>
-                <div class="search-box-wrapper" style="margin-bottom: 12px;">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="inputBuscaEncomendaGlobal" class="search-input" placeholder="Digite o ID do pedido (ex: AB1234)..." oninput="processarEAtualizarEncomendas()">
-                </div>
+                <div class="search-box-wrapper"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="inputBuscaEncomendaGlobal" class="search-input" placeholder="Digite o ID do pedido..." oninput="processarEAtualizarEncomendas()"></div>
                 <div class="order-sub-tabs">
                     <button class="order-sub-btn active" onclick="switchOrderTab('aguardando_pagamento', true)">Aguardando Pagamento</button>
                     <button class="order-sub-btn" onclick="switchOrderTab('aguardando', true)">Preparando Pedido</button>
                     <button class="order-sub-btn" onclick="switchOrderTab('transito', true)">Em Trânsito</button>
                     <button class="order-sub-btn" onclick="switchOrderTab('saiu', true)">Saiu para Entrega</button>
-                    <button class="order-sub-btn" onclick="switchOrderTab('concluidos', true)">Histórico Concluídos</button>
-                    <button class="order-sub-btn" onclick="switchOrderTab('problematico', true)">Problemáticos</button>
+                    <button class="order-sub-btn" onclick="switchOrderTab('concluidos', true)">Concluídos</button>
                 </div>
-                <div id="ordersListContainer">
-                    <div class="loading"><i class="fa-solid fa-spinner fa-spin"></i> A carregar encomendas...</div>
-                </div>
+                <div id="ordersListContainer"><div class="loading">A carregar encomendas...</div></div>
             </div>
 
             <div id="tab-vendas" class="tab-content">
                 <h2 style="font-size: 1.15rem; color: var(--primary-purple); margin-bottom: 12px;"><i class="fa-solid fa-chart-line"></i> Gestão de Vendas & Receitas</h2>
                 <div class="period-bar">
                     <div>
-                        <div style="font-size: 0.72rem; font-weight: 700; color: var(--accent-purple); text-transform: uppercase;">Balanço Mensal (Virada Automática no Dia 1º)</div>
+                        <div style="font-size: 0.72rem; font-weight: 700; color: var(--accent-purple); text-transform: uppercase;">Balanço Mensal</div>
                         <div id="vendasPeriodoLabel" style="font-size: 0.92rem; font-weight: 700; color: var(--primary-purple);">Carregando...</div>
                     </div>
                     <div class="period-controls">
-                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectMesVendas', 'Selecionar Mês', 'fa-calendar-days')"><span id="selectMesVendasDisplay">Dezembro</span><i class="fa-solid fa-chevron-down"></i></button>
+                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectMesVendas', 'Selecionar Mês')"><span id="selectMesVendasDisplay">Dezembro</span><i class="fa-solid fa-chevron-down"></i></button>
                         <select id="selectMesVendas" class="period-select" style="display: none;" onchange="sincronizarPeriodoGlobal('vendas')">
                             <option value="01">Janeiro</option><option value="02">Fevereiro</option><option value="03">Março</option><option value="04">Abril</option>
                             <option value="05">Maio</option><option value="06">Junho</option><option value="07">Julho</option><option value="08">Agosto</option>
                             <option value="09">Setembro</option><option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option>
                         </select>
-                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectAnoVendas', 'Selecionar Ano', 'fa-calendar')"><span id="selectAnoVendasDisplay">2026</span><i class="fa-solid fa-chevron-down"></i></button>
+                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectAnoVendas', 'Selecionar Ano')"><span id="selectAnoVendasDisplay">2026</span><i class="fa-solid fa-chevron-down"></i></button>
                         <select id="selectAnoVendas" class="period-select" style="display: none;" onchange="sincronizarPeriodoGlobal('vendas')">
                             <option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option>
                         </select>
@@ -1035,72 +498,45 @@
                     </div>
                 </div>
 
-                <div class="section-box" style="background: linear-gradient(135deg, var(--primary-purple), var(--accent-purple)); color: var(--white); margin-bottom: 16px;">
+                <div class="section-box" style="background: linear-gradient(135deg, var(--primary-purple), var(--accent-purple)); color: var(--white);">
                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
                         <h2 class="section-title" style="color: var(--white); margin-bottom: 0;"><i class="fa-solid fa-chart-pie"></i> Resumo Mensal Consolidado</h2>
-                        <button type="button" onclick="switchTab('resumo', true)" style="background: rgba(255,255,255,0.18); color: var(--white); border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; padding: 6px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer;"><i class="fa-solid fa-scale-balanced"></i> Ver Resumo & Equilíbrio</button>
+                        <button type="button" onclick="switchTab('resumo', true)" style="background: rgba(255,255,255,0.18); color: var(--white); border: 1px solid rgba(255,255,255,0.35); border-radius: 8px; padding: 6px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer;">Ver Resumo & Equilíbrio</button>
                     </div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px;">
-                        <div style="background: rgba(255,255,255,0.12); padding: 10px; border-radius: 10px;">
-                            <div style="font-size: 0.78rem; opacity: 0.9;">Receita Total do Mês</div>
-                            <div id="resumoFatTotal" style="font-size: 1.25rem; font-weight: 700; margin-top: 2px;">R$ 0,00</div>
-                        </div>
-                        <div style="background: rgba(255,255,255,0.12); padding: 10px; border-radius: 10px;">
-                            <div style="font-size: 0.78rem; opacity: 0.9;">Peças Vendidas no Mês</div>
-                            <div id="resumoPecasTotal" style="font-size: 1.25rem; font-weight: 700; margin-top: 2px;">0 un.</div>
-                        </div>
+                        <div style="background: rgba(255,255,255,0.12); padding: 10px; border-radius: 10px;"><div style="font-size: 0.78rem;">Receita Total</div><div id="resumoFatTotal" style="font-size: 1.25rem; font-weight: 700;">R$ 0,00</div></div>
+                        <div style="background: rgba(255,255,255,0.12); padding: 10px; border-radius: 10px;"><div style="font-size: 0.78rem;">Peças Vendidas</div><div id="resumoPecasTotal" style="font-size: 1.25rem; font-weight: 700;">0 un.</div></div>
                     </div>
-                    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 0.78rem; opacity: 0.95; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 8px;">
+                    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 0.78rem; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 8px;">
                         <span id="resumoFatOnline">Online: R$ 0,00 (0 un.)</span>
                         <span id="resumoFatPresencial">Presencial: R$ 0,00 (0 un.)</span>
                         <span id="resumoFatFinanceiro">Receitas Extras: R$ 0,00</span>
                     </div>
                 </div>
 
-                <button class="section-accordion-btn" onclick="toggleSection('vendaPresencialSectionContent', this)">
-                    <span><i class="fa-solid fa-store" style="margin-right: 8px;"></i> Venda Presencial</span>
-                    <i class="fa-solid fa-chevron-down"></i>
-                </button>
+                <button class="section-accordion-btn" onclick="toggleSection('vendaPresencialSectionContent', this)"><span><i class="fa-solid fa-store" style="margin-right: 8px;"></i> Venda Presencial</span><i class="fa-solid fa-chevron-down"></i></button>
                 <div id="vendaPresencialSectionContent" class="section-accordion-content">
                     <div class="section-box" style="margin-bottom: 0;">
                         <button type="button" class="btn-secondary-modern" onclick="abrirModalRegrasPresenciais()" style="margin-bottom: 14px;"><i class="fa-solid fa-sliders"></i> Regras de Preço e Desconto Presencial</button>
-                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
-                            <h3 class="section-title" style="margin-bottom: 0; font-size: 0.98rem;"><i class="fa-solid fa-list-check"></i> Vendas Presenciais Lançadas</h3>
-                            <div style="display: flex; gap: 6px;">
-                                <button type="button" id="btnFiltroPresencialMes" class="btn-mini-action active" onclick="setModoFiltroPresencial('mes')">Mês Selecionado</button>
-                                <button type="button" id="btnFiltroPresencialTodos" class="btn-mini-action" onclick="setModoFiltroPresencial('todos')">Todas (Histórico)</button>
-                            </div>
+                        <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+                            <button type="button" id="btnFiltroPresencialMes" class="btn-mini-action active" onclick="setModoFiltroPresencial('mes')">Mês Selecionado</button>
+                            <button type="button" id="btnFiltroPresencialTodos" class="btn-mini-action" onclick="setModoFiltroPresencial('todos')">Todas</button>
                         </div>
                         <div id="listaVendasPresenciais" class="entry-list"></div>
                     </div>
                 </div>
 
-                <button class="section-accordion-btn" onclick="toggleSection('outrasEntradasSectionContent', this)">
-                    <span><i class="fa-solid fa-hand-holding-dollar" style="margin-right: 8px;"></i> Outras Entradas (Receitas Extras)</span>
-                    <i class="fa-solid fa-chevron-down"></i>
-                </button>
+                <button class="section-accordion-btn" onclick="toggleSection('outrasEntradasSectionContent', this)"><span><i class="fa-solid fa-hand-holding-dollar" style="margin-right: 8px;"></i> Outras Entradas</span><i class="fa-solid fa-chevron-down"></i></button>
                 <div id="outrasEntradasSectionContent" class="section-accordion-content">
                     <div class="section-box" style="margin-bottom: 0;">
                         <form id="receitaExtraForm" onsubmit="salvarReceitaExtra(event)">
                             <div class="form-grid-2">
-                                <div class="form-group">
-                                    <label class="form-label">Categoria:</label>
-                                    <select id="recCategoria" class="form-select"></select>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Valor (R$):</label>
-                                    <input type="text" id="recValor" class="form-input" required placeholder="R$ 0,00" oninput="mascaraMoeda(this)">
-                                </div>
+                                <div class="form-group"><label class="form-label">Categoria:</label><select id="recCategoria" class="form-select"></select></div>
+                                <div class="form-group"><label class="form-label">Valor:</label><input type="text" id="recValor" class="form-input" required oninput="mascaraMoeda(this)"></div>
                             </div>
                             <div class="form-grid-2">
-                                <div class="form-group">
-                                    <label class="form-label">Descrição:</label>
-                                    <input type="text" id="recDescricao" class="form-input" required placeholder="Ex: Workshop de cerâmica">
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Data:</label>
-                                    <input type="date" id="recData" class="form-input" required>
-                                </div>
+                                <div class="form-group"><label class="form-label">Descrição:</label><input type="text" id="recDescricao" class="form-input" required></div>
+                                <div class="form-group"><label class="form-label">Data:</label><input type="date" id="recData" class="form-input" required></div>
                             </div>
                             <button type="submit" class="btn-primary"><i class="fa-solid fa-check"></i> Salvar Entrada</button>
                         </form>
@@ -1113,17 +549,17 @@
                 <h2 style="font-size: 1.15rem; color: var(--primary-purple); margin-bottom: 12px;"><i class="fa-solid fa-receipt"></i> Gestão de Custos & Precificação</h2>
                 <div class="period-bar">
                     <div>
-                        <div style="font-size: 0.72rem; font-weight: 700; color: var(--accent-purple); text-transform: uppercase;">Período dos Lançamentos de Custos</div>
+                        <div style="font-size: 0.72rem; font-weight: 700; color: var(--accent-purple); text-transform: uppercase;">Período</div>
                         <div id="custosPeriodoLabel" style="font-size: 0.95rem; font-weight: 700; color: var(--primary-purple);">Carregando...</div>
                     </div>
                     <div class="period-controls">
-                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectMesCustos', 'Selecionar Mês', 'fa-calendar-days')"><span id="selectMesCustosDisplay">Dezembro</span><i class="fa-solid fa-chevron-down"></i></button>
+                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectMesCustos', 'Selecionar Mês')"><span id="selectMesCustosDisplay">Dezembro</span><i class="fa-solid fa-chevron-down"></i></button>
                         <select id="selectMesCustos" class="period-select" style="display: none;" onchange="sincronizarPeriodoGlobal('custos')">
                             <option value="01">Janeiro</option><option value="02">Fevereiro</option><option value="03">Março</option><option value="04">Abril</option>
                             <option value="05">Maio</option><option value="06">Junho</option><option value="07">Julho</option><option value="08">Agosto</option>
                             <option value="09">Setembro</option><option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option>
                         </select>
-                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectAnoCustos', 'Selecionar Ano', 'fa-calendar')"><span id="selectAnoCustosDisplay">2026</span><i class="fa-solid fa-chevron-down"></i></button>
+                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectAnoCustos', 'Selecionar Ano')"><span id="selectAnoCustosDisplay">2026</span><i class="fa-solid fa-chevron-down"></i></button>
                         <select id="selectAnoCustos" class="period-select" style="display: none;" onchange="sincronizarPeriodoGlobal('custos')">
                             <option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option>
                         </select>
@@ -1131,98 +567,65 @@
                     </div>
                 </div>
 
-                <button class="section-accordion-btn" onclick="toggleSection('novoCustoSectionContent', this)">
-                    <span><i class="fa-solid fa-plus-circle" style="margin-right: 8px;"></i> Novo Lançamento de Custo</span>
-                    <i class="fa-solid fa-chevron-down"></i>
-                </button>
+                <button class="section-accordion-btn" onclick="toggleSection('novoCustoSectionContent', this)"><span><i class="fa-solid fa-plus-circle" style="margin-right: 8px;"></i> Novo Lançamento de Custo</span><i class="fa-solid fa-chevron-down"></i></button>
                 <div id="novoCustoSectionContent" class="section-accordion-content">
                     <div class="section-box" style="margin-bottom: 0;">
                         <form id="lancamentoForm" onsubmit="salvarLancamento(event)">
-                            <input type="hidden" id="lancTipo" value="custo">
                             <div class="form-grid-2">
-                                <div class="form-group">
-                                    <label class="form-label">Categoria do Custo:</label>
-                                    <select id="lancCategoria" class="form-select"></select>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Classificação para Ponto de Equilíbrio:</label>
-                                    <select id="lancClassificacaoPE" class="form-select">
-                                        <option value="variavel">Variável (depende da produção/venda)</option>
-                                        <option value="fixo">Fixo (aluguel, luz, internet, assinatura)</option>
-                                    </select>
-                                </div>
+                                <div class="form-group"><label class="form-label">Categoria:</label><select id="lancCategoria" class="form-select"></select></div>
+                                <div class="form-group"><label class="form-label">Classificação PE:</label><select id="lancClassificacaoPE" class="form-select"><option value="variavel">Variável</option><option value="fixo">Fixo</option></select></div>
                             </div>
                             <div class="form-grid-2">
-                                <div class="form-group">
-                                    <label class="form-label">Descrição:</label>
-                                    <input type="text" id="lancDescricao" class="form-input" required placeholder="Ex: 10kg argila grês">
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">Valor (R$):</label>
-                                    <input type="text" id="lancValor" class="form-input" required placeholder="R$ 0,00" oninput="mascaraMoeda(this)">
-                                </div>
+                                <div class="form-group"><label class="form-label">Descrição:</label><input type="text" id="lancDescricao" class="form-input" required></div>
+                                <div class="form-group"><label class="form-label">Valor:</label><input type="text" id="lancValor" class="form-input" required oninput="mascaraMoeda(this)"></div>
                             </div>
-                            <div class="form-group">
-                                <label class="form-label">Data:</label>
-                                <input type="date" id="lancData" class="form-input" required>
-                            </div>
+                            <div class="form-group"><label class="form-label">Data:</label><input type="date" id="lancData" class="form-input" required></div>
                             <button type="submit" class="btn-primary"><i class="fa-solid fa-check"></i> Salvar Custo</button>
                         </form>
                     </div>
                 </div>
 
-                <button class="section-accordion-btn" onclick="toggleSection('listaCustosSectionContent', this)">
-                    <span><i class="fa-solid fa-list" style="margin-right: 8px;"></i> Custos Lançados no Período</span>
-                    <i class="fa-solid fa-chevron-down"></i>
-                </button>
+                <button class="section-accordion-btn" onclick="toggleSection('listaCustosSectionContent', this)"><span><i class="fa-solid fa-list" style="margin-right: 8px;"></i> Custos Lançados</span><i class="fa-solid fa-chevron-down"></i></button>
                 <div id="listaCustosSectionContent" class="section-accordion-content">
-                    <div class="section-box" style="margin-bottom: 0;">
-                        <div id="listaLancamentos" class="entry-list"></div>
-                    </div>
+                    <div class="section-box" style="margin-bottom: 0;"><div id="listaLancamentos" class="entry-list"></div></div>
                 </div>
 
-                <button class="section-accordion-btn" onclick="toggleSection('precificarPecaSectionContent', this)">
-                    <span><i class="fa-solid fa-mug-hot" style="margin-right: 8px;"></i> Valor da Peça (Precificação)</span>
-                    <i class="fa-solid fa-chevron-down"></i>
-                </button>
+                <button class="section-accordion-btn" onclick="toggleSection('precificarPecaSectionContent', this)"><span><i class="fa-solid fa-mug-hot" style="margin-right: 8px;"></i> Valor da Peça (Precificação)</span><i class="fa-solid fa-chevron-down"></i></button>
                 <div id="precificarPecaSectionContent" class="section-accordion-content">
                     <div class="section-box" style="margin-bottom: 14px;">
                         <form id="custoPecaForm" onsubmit="salvarFichaPeca(event)">
                             <div class="form-grid-2">
-                                <div class="form-group"><label class="form-label">Nome da Peça:</label><input type="text" id="pecaNome" class="form-input" required placeholder="Ex: Caneca Orgânica 300ml"></div>
-                                <div class="form-group"><label class="form-label">Margem (%):</label><input type="number" id="pecaMargem" class="form-input" value="50" min="0" max="500" oninput="calcularSimulacaoPeca()"></div>
+                                <div class="form-group"><label class="form-label">Nome:</label><input type="text" id="pecaNome" class="form-input" required></div>
+                                <div class="form-group"><label class="form-label">Margem (%):</label><input type="number" id="pecaMargem" class="form-input" value="50" oninput="calcularSimulacaoPeca()"></div>
                             </div>
                             <div class="clay-calc-subbox">
-                                <div class="clay-calc-header"><i class="fa-solid fa-scale-unbalanced"></i> Cálculo Automático de Argila (Pacote 10kg)</div>
+                                <div class="clay-calc-header"><i class="fa-solid fa-scale-unbalanced"></i> Argila (10kg)</div>
                                 <div class="form-grid-2">
-                                    <div class="form-group"><label class="form-label">Peso (g):</label><input type="number" id="pecaPesoGramas" class="form-input" min="0" step="1" oninput="calcularSimulacaoPeca()"></div>
-                                    <div class="form-group"><label class="form-label">Valor 10kg (R$):</label><input type="text" id="pecaValor10kg" class="form-input" oninput="mascaraMoeda(this); calcularSimulacaoPeca()"></div>
+                                    <div class="form-group"><label class="form-label">Peso (g):</label><input type="number" id="pecaPesoGramas" class="form-input" oninput="calcularSimulacaoPeca()"></div>
+                                    <div class="form-group"><label class="form-label">Valor 10kg:</label><input type="text" id="pecaValor10kg" class="form-input" oninput="mascaraMoeda(this); calcularSimulacaoPeca()"></div>
                                 </div>
                                 <input type="text" id="pecaArgila" class="form-input" value="R$ 0,00" readonly>
                             </div>
                             <div class="clay-calc-subbox">
-                                <div class="clay-calc-header"><i class="fa-solid fa-clock"></i> Cálculo Automático de Mão de Obra</div>
+                                <div class="clay-calc-header"><i class="fa-solid fa-clock"></i> Mão de Obra</div>
                                 <div class="form-grid-2">
-                                    <div class="form-group"><label class="form-label">Tempo (horas):</label><input type="number" id="pecaTempoHoras" class="form-input" min="0" step="0.05" oninput="calcularSimulacaoPeca()"></div>
-                                    <div class="form-group"><label class="form-label">Valor/Hora (R$):</label><input type="text" id="pecaValorHora" class="form-input" oninput="mascaraMoeda(this); calcularSimulacaoPeca()"></div>
+                                    <div class="form-group"><label class="form-label">Horas:</label><input type="number" id="pecaTempoHoras" class="form-input" step="0.05" oninput="calcularSimulacaoPeca()"></div>
+                                    <div class="form-group"><label class="form-label">Valor/Hora:</label><input type="text" id="pecaValorHora" class="form-input" oninput="mascaraMoeda(this); calcularSimulacaoPeca()"></div>
                                 </div>
                                 <input type="text" id="pecaMaoDeObra" class="form-input" value="R$ 0,00" readonly>
                             </div>
                             <div class="form-grid-2">
-                                <div class="form-group"><label class="form-label">Queimas (R$):</label><input type="text" id="pecaQueima" class="form-input" oninput="mascaraMoeda(this); calcularSimulacaoPeca()"></div>
-                                <div class="form-group"><label class="form-label">Insumos / Embalagem (R$):</label><input type="text" id="pecaInsumos" class="form-input" oninput="mascaraMoeda(this); calcularSimulacaoPeca()"></div>
+                                <div class="form-group"><label class="form-label">Queimas:</label><input type="text" id="pecaQueima" class="form-input" oninput="mascaraMoeda(this); calcularSimulacaoPeca()"></div>
+                                <div class="form-group"><label class="form-label">Insumos:</label><input type="text" id="pecaInsumos" class="form-input" oninput="mascaraMoeda(this); calcularSimulacaoPeca()"></div>
                             </div>
                             <div id="simuladorBox" style="background: var(--bg-yellow); padding: 12px; border-radius: 10px; margin-bottom: 10px; font-size: 0.84rem;">
-                                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;"><span>Custo Unitário Total:</span><strong id="simCustoTotal">R$ 0,00</strong></div>
-                                <div style="display: flex; justify-content: space-between;"><span>Preço Sugerido:</span><strong id="simPrecoSugerido" style="color: var(--success-text);">R$ 0,00</strong></div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;"><span>Custo Total:</span><strong id="simCustoTotal">R$ 0,00</strong></div>
+                                <div style="display: flex; justify-content: space-between;"><span>Sugerido:</span><strong id="simPrecoSugerido" style="color: var(--success-text);">R$ 0,00</strong></div>
                             </div>
-                            <button type="submit" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Salvar Ficha de Custo</button>
+                            <button type="submit" class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Salvar Ficha</button>
                         </form>
                     </div>
-                    <div class="section-box" style="margin-bottom: 0;">
-                        <h2 class="section-title"><i class="fa-solid fa-mug-saucer"></i> Fichas de Custo Salvas</h2>
-                        <div id="listaFichasPeca" class="entry-list"></div>
-                    </div>
+                    <div class="section-box" style="margin-bottom: 0;"><div id="listaFichasPeca" class="entry-list"></div></div>
                 </div>
             </div>
 
@@ -1230,17 +633,17 @@
                 <h2 style="font-size: 1.15rem; color: var(--primary-purple); margin-bottom: 12px;"><i class="fa-solid fa-scale-balanced"></i> Resumo & Equilíbrio Financeiro</h2>
                 <div class="period-bar">
                     <div>
-                        <div style="font-size: 0.72rem; font-weight: 700; color: var(--accent-purple); text-transform: uppercase;">Período de Análise (Balanço Mensal)</div>
+                        <div style="font-size: 0.72rem; font-weight: 700; color: var(--accent-purple); text-transform: uppercase;">Período de Análise</div>
                         <div id="periodoLabel" style="font-size: 0.95rem; font-weight: 700; color: var(--primary-purple);">Carregando...</div>
                     </div>
                     <div class="period-controls">
-                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectMes', 'Selecionar Mês', 'fa-calendar-days')"><span id="selectMesDisplay">Dezembro</span><i class="fa-solid fa-chevron-down"></i></button>
+                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectMes', 'Selecionar Mês')"><span id="selectMesDisplay">Dezembro</span><i class="fa-solid fa-chevron-down"></i></button>
                         <select id="selectMes" class="period-select" style="display: none;" onchange="sincronizarPeriodoGlobal('resumo')">
                             <option value="01">Janeiro</option><option value="02">Fevereiro</option><option value="03">Março</option><option value="04">Abril</option>
                             <option value="05">Maio</option><option value="06">Junho</option><option value="07">Julho</option><option value="08">Agosto</option>
                             <option value="09">Setembro</option><option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option>
                         </select>
-                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectAno', 'Selecionar Ano', 'fa-calendar')"><span id="selectAnoDisplay">2026</span><i class="fa-solid fa-chevron-down"></i></button>
+                        <button type="button" class="period-select-modern-trigger" onclick="abrirSeletorModerno('selectAno', 'Selecionar Ano')"><span id="selectAnoDisplay">2026</span><i class="fa-solid fa-chevron-down"></i></button>
                         <select id="selectAno" class="period-select" style="display: none;" onchange="sincronizarPeriodoGlobal('resumo')">
                             <option value="2025">2025</option><option value="2026" selected>2026</option><option value="2027">2027</option>
                         </select>
@@ -1281,55 +684,40 @@
     <!-- Modais -->
     <div class="custom-modal-overlay" id="regrasPresenciaisModal" onclick="if(event.target===this) fecharModalRegrasPresenciais()">
         <div class="custom-modal-card" style="text-align: left; max-width: 480px;">
-            <div class="modal-header-modern">
-                <h3 class="custom-modal-title" style="margin-bottom: 0; font-size: 1.05rem;"><i class="fa-solid fa-sliders"></i> Regras de Preço Presencial</h3>
-                <button type="button" class="modal-close-modern" onclick="fecharModalRegrasPresenciais()"><i class="fa-solid fa-xmark"></i></button>
-            </div>
+            <div class="modal-header-modern"><h3 class="custom-modal-title" style="margin-bottom: 0; font-size: 1.05rem;">Regras Presenciais</h3><button type="button" class="modal-close-modern" onclick="fecharModalRegrasPresenciais()"><i class="fa-solid fa-xmark"></i></button></div>
             <div class="form-grid-2">
-                <div class="form-group"><label class="form-label">Ajuste Presencial vs. Online (%):</label><input type="number" id="configAjustePresencialPct" class="form-input" step="0.1" value="0"></div>
+                <div class="form-group"><label class="form-label">Ajuste Presencial (%):</label><input type="number" id="configAjustePresencialPct" class="form-input" step="0.1" value="0"></div>
                 <div class="form-group"><label class="form-label">Desconto Pix / Dinheiro (%):</label><input type="number" id="configDescontoPixDinheiroPct" class="form-input" step="0.1" min="0" max="90" value="5"></div>
             </div>
-            <div style="display: flex; gap: 10px; margin-top: 10px;">
+            <div style="display: flex; gap: 10px;">
                 <button type="button" class="btn-modal-cancel" onclick="fecharModalRegrasPresenciais()" style="flex: 1;">Cancelar</button>
-                <button type="button" class="btn-primary" onclick="salvarConfigPresencial()" style="flex: 2; margin: 0;"><i class="fa-solid fa-floppy-disk"></i> Salvar Percentuais</button>
+                <button type="button" class="btn-primary" onclick="salvarConfigPresencial()" style="flex: 2; margin: 0;">Salvar</button>
             </div>
         </div>
     </div>
 
     <div class="custom-modal-overlay" id="quickPresencialModal" onclick="if(event.target===this) fecharModalVendaPresencialRapida()">
         <div class="custom-modal-card" style="text-align: left;">
-            <div class="modal-header-modern">
-                <h3 class="custom-modal-title" style="margin-bottom: 0; font-size: 1.1rem;"><i class="fa-solid fa-calculator"></i> Calculadora Venda Presencial</h3>
-                <button type="button" class="modal-close-modern" onclick="fecharModalVendaPresencialRapida()"><i class="fa-solid fa-xmark"></i></button>
-            </div>
+            <div class="modal-header-modern"><h3 class="custom-modal-title" style="margin-bottom: 0; font-size: 1.1rem;">Calculadora Venda Presencial</h3><button type="button" class="modal-close-modern" onclick="fecharModalVendaPresencialRapida()"><i class="fa-solid fa-xmark"></i></button></div>
             <div class="form-group" style="margin-bottom: 2px;">
-                <label class="form-label">Nome ou Código da Peça:</label>
                 <div class="calc-search-wrapper">
                     <div style="display: flex; gap: 6px;">
-                        <input type="text" id="inputCodigoPresencialRapido" class="form-input" autocomplete="off" placeholder="Ex: xícara ou #AMR-1234" oninput="filtrarSugestoesPresencial('rapido')" onfocus="filtrarSugestoesPresencial('rapido')" style="flex: 1;">
+                        <input type="text" id="inputCodigoPresencialRapido" class="form-input" autocomplete="off" placeholder="Nome ou código..." oninput="filtrarSugestoesPresencial()" onfocus="filtrarSugestoesPresencial()" style="flex: 1;">
                         <button type="button" class="btn-primary" onclick="abrirLeitorCameraRapido()" style="margin-top: 0; width: auto; padding: 0 11px; background: var(--accent-purple);"><i class="fa-solid fa-camera"></i></button>
                     </div>
                     <div id="sugestoesPresencialRapido" class="calc-suggestions-list"></div>
                 </div>
             </div>
             <div id="cameraScannerRapidoWrapper" class="camera-scanner-card">
-                <div class="camera-scanner-header"><i class="fa-solid fa-camera-rotate"></i> Leitor de Código de Barras</div>
-                <div class="camera-preview-box">
-                    <video id="cameraVideoRapido" class="camera-video-el" autoplay playsinline muted></video>
-                </div>
-                <div id="cameraStatusRapido" class="camera-status-msg">Aponte a câmera para o código.</div>
-                <button type="button" class="btn-primary" onclick="fecharLeitorCameraRapido()" style="background: #d9534f; margin: 8px auto 0 auto; width: auto; padding: 4px 10px; font-size: 0.75rem;"><i class="fa-solid fa-xmark"></i> Fechar Câmera</button>
+                <div class="camera-scanner-header">Leitor de Código</div>
+                <div class="camera-preview-box"><video id="cameraVideoRapido" class="camera-video-el" autoplay playsinline muted></video></div>
+                <div id="cameraStatusRapido" class="camera-status-msg">Aponte a câmera.</div>
+                <button type="button" class="btn-primary" onclick="fecharLeitorCameraRapido()" style="background: #d9534f; margin: 8px auto 0 auto; width: auto; padding: 4px 10px; font-size: 0.75rem;">Fechar</button>
             </div>
             <div class="calc-box">
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <span style="font-size: 0.76rem; font-weight: 700; color: var(--primary-purple);">Itens adicionados:</span>
-                    <button type="button" onclick="limparCalculadoraPresencial('rapido')" style="background: none; border: none; color: #d9534f; font-size: 0.72rem; font-weight: 700; cursor: pointer;">Limpar</button>
-                </div>
+                <div style="display: flex; justify-content: space-between;"><span style="font-size: 0.76rem; font-weight: 700; color: var(--primary-purple);">Itens:</span><button type="button" onclick="limparCalculadoraPresencial()" style="background: none; border: none; color: #d9534f; font-size: 0.72rem; font-weight: 700; cursor: pointer;">Limpar</button></div>
                 <div id="calcItemsRapido" class="calc-items-list"></div>
-                <label class="pix-cash-toggle-row" for="chkPixDinheiroRapido">
-                    <span><i class="fa-solid fa-money-bill-wave"></i> Desconto por Pix ou dinheiro (<span id="labelPctPixRapido">5%</span>)</span>
-                    <input type="checkbox" id="chkPixDinheiroRapido" onchange="atualizarResumoCalculadoraPresencial('rapido')">
-                </label>
+                <label class="pix-cash-toggle-row" for="chkPixDinheiroRapido"><span>Desconto Pix / dinheiro</span><input type="checkbox" id="chkPixDinheiroRapido" onchange="atualizarResumoCalculadoraPresencial()"></label>
                 <div class="calc-summary-panel">
                     <div class="calc-summary-line"><span>Subtotal:</span><strong id="calcSubtotalRapido">R$ 0,00</strong></div>
                     <div class="calc-summary-line" style="color: var(--success-text);"><span>Desconto:</span><strong id="calcDescontoRapido">- R$ 0,00</strong></div>
@@ -1338,14 +726,14 @@
             </div>
             <div class="modal-action-row">
                 <button type="button" class="btn-modal-thin" onclick="fecharModalVendaPresencialRapida()">Fechar</button>
-                <button type="button" class="btn-modal-thin" onclick="confirmarVendaPresencialCalculadora('rapido')" style="background: var(--primary-purple); color: var(--white);"><i class="fa-solid fa-check"></i> Confirmar Venda</button>
+                <button type="button" class="btn-modal-thin" onclick="confirmarVendaPresencialCalculadora()" style="background: var(--primary-purple); color: var(--white);">Confirmar Venda</button>
             </div>
         </div>
     </div>
 
     <div class="custom-modal-overlay" id="installInstructionsModal" onclick="if(event.target===this) fecharModalInstalacao()">
         <div class="custom-modal-card" style="text-align: left;">
-            <div class="modal-header-modern"><h3 class="custom-modal-title" style="margin-bottom: 0;">Instalar no Dispositivo</h3><button type="button" class="modal-close-modern" onclick="fecharModalInstalacao()"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="modal-header-modern"><h3 class="custom-modal-title" style="margin-bottom: 0;">Instalar App</h3><button type="button" class="modal-close-modern" onclick="fecharModalInstalacao()"><i class="fa-solid fa-xmark"></i></button></div>
             <div class="custom-modal-msg" id="textoModalInstalacao"></div>
             <button class="btn-primary" onclick="fecharModalInstalacao()">Entendi</button>
         </div>
@@ -1357,18 +745,18 @@
             <div class="edit-product-modal-body">
                 <form id="editProductForm" onsubmit="atualizarProdutoModal(event)">
                     <input type="hidden" id="modalEditProductId">
-                    <div class="form-group"><label class="form-label">Título da Peça:</label><input type="text" id="modalProdTitle" class="form-input" required></div>
+                    <div class="form-group"><label class="form-label">Título:</label><input type="text" id="modalProdTitle" class="form-input" required></div>
                     <div class="form-grid-2">
                         <div class="form-group"><label class="form-label">Preço:</label><input type="text" id="modalProdPrice" class="form-input" required oninput="mascaraMoeda(this)"></div>
-                        <div class="form-group"><label class="form-label">Estoque (un.):</label><input type="number" id="modalProdStock" class="form-input" min="0" step="1" value="0"></div>
+                        <div class="form-group"><label class="form-label">Estoque:</label><input type="number" id="modalProdStock" class="form-input" min="0" step="1" value="0"></div>
                     </div>
-                    <div class="form-group"><label class="form-label">Categoria / Grupo:</label><input type="text" id="modalProdCategorySelect" class="form-input" required></div>
+                    <div class="form-group"><label class="form-label">Categoria:</label><input type="text" id="modalProdCategorySelect" class="form-input" required></div>
                     <div class="form-group"><label class="form-label">Subgrupo:</label><input type="text" id="modalProdSubgroupSelect" class="form-input"></div>
-                    <div class="form-group"><label class="form-label">Imagem Principal:</label><input type="file" id="modalProdImageFile" class="file-upload-input" accept="image/*" onchange="converterArquivoParaBase64Modal(this, 'mainImage')"><input type="hidden" id="modalProdImage"><div id="modalMainImgContainer" class="main-thumb-container" style="display: none;"><img id="modalMainImgPreview" src="" class="admin-thumb"></div></div>
+                    <div class="form-group"><label class="form-label">Imagem:</label><input type="file" class="file-upload-input" accept="image/*" onchange="converterArquivoParaBase64Modal(this)"><input type="hidden" id="modalProdImage"><div id="modalMainImgContainer" class="main-thumb-container" style="display: none;"><img id="modalMainImgPreview" src="" class="admin-thumb"></div></div>
                     <div class="form-group"><label class="form-label">Descrição:</label><textarea id="modalProdDesc" class="form-textarea"></textarea></div>
                     <div class="modal-action-row">
                         <button type="button" class="btn-modal-thin" onclick="fecharModalEdicao()">Cancelar</button>
-                        <button type="submit" class="btn-modal-thin" style="background: var(--primary-purple); color: var(--white);"><i class="fa-solid fa-check"></i> Atualizar</button>
+                        <button type="submit" class="btn-modal-thin" style="background: var(--primary-purple); color: var(--white);">Atualizar</button>
                     </div>
                 </form>
             </div>
@@ -1385,10 +773,7 @@
 
     <div class="custom-modal-overlay" id="genericSelectModal" onclick="if(event.target===this) fecharSeletorModerno()">
         <div class="modern-report-modal" style="max-width: 420px;">
-            <div class="modal-header-modern">
-                <h3 id="genericSelectModalTitle" class="custom-modal-title" style="margin-bottom: 0;">Selecionar</h3>
-                <button type="button" class="modal-close-modern" onclick="fecharSeletorModerno()"><i class="fa-solid fa-xmark"></i></button>
-            </div>
+            <div class="modal-header-modern"><h3 id="genericSelectModalTitle" class="custom-modal-title" style="margin-bottom: 0;">Selecionar</h3><button type="button" class="modal-close-modern" onclick="fecharSeletorModerno()"><i class="fa-solid fa-xmark"></i></button></div>
             <div id="genericSelectModalList" class="catalogo-picker-list"></div>
         </div>
     </div>
@@ -1419,19 +804,26 @@
 
         let eventoInstalacaoPendente = null;
         function jaEstaInstalado() { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; }
-        function atualizarEstadoBotaoInstalacao() {
-            const footer = document.getElementById('installFooter');
-            if (footer) footer.style.display = jaEstaInstalado() ? 'none' : 'block';
-        }
+        function atualizarEstadoBotaoInstalacao() { const f = document.getElementById('installFooter'); if (f) f.style.display = jaEstaInstalado() ? 'none' : 'block'; }
         window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); eventoInstalacaoPendente = e; atualizarEstadoBotaoInstalacao(); });
         window.acaoBotaoInstalar = async function() {
-            if (eventoInstalacaoPendente) {
-                const p = eventoInstalacaoPendente; eventoInstalacaoPendente = null; p.prompt(); await p.userChoice; atualizarEstadoBotaoInstalacao(); return;
-            }
+            if (eventoInstalacaoPendente) { const p = eventoInstalacaoPendente; eventoInstalacaoPendente = null; p.prompt(); await p.userChoice; atualizarEstadoBotaoInstalacao(); return; }
             document.getElementById('textoModalInstalacao').innerHTML = 'Use o menu do navegador (⋮ ou Compartilhar) e toque em <strong>Adicionar à tela inicial</strong>.';
             document.getElementById('installInstructionsModal').style.display = 'flex';
         };
-        window.fecharModalInstalacao = function() { document.getElementById('installInstructionsModal').style.display = 'none'; };
+        window.fecharModalInstalacao = () => { document.getElementById('installInstructionsModal').style.display = 'none'; };
+
+        const loadedScripts = new Set();
+        window.loadScriptOnce = function(src) {
+            if (loadedScripts.has(src)) return Promise.resolve();
+            return new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = src; s.async = true;
+                s.onload = () => { loadedScripts.add(src); resolve(); };
+                s.onerror = reject;
+                document.head.appendChild(s);
+            });
+        };
     </script>
 
     <script type="module">
@@ -1452,15 +844,11 @@
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
-        let globalData = {};
         let allProducts = [];
-        let allCategories = [];
-        let allSubgroups = [];
         let allPresencialSales = {};
         let lancamentosObj = {};
         let fichasObj = {};
         let stockDeductionsObj = {};
-
         let presencialConfig = { ajustePresencialPct: 0, descontoPixDinheiroPct: 5 };
         let calcItemsRapido = [];
         let currentOrderSubTab = sessionStorage.getItem('amorim_subtab') || 'aguardando_pagamento';
@@ -1468,10 +856,12 @@
         let filtroEstoqueAtual = 'todos';
 
         let chartFinanceInstance = null;
-        let cachedOrders = {};
-        let rawOrders1 = {};
-        let rawOrders2 = {};
+        let cachedOrders = {}, rawOrders1 = {}, rawOrders2 = {};
         let selectTargetId = null;
+
+        let financeDirty = true;
+        let vendasDirty = true;
+        let rafId = null;
 
         const categoriasReceitaExtra = ['Workshop / Aula', 'Encomenda Sob Medida', 'Outras Receitas'];
         const categoriasCusto = ['Argila / Massa', 'Queima Biscoito / Esmalte', 'Esmaltes / Pigmentos', 'Embalagem / Frete', 'Fixo / Ateliê'];
@@ -1487,21 +877,34 @@
         };
         const formatMoeda = (num) => (num || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
+        function agendarAtualizacaoAbas(force = false) {
+            financeDirty = true;
+            vendasDirty = true;
+            if (rafId) return;
+            rafId = requestAnimationFrame(async () => {
+                rafId = null;
+                const tabVendas = document.getElementById('tab-vendas')?.classList.contains('active');
+                const tabResumo = document.getElementById('tab-resumo')?.classList.contains('active');
+                if ((tabVendas || force) && vendasDirty) {
+                    atualizarResumoConsolidadoGeral();
+                    renderizarListaVendasPresenciais();
+                    vendasDirty = false;
+                }
+                if ((tabResumo || force) && financeDirty) {
+                    await window.loadScriptOnce('https://cdn.jsdelivr.net/npm/chart.js');
+                    window.atualizarPainelFinanceiro();
+                    financeDirty = false;
+                }
+            });
+        }
+
         function extrairPeriodoEDataDeRegistro(dateStr, timestamp) {
             if (dateStr && typeof dateStr === 'string' && dateStr.includes('/')) {
                 const partes = dateStr.split('/');
-                if (partes.length >= 3) {
-                    const dia = partes[0].padStart(2, '0');
-                    const mes = partes[1].padStart(2, '0');
-                    const ano = partes[2].slice(0, 4);
-                    return { periodo: `${mes}/${ano}`, dataFormatada: `${dia}/${mes}/${ano}`, mes, ano };
-                }
+                if (partes.length >= 3) return { mes: partes[1].padStart(2, '0'), ano: partes[2].slice(0, 4) };
             }
             const d = timestamp ? new Date(timestamp) : new Date();
-            const dia = String(d.getDate()).padStart(2, '0');
-            const mes = String(d.getMonth() + 1).padStart(2, '0');
-            const ano = String(d.getFullYear());
-            return { periodo: `${mes}/${ano}`, dataFormatada: `${dia}/${mes}/${ano}`, mes, ano };
+            return { mes: String(d.getMonth() + 1).padStart(2, '0'), ano: String(d.getFullYear()) };
         }
 
         function obterPeriodoSelecionado() {
@@ -1518,30 +921,16 @@
         }
 
         function resolverProdutoParaBaixa(item) {
-            if (item?.productId) {
-                const byId = allProducts.find(p => p.id === item.productId);
-                if (byId) return byId;
-            }
-            if (item?.code) {
-                const codeNorm = String(item.code).toUpperCase().replace(/^#/, '');
-                const byCode = allProducts.find(p => String(p.code || '').toUpperCase().replace(/^#/, '') === codeNorm);
-                if (byCode) return byCode;
-            }
-            if (item?.title) {
-                const tNorm = normalizarTexto(item.title);
-                return allProducts.find(p => normalizarTexto(p.title) === tNorm) || null;
-            }
+            if (item?.productId) { const byId = allProducts.find(p => p.id === item.productId); if (byId) return byId; }
+            if (item?.code) { const c = String(item.code).toUpperCase().replace(/^#/, ''); const byCode = allProducts.find(p => String(p.code || '').toUpperCase().replace(/^#/, '') === c); if (byCode) return byCode; }
+            if (item?.title) { const t = normalizarTexto(item.title); return allProducts.find(p => normalizarTexto(p.title) === t) || null; }
             return null;
         }
 
         async function descontarEstoquePorChave(deductionKey, itensVenda) {
-            if (!deductionKey || !Array.isArray(itensVenda) || !itensVenda.length) return;
-            if (stockDeductionsObj[deductionKey]) return;
-
-            const dedRef = ref(db, `amorim/stock_deductions/${deductionKey}`);
-            const tx = await runTransaction(dedRef, (current) => current ? undefined : { appliedAt: Date.now() });
+            if (!deductionKey || !Array.isArray(itensVenda) || !itensVenda.length || stockDeductionsObj[deductionKey]) return;
+            const tx = await runTransaction(ref(db, `amorim/stock_deductions/${deductionKey}`), (curr) => curr ? undefined : { appliedAt: Date.now() });
             if (!tx.committed) return;
-
             for (const entry of itensVenda) {
                 const qtd = Math.max(0, parseInt(entry.qtd || entry.quantity || 0, 10) || 0);
                 if (qtd <= 0) continue;
@@ -1558,149 +947,80 @@
                 if (!o || !pedidoEstaPago(o)) return;
                 const key = `online_${orderId}`;
                 if (stockDeductionsObj[key]) return;
-
-                let itens = [];
-                if (Array.isArray(o.items) && o.items.length > 0) {
-                    itens = o.items.map(it => ({ productId: it.productId || it.id || '', code: it.code || '', title: it.title || '', qtd: it.quantity || 1 }));
-                } else if (o.itemTitle) {
-                    itens = [{ productId: o.productId || '', code: o.itemCode || '', title: o.itemTitle, qtd: 1 }];
-                }
-                if (itens.length > 0) descontarEstoquePorChave(key, itens).catch(() => {});
+                const itens = Array.isArray(o.items) && o.items.length
+                    ? o.items.map(it => ({ productId: it.productId || it.id || '', code: it.code || '', title: it.title || '', qtd: it.quantity || 1 }))
+                    : (o.itemTitle ? [{ productId: o.productId || '', code: o.itemCode || '', title: o.itemTitle, qtd: 1 }] : []);
+                if (itens.length) descontarEstoquePorChave(key, itens).catch(() => {});
             });
         }
 
         window.atualizarPainelFinanceiro = function() {
             const { mes, ano, periodo } = obterPeriodoSelecionado();
-
-            let receitaOnline = 0;
-            let receitaPresencial = 0;
-            let receitaExtra = 0;
-            let custoFixo = 0;
-            let custoVariavel = 0;
-            let unidadesVendidas = 0;
+            let receitaOnline = 0, receitaPresencial = 0, receitaExtra = 0, custoFixo = 0, custoVariavel = 0, unidadesVendidas = 0;
 
             Object.values(cachedOrders || {}).forEach((o) => {
                 if (!o || !pedidoEstaPago(o)) return;
                 const d = extrairPeriodoEDataDeRegistro(o.date, o.timestamp);
                 if (d.mes !== mes || d.ano !== ano) return;
-
-                if (Array.isArray(o.items) && o.items.length > 0) {
-                    o.items.forEach((it) => {
-                        const qtd = Math.max(1, parseInt(it.quantity || 1, 10) || 1);
-                        receitaOnline += parseMoeda(it.price) * qtd;
-                        unidadesVendidas += qtd;
-                    });
-                } else {
-                    receitaOnline += parseMoeda(o.itemPrice || o.total || 0);
-                    unidadesVendidas += 1;
-                }
+                if (Array.isArray(o.items) && o.items.length) {
+                    o.items.forEach((it) => { const q = Math.max(1, parseInt(it.quantity || 1, 10) || 1); receitaOnline += parseMoeda(it.price) * q; unidadesVendidas += q; });
+                } else { receitaOnline += parseMoeda(o.itemPrice || o.total || 0); unidadesVendidas += 1; }
             });
 
             Object.values(allPresencialSales || {}).forEach((s) => {
                 if (!s) return;
                 const d = extrairPeriodoEDataDeRegistro(s.dateStr, s.timestamp);
                 if (d.mes !== mes || d.ano !== ano) return;
-                receitaPresencial += parseMoeda(s.price);
-                unidadesVendidas += 1;
+                receitaPresencial += parseMoeda(s.price); unidadesVendidas += 1;
             });
 
             Object.values(lancamentosObj || {}).forEach((l) => {
                 if (!l) return;
                 const d = extrairPeriodoEDataDeRegistro(l.dateStr || l.date, l.timestamp);
                 if (d.mes !== mes || d.ano !== ano) return;
-                const valor = parseMoeda(l.valor ?? l.amount ?? 0);
-
-                if (l.tipo === 'receita') {
-                    receitaExtra += valor;
-                } else {
-                    if (l.classificacaoPE === 'fixo' || l.categoria === 'Fixo / Ateliê') custoFixo += valor;
-                    else custoVariavel += valor;
-                }
+                const val = parseMoeda(l.valor ?? l.amount ?? 0);
+                if (l.tipo === 'receita') receitaExtra += val;
+                else if (l.classificacaoPE === 'fixo' || l.categoria === 'Fixo / Ateliê') custoFixo += val;
+                else custoVariavel += val;
             });
 
             const receitaTotal = receitaOnline + receitaPresencial + receitaExtra;
             const custosTotais = custoFixo + custoVariavel;
             const lucroLiquido = receitaTotal - custosTotais;
             const margemPct = receitaTotal > 0 ? (lucroLiquido / receitaTotal) * 100 : 0;
-
-            const margemContribuicao = receitaTotal > 0 ? (receitaTotal - custoVariavel) / receitaTotal : 0;
-            const peValor = margemContribuicao > 0 ? custoFixo / margemContribuicao : 0;
+            const mc = receitaTotal > 0 ? (receitaTotal - custoVariavel) / receitaTotal : 0;
+            const peValor = mc > 0 ? custoFixo / mc : 0;
             const precoMedio = unidadesVendidas > 0 ? (receitaOnline + receitaPresencial) / unidadesVendidas : 0;
             const peUnidades = precoMedio > 0 ? Math.ceil(peValor / precoMedio) : 0;
 
-            const elReceita = document.getElementById('kpiReceita');
-            const elReceitaDet = document.getElementById('kpiReceitaDetalhe');
-            const elCustos = document.getElementById('kpiCustos');
-            const elCustosDet = document.getElementById('kpiCustosDetalhe');
-            const elLucro = document.getElementById('kpiLucro');
-            const elMargem = document.getElementById('kpiMargem');
-            const elPEValor = document.getElementById('kpiPEValor');
-            const elPEUnidades = document.getElementById('kpiPEUnidades');
+            if (document.getElementById('kpiReceita')) document.getElementById('kpiReceita').textContent = formatMoeda(receitaTotal);
+            if (document.getElementById('kpiReceitaDetalhe')) document.getElementById('kpiReceitaDetalhe').textContent = `On: ${formatMoeda(receitaOnline)} • Pres: ${formatMoeda(receitaPresencial)} • Extra: ${formatMoeda(receitaExtra)}`;
+            if (document.getElementById('kpiCustos')) document.getElementById('kpiCustos').textContent = formatMoeda(custosTotais);
+            if (document.getElementById('kpiCustosDetalhe')) document.getElementById('kpiCustosDetalhe').textContent = `Fixos: ${formatMoeda(custoFixo)} • Variáveis: ${formatMoeda(custoVariavel)}`;
+            if (document.getElementById('kpiLucro')) { const el = document.getElementById('kpiLucro'); el.textContent = formatMoeda(lucroLiquido); el.style.color = lucroLiquido >= 0 ? 'var(--success-text)' : 'var(--danger-text)'; }
+            if (document.getElementById('kpiMargem')) document.getElementById('kpiMargem').textContent = `Margem líquida: ${margemPct.toFixed(1)}%`;
+            if (document.getElementById('kpiPEValor')) document.getElementById('kpiPEValor').textContent = formatMoeda(peValor);
+            if (document.getElementById('kpiPEUnidades')) document.getElementById('kpiPEUnidades').textContent = peUnidades > 0 ? `~${peUnidades} peças no ticket médio (${formatMoeda(precoMedio)})` : (custoFixo > 0 ? 'Lance vendas para calcular unidades' : 'Sem custos fixos no mês');
 
-            if (elReceita) elReceita.textContent = formatMoeda(receitaTotal);
-            if (elReceitaDet) elReceitaDet.textContent = `On: ${formatMoeda(receitaOnline)} • Pres: ${formatMoeda(receitaPresencial)} • Extra: ${formatMoeda(receitaExtra)}`;
-            if (elCustos) elCustos.textContent = formatMoeda(custosTotais);
-            if (elCustosDet) elCustosDet.textContent = `Fixos: ${formatMoeda(custoFixo)} • Variáveis: ${formatMoeda(custoVariavel)}`;
-            if (elLucro) {
-                elLucro.textContent = formatMoeda(lucroLiquido);
-                elLucro.style.color = lucroLiquido >= 0 ? 'var(--success-text)' : 'var(--danger-text)';
-            }
-            if (elMargem) elMargem.textContent = `Margem líquida: ${margemPct.toFixed(1)}%`;
-            if (elPEValor) elPEValor.textContent = formatMoeda(peValor);
-            if (elPEUnidades) elPEUnidades.textContent = peUnidades > 0
-                ? `~${peUnidades} peças no ticket médio (${formatMoeda(precoMedio)})`
-                : (custoFixo > 0 ? 'Lance vendas para calcular unidades' : 'Sem custos fixos no mês');
+            let pctBarra = 0, statusMsg = '';
+            if (custoFixo <= 0 && receitaTotal <= 0) { pctBarra = 0; statusMsg = `Sem lançamentos em ${periodo}`; }
+            else if (peValor <= 0) { pctBarra = receitaTotal > custoVariavel ? 100 : 0; statusMsg = receitaTotal > custoVariavel ? 'Custos variáveis cobertos' : 'Abaixo dos custos variáveis'; }
+            else { pctBarra = Math.max(0, Math.min(100, (receitaTotal / peValor) * 100)); statusMsg = receitaTotal >= peValor ? `Equilíbrio atingido (+${formatMoeda(receitaTotal - peValor)})` : `Faltam ${formatMoeda(peValor - receitaTotal)} para empatar`; }
 
-            const elStatus = document.getElementById('peStatusTexto');
-            const elPct = document.getElementById('pePercentualTexto');
-            const elBar = document.getElementById('peProgressBar');
-
-            let pctBarra = 0;
-            let statusMsg = '';
-
-            if (custoFixo <= 0 && receitaTotal <= 0) {
-                pctBarra = 0;
-                statusMsg = `Sem lançamentos em ${periodo}`;
-            } else if (peValor <= 0) {
-                pctBarra = receitaTotal > custoVariavel ? 100 : 0;
-                statusMsg = receitaTotal > custoVariavel ? 'Custos variáveis cobertos (sem custo fixo)' : 'Abaixo dos custos variáveis';
-            } else {
-                pctBarra = Math.max(0, Math.min(100, (receitaTotal / peValor) * 100));
-                statusMsg = receitaTotal >= peValor
-                    ? `Equilíbrio atingido (+${formatMoeda(receitaTotal - peValor)} acima)`
-                    : `Faltam ${formatMoeda(peValor - receitaTotal)} para empatar`;
-            }
-
-            if (elStatus) elStatus.textContent = statusMsg;
-            if (elPct) elPct.textContent = `${pctBarra.toFixed(0)}%`;
-            if (elBar) {
-                elBar.style.width = `${pctBarra}%`;
-                elBar.style.background = pctBarra >= 100 ? '#274e13' : 'var(--primary-purple)';
-            }
+            if (document.getElementById('peStatusTexto')) document.getElementById('peStatusTexto').textContent = statusMsg;
+            if (document.getElementById('pePercentualTexto')) document.getElementById('pePercentualTexto').textContent = `${pctBarra.toFixed(0)}%`;
+            if (document.getElementById('peProgressBar')) { const b = document.getElementById('peProgressBar'); b.style.width = `${pctBarra}%`; b.style.background = pctBarra >= 100 ? '#274e13' : 'var(--primary-purple)'; }
 
             const canvas = document.getElementById('financeChart');
             if (canvas && typeof Chart !== 'undefined') {
-                if (chartFinanceInstance) {
-                    chartFinanceInstance.destroy();
-                    chartFinanceInstance = null;
-                }
+                if (chartFinanceInstance) { chartFinanceInstance.destroy(); chartFinanceInstance = null; }
                 chartFinanceInstance = new Chart(canvas.getContext('2d'), {
                     type: 'bar',
                     data: {
                         labels: ['Receita Total', 'Custos Fixos', 'Custos Variáveis', 'Ponto de Equilíbrio', 'Lucro Líquido'],
-                        datasets: [{
-                            label: `Valores em R$ (${periodo})`,
-                            data: [receitaTotal, custoFixo, custoVariavel, peValor, lucroLiquido],
-                            backgroundColor: ['#4A3A63', '#8E7AA8', '#B89FD6', '#D4A373', lucroLiquido >= 0 ? '#274e13' : '#990000'],
-                            borderRadius: 8
-                        }]
+                        datasets: [{ label: `R$ (${periodo})`, data: [receitaTotal, custoFixo, custoVariavel, peValor, lucroLiquido], backgroundColor: ['#4A3A63', '#8E7AA8', '#B89FD6', '#D4A373', lucroLiquido >= 0 ? '#274e13' : '#990000'], borderRadius: 8 }]
                     },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { display: false } },
-                        scales: { y: { beginAtZero: true } }
-                    }
+                    options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
                 });
             }
         };
@@ -1708,37 +1028,15 @@
         window.atualizarResumoConsolidadoGeral = function() {
             const { mes, ano } = obterPeriodoSelecionado();
             let on = 0, onQ = 0, pr = 0, prQ = 0, ex = 0;
-
             Object.values(cachedOrders || {}).forEach(o => {
                 if (!o || !pedidoEstaPago(o)) return;
                 const d = extrairPeriodoEDataDeRegistro(o.date, o.timestamp);
                 if (d.mes !== mes || d.ano !== ano) return;
-                if (Array.isArray(o.items) && o.items.length > 0) {
-                    o.items.forEach(it => {
-                        const q = Math.max(1, parseInt(it.quantity || 1, 10) || 1);
-                        on += parseMoeda(it.price) * q;
-                        onQ += q;
-                    });
-                } else {
-                    on += parseMoeda(o.itemPrice || o.total || 0);
-                    onQ += 1;
-                }
+                if (Array.isArray(o.items) && o.items.length) o.items.forEach(it => { const q = Math.max(1, parseInt(it.quantity || 1, 10) || 1); on += parseMoeda(it.price) * q; onQ += q; });
+                else { on += parseMoeda(o.itemPrice || o.total || 0); onQ += 1; }
             });
-
-            Object.values(allPresencialSales || {}).forEach(s => {
-                if (!s) return;
-                const d = extrairPeriodoEDataDeRegistro(s.dateStr, s.timestamp);
-                if (d.mes !== mes || d.ano !== ano) return;
-                pr += parseMoeda(s.price);
-                prQ += 1;
-            });
-
-            Object.values(lancamentosObj || {}).forEach(l => {
-                if (!l || l.tipo !== 'receita') return;
-                const d = extrairPeriodoEDataDeRegistro(l.dateStr || l.date, l.timestamp);
-                if (d.mes !== mes || d.ano !== ano) return;
-                ex += parseMoeda(l.valor ?? l.amount ?? 0);
-            });
+            Object.values(allPresencialSales || {}).forEach(s => { if (!s) return; const d = extrairPeriodoEDataDeRegistro(s.dateStr, s.timestamp); if (d.mes !== mes || d.ano !== ano) return; pr += parseMoeda(s.price); prQ += 1; });
+            Object.values(lancamentosObj || {}).forEach(l => { if (!l || l.tipo !== 'receita') return; const d = extrairPeriodoEDataDeRegistro(l.dateStr || l.date, l.timestamp); if (d.mes !== mes || d.ano !== ano) return; ex += parseMoeda(l.valor ?? l.amount ?? 0); });
 
             if (document.getElementById('resumoFatTotal')) document.getElementById('resumoFatTotal').textContent = formatMoeda(on + pr + ex);
             if (document.getElementById('resumoPecasTotal')) document.getElementById('resumoPecasTotal').textContent = `${onQ + prQ} un.`;
@@ -1747,11 +1045,7 @@
             if (document.getElementById('resumoFatFinanceiro')) document.getElementById('resumoFatFinanceiro').textContent = `Receitas Extras: ${formatMoeda(ex)}`;
         };
 
-        window.setFiltroEstoque = function(filtro) {
-            filtroEstoqueAtual = filtro;
-            ['todos', 'alerta', 'ok'].forEach(k => document.getElementById(`btnFiltroEstoque${k[0].toUpperCase() + k.slice(1)}`)?.classList.toggle('active', filtro === k));
-            renderEstoqueList();
-        };
+        window.setFiltroEstoque = (f) => { filtroEstoqueAtual = f; ['todos', 'alerta', 'ok'].forEach(k => document.getElementById(`btnFiltroEstoque${k[0].toUpperCase() + k.slice(1)}`)?.classList.toggle('active', f === k)); renderEstoqueList(); };
         window.ajustarEstoqueDelta = (id, delta) => runTransaction(ref(db, `amorim/products/${id}/stock`), (c) => Math.max(0, (parseInt(c, 10) || 0) + delta));
         window.definirEstoqueExato = (id, val) => update(ref(db, `amorim/products/${id}`), { stock: Math.max(0, parseInt(val, 10) || 0) });
 
@@ -1769,36 +1063,30 @@
                 const s = getStockNumber(p);
                 if (filtroEstoqueAtual === 'alerta' && s > 2) return false;
                 if (filtroEstoqueAtual === 'ok' && s <= 0) return false;
-                if (!termo) return true;
-                return normalizarTexto(p.title).includes(termo) || normalizarTexto(p.category).includes(termo) || normalizarTexto(p.code).includes(termo);
+                return !termo || normalizarTexto(p.title).includes(termo) || normalizarTexto(p.category).includes(termo) || normalizarTexto(p.code).includes(termo);
             });
-
-            if (!lista.length) { listEl.innerHTML = '<div class="loading">Nenhuma peça encontrada.</div>'; return; }
-            listEl.innerHTML = lista.map(p => {
+            listEl.innerHTML = lista.length ? lista.map(p => {
                 const saldo = getStockNumber(p);
-                const badgeClass = saldo === 0 ? 'zero' : (saldo <= 2 ? 'low' : '');
-                const badgeLabel = saldo === 0 ? 'Zerado' : (saldo <= 2 ? `${saldo} un. (baixo)` : `${saldo} un.`);
-                return `<div class="admin-row" style="flex-wrap:wrap;"><div class="admin-row-info"><div class="admin-thumb-container"><img src="${p.image || ''}" class="admin-thumb" alt=""></div><div style="overflow:hidden;"><div style="font-weight:700;color:var(--primary-purple);">${p.title || 'Peça'}</div><div style="font-size:0.73rem;color:var(--accent-purple);">${p.category || 'Sem grupo'} • ${p.code || 'S/C'} • ${p.price || ''}</div></div></div><div style="display:flex;align-items:center;gap:8px;"><span class="stock-badge ${badgeClass}">${badgeLabel}</span><div class="stock-stepper"><button type="button" class="stock-step-btn" onclick="ajustarEstoqueDelta('${p.id}',-1)">-</button><input type="number" class="stock-qty-input" min="0" step="1" value="${saldo}" onchange="definirEstoqueExato('${p.id}',this.value)"><button type="button" class="stock-step-btn" onclick="ajustarEstoqueDelta('${p.id}',1)">+</button></div></div></div>`;
-            }).join('');
+                const cls = saldo === 0 ? 'zero' : (saldo <= 2 ? 'low' : '');
+                const lbl = saldo === 0 ? 'Zerado' : (saldo <= 2 ? `${saldo} un. (baixo)` : `${saldo} un.`);
+                return `<div class="admin-row" style="flex-wrap:wrap;"><div class="admin-row-info"><div class="admin-thumb-container"><img src="${p.image || ''}" class="admin-thumb" loading="lazy" alt=""></div><div><b>${p.title || 'Peça'}</b><div style="font-size:0.73rem;color:var(--accent-purple);">${p.category || 'Sem grupo'} • ${p.code || 'S/C'} • ${p.price || ''}</div></div></div><div style="display:flex;align-items:center;gap:8px;"><span class="stock-badge ${cls}">${lbl}</span><div class="stock-stepper"><button type="button" class="stock-step-btn" onclick="ajustarEstoqueDelta('${p.id}',-1)">-</button><input type="number" class="stock-qty-input" min="0" value="${saldo}" onchange="definirEstoqueExato('${p.id}',this.value)"><button type="button" class="stock-step-btn" onclick="ajustarEstoqueDelta('${p.id}',1)">+</button></div></div></div>`;
+            }).join('') : '<div class="loading">Nenhuma peça encontrada.</div>';
         };
 
         window.sincronizarPeriodoGlobal = function(origem) {
-            const mesOrigem = origem === 'vendas' ? document.getElementById('selectMesVendas')?.value : (origem === 'custos' ? document.getElementById('selectMesCustos')?.value : document.getElementById('selectMes')?.value);
-            const anoOrigem = origem === 'vendas' ? document.getElementById('selectAnoVendas')?.value : (origem === 'custos' ? document.getElementById('selectAnoCustos')?.value : document.getElementById('selectAno')?.value);
-            ['selectMes', 'selectMesVendas', 'selectMesCustos'].forEach(id => { if (document.getElementById(id) && mesOrigem) document.getElementById(id).value = mesOrigem; });
-            ['selectAno', 'selectAnoVendas', 'selectAnoCustos'].forEach(id => { if (document.getElementById(id) && anoOrigem) document.getElementById(id).value = anoOrigem; });
+            const mes = origem === 'vendas' ? document.getElementById('selectMesVendas')?.value : (origem === 'custos' ? document.getElementById('selectMesCustos')?.value : document.getElementById('selectMes')?.value);
+            const ano = origem === 'vendas' ? document.getElementById('selectAnoVendas')?.value : (origem === 'custos' ? document.getElementById('selectAnoCustos')?.value : document.getElementById('selectAno')?.value);
+            ['selectMes', 'selectMesVendas', 'selectMesCustos'].forEach(id => { if (document.getElementById(id) && mes) document.getElementById(id).value = mes; });
+            ['selectAno', 'selectAnoVendas', 'selectAnoCustos'].forEach(id => { if (document.getElementById(id) && ano) document.getElementById(id).value = ano; });
             syncAllModernSelects();
             atualizarLabelsPeriodo();
-            atualizarResumoConsolidadoGeral();
-            renderizarListaVendasPresenciais();
             renderizarLancamentos();
-            atualizarPainelFinanceiro();
+            agendarAtualizacaoAbas(false);
         };
 
         window.irParaMesAtual = function() {
-            const hoje = new Date();
-            const m = String(hoje.getMonth() + 1).padStart(2, '0');
-            const a = String(hoje.getFullYear());
+            const h = new Date();
+            const m = String(h.getMonth() + 1).padStart(2, '0'), a = String(h.getFullYear());
             ['selectMes', 'selectMesVendas', 'selectMesCustos'].forEach(id => { if (document.getElementById(id)) document.getElementById(id).value = m; });
             ['selectAno', 'selectAnoVendas', 'selectAnoCustos'].forEach(id => { if (document.getElementById(id)) document.getElementById(id).value = a; });
             sincronizarPeriodoGlobal('resumo');
@@ -1806,34 +1094,27 @@
 
         function atualizarLabelsPeriodo() {
             const { mes, ano, periodo } = obterPeriodoSelecionado();
-            const nomeMes = nomesMes[mes] || mes;
-            if (document.getElementById('periodoLabel')) document.getElementById('periodoLabel').textContent = `${nomeMes} de ${ano}`;
-            if (document.getElementById('vendasPeriodoLabel')) document.getElementById('vendasPeriodoLabel').textContent = `${periodo} • ${nomeMes}/${ano}`;
-            if (document.getElementById('custosPeriodoLabel')) document.getElementById('custosPeriodoLabel').textContent = `${nomeMes} de ${ano}`;
+            const nm = nomesMes[mes] || mes;
+            if (document.getElementById('periodoLabel')) document.getElementById('periodoLabel').textContent = `${nm} de ${ano}`;
+            if (document.getElementById('vendasPeriodoLabel')) document.getElementById('vendasPeriodoLabel').textContent = `${periodo} • ${nm}/${ano}`;
+            if (document.getElementById('custosPeriodoLabel')) document.getElementById('custosPeriodoLabel').textContent = `${nm} de ${ano}`;
         }
 
-        window.syncAllModernSelects = function() {
-            const pairs = [['selectMes', 'selectMesDisplay'], ['selectAno', 'selectAnoDisplay'], ['selectMesVendas', 'selectMesVendasDisplay'], ['selectAnoVendas', 'selectAnoVendasDisplay'], ['selectMesCustos', 'selectMesCustosDisplay'], ['selectAnoCustos', 'selectAnoCustosDisplay']];
-            pairs.forEach(([sId, dId]) => {
+        window.syncAllModernSelects = () => {
+            [['selectMes', 'selectMesDisplay'], ['selectAno', 'selectAnoDisplay'], ['selectMesVendas', 'selectMesVendasDisplay'], ['selectAnoVendas', 'selectAnoVendasDisplay'], ['selectMesCustos', 'selectMesCustosDisplay'], ['selectAnoCustos', 'selectAnoCustosDisplay']].forEach(([sId, dId]) => {
                 const s = document.getElementById(sId), d = document.getElementById(dId);
                 if (s && d && s.selectedOptions[0]) d.textContent = s.selectedOptions[0].textContent;
             });
         };
 
-        window.abrirSeletorModerno = function(selectId, titulo) {
-            const sel = document.getElementById(selectId);
-            if (!sel) return;
+        window.abrirSeletorModerno = (selectId, titulo) => {
+            const sel = document.getElementById(selectId); if (!sel) return;
             selectTargetId = selectId;
             document.getElementById('genericSelectModalTitle').textContent = titulo;
-            const list = document.getElementById('genericSelectModalList');
-            list.innerHTML = Array.from(sel.options).map(opt => `<button type="button" class="catalogo-picker-item" onclick="escolherOpcaoSeletorModerno('${opt.value}')"><span>${opt.textContent}</span></button>`).join('');
+            document.getElementById('genericSelectModalList').innerHTML = Array.from(sel.options).map(o => `<button type="button" class="catalogo-picker-item" onclick="escolherOpcaoSeletorModerno('${o.value}')">${o.textContent}</button>`).join('');
             document.getElementById('genericSelectModal').style.display = 'flex';
         };
-        window.escolherOpcaoSeletorModerno = function(val) {
-            const sel = document.getElementById(selectTargetId);
-            if (sel) { sel.value = val; sel.dispatchEvent(new Event('change')); }
-            fecharSeletorModerno();
-        };
+        window.escolherOpcaoSeletorModerno = (val) => { const sel = document.getElementById(selectTargetId); if (sel) { sel.value = val; sel.dispatchEvent(new Event('change')); } fecharSeletorModerno(); };
         window.fecharSeletorModerno = () => { document.getElementById('genericSelectModal').style.display = 'none'; };
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -1850,43 +1131,43 @@
                 switchTab(sessionStorage.getItem('amorim_activetab') || 'site', false);
             }
 
-            onValue(ref(db, 'amorim/presencial_config'), (snap) => {
-                if (snap.val()) presencialConfig = { ...presencialConfig, ...snap.val() };
-                document.getElementById('configAjustePresencialPct').value = presencialConfig.ajustePresencialPct;
-                document.getElementById('configDescontoPixDinheiroPct').value = presencialConfig.descontoPixDinheiroPct;
-                atualizarResumoCalculadoraPresencial('rapido');
-            });
-
-            onValue(ref(db, 'amorim/stock_deductions'), (snap) => {
-                stockDeductionsObj = snap.val() || {};
+            // Listeners segmentados (mais leves que baixar o nó raiz amorim inteiro)
+            onValue(ref(db, 'amorim/logo'), (s) => { const v = s.val(); if (!v) return; ['inputLogoUrl', 'logoPreview', 'loginLogoImg', 'headerLogoImg'].forEach(id => { const el = document.getElementById(id); if (!el) return; if (id === 'inputLogoUrl') el.value = v; else { el.src = v; el.style.display = 'inline-block'; } }); });
+            onValue(ref(db, 'amorim/brandPhone'), (s) => { if (s.val()) document.getElementById('inputBrandPhone').value = s.val(); });
+            onValue(ref(db, 'amorim/maintenanceMode'), (s) => { if (s.val() !== null) document.getElementById('inputMaintenanceMode').checked = !!s.val(); });
+            onValue(ref(db, 'amorim/photoBgColor'), (s) => { const v = s.val(); if (v && v !== 'transparent') document.getElementById('adminPhotoBgColor').value = v; });
+            onValue(ref(db, 'amorim/products'), (s) => {
+                const d = s.val() || {};
+                allProducts = Object.keys(d).map(k => ({ id: k, ...d[k] }));
+                renderAdminProductsList();
+                renderEstoqueList();
                 sincronizarBaixasEstoquePedidosPagos();
             });
-
-            onValue(ref(db, 'amorim/orders'), (snap) => { rawOrders1 = snap.val() || {}; cachedOrders = { ...rawOrders2, ...rawOrders1 }; sincronizarBaixasEstoquePedidosPagos(); processarEAtualizarEncomendas(); atualizarResumoConsolidadoGeral(); atualizarPainelFinanceiro(); });
-            onValue(ref(db, 'orders'), (snap) => { rawOrders2 = snap.val() || {}; cachedOrders = { ...rawOrders2, ...rawOrders1 }; sincronizarBaixasEstoquePedidosPagos(); processarEAtualizarEncomendas(); atualizarResumoConsolidadoGeral(); atualizarPainelFinanceiro(); });
-            onValue(ref(db, 'amorim/presencial_sales'), (snap) => { allPresencialSales = snap.val() || {}; renderizarListaVendasPresenciais(); atualizarResumoConsolidadoGeral(); atualizarPainelFinanceiro(); });
-            onValue(ref(db, 'amorim/financeiro/lancamentos'), (snap) => { lancamentosObj = snap.val() || {}; renderizarLancamentos(); atualizarResumoConsolidadoGeral(); atualizarPainelFinanceiro(); });
-            onValue(ref(db, 'amorim/financeiro/pecas_custo'), (snap) => { fichasObj = snap.val() || {}; renderizarFichas(); });
+            onValue(ref(db, 'amorim/presencial_config'), (s) => {
+                if (s.val()) presencialConfig = { ...presencialConfig, ...s.val() };
+                document.getElementById('configAjustePresencialPct').value = presencialConfig.ajustePresencialPct;
+                document.getElementById('configDescontoPixDinheiroPct').value = presencialConfig.descontoPixDinheiroPct;
+                atualizarResumoCalculadoraPresencial();
+            });
+            onValue(ref(db, 'amorim/stock_deductions'), (s) => { stockDeductionsObj = s.val() || {}; sincronizarBaixasEstoquePedidosPagos(); });
+            onValue(ref(db, 'amorim/orders'), (s) => { rawOrders1 = s.val() || {}; cachedOrders = { ...rawOrders2, ...rawOrders1 }; sincronizarBaixasEstoquePedidosPagos(); processarEAtualizarEncomendas(); agendarAtualizacaoAbas(); });
+            onValue(ref(db, 'orders'), (s) => { rawOrders2 = s.val() || {}; cachedOrders = { ...rawOrders2, ...rawOrders1 }; sincronizarBaixasEstoquePedidosPagos(); processarEAtualizarEncomendas(); agendarAtualizacaoAbas(); });
+            onValue(ref(db, 'amorim/presencial_sales'), (s) => { allPresencialSales = s.val() || {}; agendarAtualizacaoAbas(); });
+            onValue(ref(db, 'amorim/financeiro/lancamentos'), (s) => { lancamentosObj = s.val() || {}; renderizarLancamentos(); agendarAtualizacaoAbas(); });
+            onValue(ref(db, 'amorim/financeiro/pecas_custo'), (s) => { fichasObj = s.val() || {}; renderizarFichas(); });
         });
 
         window.verificarSenha = function() {
             const senhaInput = document.getElementById('inputSenha');
             const rememberCheckbox = document.getElementById('checkboxLembrarSenha');
             if (senhaInput.value === 'panqueca8589') {
-                if (rememberCheckbox.checked) {
-                    localStorage.setItem(REMEMBER_PASSWORD_KEY, 'true');
-                    localStorage.setItem(SAVED_PASSWORD_KEY, senhaInput.value);
-                } else {
-                    localStorage.removeItem(REMEMBER_PASSWORD_KEY);
-                    localStorage.removeItem(SAVED_PASSWORD_KEY);
-                }
+                if (rememberCheckbox.checked) { localStorage.setItem(REMEMBER_PASSWORD_KEY, 'true'); localStorage.setItem(SAVED_PASSWORD_KEY, senhaInput.value); }
+                else { localStorage.removeItem(REMEMBER_PASSWORD_KEY); localStorage.removeItem(SAVED_PASSWORD_KEY); }
                 sessionStorage.setItem('amorim_admin_logged', 'true');
                 document.getElementById('loginScreen').style.display = 'none';
                 document.getElementById('adminPanel').style.display = 'block';
                 switchTab('site', true);
-            } else {
-                mostrarAvisoModal('Acesso Negado', 'Senha incorreta!');
-            }
+            } else mostrarAvisoModal('Acesso Negado', 'Senha incorreta!');
         };
 
         window.switchTab = function(tabName, save = false) {
@@ -1901,70 +1182,26 @@
             atualizarLabelsPeriodo();
             if (tabName === 'estoque') renderEstoqueList();
             if (tabName === 'encomendas') processarEAtualizarEncomendas();
-            if (tabName === 'vendas') { atualizarResumoConsolidadoGeral(); renderizarListaVendasPresenciais(); }
             if (tabName === 'custos') renderizarLancamentos();
-            if (tabName === 'resumo') atualizarPainelFinanceiro();
+            if (tabName === 'vendas' || tabName === 'resumo') agendarAtualizacaoAbas(false);
         };
 
-        window.switchOrderTab = function(subTab, save = false) {
-            currentOrderSubTab = subTab;
-            if (save) sessionStorage.setItem('amorim_subtab', subTab);
-            document.querySelectorAll('.order-sub-btn').forEach(btn => btn.classList.toggle('active', (btn.getAttribute('onclick') || '').includes(`'${subTab}'`)));
-            processarEAtualizarEncomendas();
-        };
+        window.switchOrderTab = (subTab, save = false) => { currentOrderSubTab = subTab; if (save) sessionStorage.setItem('amorim_subtab', subTab); processarEAtualizarEncomendas(); };
+        window.toggleSection = (id, btn) => { const c = document.getElementById(id); const open = c?.classList.contains('open'); document.querySelectorAll('.section-accordion-content.open').forEach(el => el.classList.remove('open')); if (c && !open) { c.classList.add('open'); btn?.classList.add('active'); } };
 
-        window.toggleSection = function(contentId, btnEl) {
-            const content = document.getElementById(contentId);
-            const isOpen = content?.classList.contains('open');
-            document.querySelectorAll('.section-accordion-content.open').forEach(el => el.classList.remove('open'));
-            if (content && !isOpen) { content.classList.add('open'); btnEl?.classList.add('active'); }
-        };
-
-        onValue(ref(db, 'amorim'), (snapshot) => {
-            const data = snapshot.val();
-            if (!data) return;
-            globalData = data;
-            if (data.logo) {
-                ['inputLogoUrl', 'logoPreview', 'loginLogoImg', 'headerLogoImg'].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (!el) return;
-                    if (id === 'inputLogoUrl') el.value = data.logo;
-                    else { el.src = data.logo; el.style.display = 'inline-block'; }
-                });
-            }
-            if (data.brandPhone) document.getElementById('inputBrandPhone').value = data.brandPhone;
-            if (data.photoBgColor && data.photoBgColor !== 'transparent') document.getElementById('adminPhotoBgColor').value = data.photoBgColor;
-            if (data.maintenanceMode !== undefined) document.getElementById('inputMaintenanceMode').checked = data.maintenanceMode;
-            allCategories = data.categories ? (Array.isArray(data.categories) ? data.categories.filter(Boolean) : Object.values(data.categories).filter(Boolean)) : [];
-            allSubgroups = data.subgroups ? (Array.isArray(data.subgroups) ? data.subgroups.filter(Boolean) : Object.values(data.subgroups).filter(Boolean)) : [];
-            allProducts = data.products ? Object.keys(data.products).map(key => ({ id: key, ...data.products[key] })) : [];
-            renderAdminProductsList();
-            renderEstoqueList();
-            sincronizarBaixasEstoquePedidosPagos();
-        });
-
-        window.salvarProduto = function(e) {
+        window.salvarProduto = (e) => {
             e.preventDefault();
-            const title = document.getElementById('prodTitle').value.trim();
-            const price = document.getElementById('prodPrice').value.trim();
+            const title = document.getElementById('prodTitle').value.trim(), price = document.getElementById('prodPrice').value.trim(), image = document.getElementById('prodImage').value.trim();
+            if (!title || !price || !image) return mostrarAvisoModal('Atenção', 'Preencha título, preço e imagem.');
             const stock = Math.max(0, parseInt(document.getElementById('prodStock')?.value, 10) || 0);
             const category = document.getElementById('prodCategorySelect').value || 'Geral';
             const subgroup = document.getElementById('prodSubgroupSelect').value || '';
-            const image = document.getElementById('prodImage').value.trim();
-            const desc = document.getElementById('prodDesc').value.trim();
-            if (!title || !price || !image) return mostrarAvisoModal('Atenção', 'Preencha título, preço e imagem principal.');
             const code = `#${category.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 3) || 'AMR'}-${Math.floor(1000 + Math.random() * 9000)}`;
-            set(push(ref(db, 'amorim/products')), { title, price, stock, category, subgroup, image, description: desc, code, views: 0 }).then(() => {
-                document.getElementById('productForm').reset();
-                document.getElementById('prodStock').value = '0';
-                document.getElementById('mainImgContainer').style.display = 'none';
-                mostrarAvisoModal('Peça Cadastrada', `Código: ${code} • Estoque inicial: ${stock} un.`);
-            });
+            set(push(ref(db, 'amorim/products')), { title, price, stock, category, subgroup, image, description: document.getElementById('prodDesc').value.trim(), code, views: 0 }).then(() => { document.getElementById('productForm').reset(); document.getElementById('prodStock').value = '0'; document.getElementById('mainImgContainer').style.display = 'none'; mostrarAvisoModal('Peça Cadastrada', `Código: ${code}`); });
         };
 
-        window.abrirModalEdicao = function(id) {
-            const p = allProducts.find(item => item.id === id);
-            if (!p) return;
+        window.abrirModalEdicao = (id) => {
+            const p = allProducts.find(i => i.id === id); if (!p) return;
             document.getElementById('modalEditProductId').value = p.id;
             document.getElementById('modalProdTitle').value = p.title || '';
             document.getElementById('modalProdPrice').value = p.price || '';
@@ -1977,231 +1214,119 @@
             document.getElementById('editProductModal').style.display = 'flex';
         };
 
-        window.atualizarProdutoModal = function(e) {
+        window.atualizarProdutoModal = (e) => {
             e.preventDefault();
             const id = document.getElementById('modalEditProductId').value;
             update(ref(db, `amorim/products/${id}`), {
-                title: document.getElementById('modalProdTitle').value.trim(),
-                price: document.getElementById('modalProdPrice').value.trim(),
-                stock: Math.max(0, parseInt(document.getElementById('modalProdStock')?.value, 10) || 0),
-                category: document.getElementById('modalProdCategorySelect').value,
-                subgroup: document.getElementById('modalProdSubgroupSelect').value,
-                image: document.getElementById('modalProdImage').value.trim(),
-                description: document.getElementById('modalProdDesc').value.trim()
-            }).then(() => { fecharModalEdicao(); mostrarAvisoModal('Sucesso', 'Peça e estoque atualizados!'); });
+                title: document.getElementById('modalProdTitle').value.trim(), price: document.getElementById('modalProdPrice').value.trim(),
+                stock: Math.max(0, parseInt(document.getElementById('modalProdStock')?.value, 10) || 0), category: document.getElementById('modalProdCategorySelect').value,
+                subgroup: document.getElementById('modalProdSubgroupSelect').value, image: document.getElementById('modalProdImage').value.trim(), description: document.getElementById('modalProdDesc').value.trim()
+            }).then(() => { fecharModalEdicao(); mostrarAvisoModal('Sucesso', 'Peça atualizada!'); });
         };
 
-        window.salvarLancamento = function(e) {
+        window.salvarLancamento = (e) => {
             e.preventDefault();
-            const dataIso = document.getElementById('lancData').value;
-            const [ano, mes, dia] = dataIso.split('-');
-            const dateStr = `${dia}/${mes}/${ano}`;
-            push(ref(db, 'amorim/financeiro/lancamentos'), {
-                tipo: 'custo',
-                categoria: document.getElementById('lancCategoria').value,
-                classificacaoPE: document.getElementById('lancClassificacaoPE').value,
-                descricao: document.getElementById('lancDescricao').value.trim(),
-                valor: parseMoeda(document.getElementById('lancValor').value),
-                dateStr,
-                timestamp: new Date(dataIso + 'T12:00:00').getTime()
-            }).then(() => { document.getElementById('lancamentoForm').reset(); document.getElementById('lancData').value = dataIso; mostrarAvisoModal('Salvo', 'Custo registrado.'); });
+            const iso = document.getElementById('lancData').value; const [a, m, d] = iso.split('-');
+            push(ref(db, 'amorim/financeiro/lancamentos'), { tipo: 'custo', categoria: document.getElementById('lancCategoria').value, classificacaoPE: document.getElementById('lancClassificacaoPE').value, descricao: document.getElementById('lancDescricao').value.trim(), valor: parseMoeda(document.getElementById('lancValor').value), dateStr: `${d}/${m}/${a}`, timestamp: new Date(iso + 'T12:00:00').getTime() })
+                .then(() => { document.getElementById('lancamentoForm').reset(); document.getElementById('lancData').value = iso; mostrarAvisoModal('Salvo', 'Custo registrado.'); });
         };
 
-        window.salvarReceitaExtra = function(e) {
+        window.salvarReceitaExtra = (e) => {
             e.preventDefault();
-            const dataIso = document.getElementById('recData').value;
-            const [ano, mes, dia] = dataIso.split('-');
-            const dateStr = `${dia}/${mes}/${ano}`;
-            push(ref(db, 'amorim/financeiro/lancamentos'), {
-                tipo: 'receita',
-                categoria: document.getElementById('recCategoria').value,
-                descricao: document.getElementById('recDescricao').value.trim(),
-                valor: parseMoeda(document.getElementById('recValor').value),
-                dateStr,
-                timestamp: new Date(dataIso + 'T12:00:00').getTime()
-            }).then(() => { document.getElementById('receitaExtraForm').reset(); document.getElementById('recData').value = dataIso; mostrarAvisoModal('Salvo', 'Receita extra registrada.'); });
+            const iso = document.getElementById('recData').value; const [a, m, d] = iso.split('-');
+            push(ref(db, 'amorim/financeiro/lancamentos'), { tipo: 'receita', categoria: document.getElementById('recCategoria').value, descricao: document.getElementById('recDescricao').value.trim(), valor: parseMoeda(document.getElementById('recValor').value), dateStr: `${d}/${m}/${a}`, timestamp: new Date(iso + 'T12:00:00').getTime() })
+                .then(() => { document.getElementById('receitaExtraForm').reset(); document.getElementById('recData').value = iso; mostrarAvisoModal('Salvo', 'Receita extra registrada.'); });
         };
 
         function renderizarLancamentos() {
-            const listEl = document.getElementById('listaLancamentos');
-            const recEl = document.getElementById('listaReceitasExtrasVendas');
+            const listEl = document.getElementById('listaLancamentos'), recEl = document.getElementById('listaReceitasExtrasVendas');
             const { mes, ano } = obterPeriodoSelecionado();
-            const entries = Object.entries(lancamentosObj || {}).map(([id, v]) => ({ id, ...v })).filter(v => {
-                const d = extrairPeriodoEDataDeRegistro(v.dateStr || v.date, v.timestamp);
-                return d.mes === mes && d.ano === ano;
-            });
-
-            if (listEl) {
-                const custos = entries.filter(e => e.tipo !== 'receita');
-                listEl.innerHTML = custos.length ? custos.map(c => `<div class="entry-row"><div class="entry-main"><div class="entry-title">${c.descricao || c.categoria}</div><div class="entry-meta"><span class="entry-badge badge-custo">${c.classificacaoPE === 'fixo' ? 'Fixo' : 'Variável'}</span>${c.categoria || ''} • ${c.dateStr || ''}</div></div><div class="entry-amount amount-custo">-${formatMoeda(c.valor)}</div><button class="action-btn delete-btn" onclick="remove(ref(db,'amorim/financeiro/lancamentos/${c.id}'))"><i class="fa-solid fa-trash"></i></button></div>`).join('') : '<div class="loading">Sem custos no período.</div>';
-            }
-            if (recEl) {
-                const recs = entries.filter(e => e.tipo === 'receita');
-                recEl.innerHTML = recs.length ? recs.map(r => `<div class="entry-row"><div class="entry-main"><div class="entry-title">${r.descricao || r.categoria}</div><div class="entry-meta"><span class="entry-badge badge-receita">Receita</span>${r.dateStr || ''}</div></div><div class="entry-amount amount-receita">+${formatMoeda(r.valor)}</div><button class="action-btn delete-btn" onclick="remove(ref(db,'amorim/financeiro/lancamentos/${r.id}'))"><i class="fa-solid fa-trash"></i></button></div>`).join('') : '<div class="loading">Sem receitas extras no período.</div>';
-            }
+            const entries = Object.entries(lancamentosObj || {}).map(([id, v]) => ({ id, ...v })).filter(v => { const d = extrairPeriodoEDataDeRegistro(v.dateStr || v.date, v.timestamp); return d.mes === mes && d.ano === ano; });
+            if (listEl) { const c = entries.filter(e => e.tipo !== 'receita'); listEl.innerHTML = c.length ? c.map(x => `<div class="entry-row"><div class="entry-main"><div class="entry-title">${x.descricao || x.categoria}</div><div class="entry-meta"><span class="entry-badge badge-custo">${x.classificacaoPE === 'fixo' ? 'Fixo' : 'Variável'}</span>${x.dateStr || ''}</div></div><div class="entry-amount amount-custo">-${formatMoeda(x.valor)}</div><button class="action-btn delete-btn" onclick="remove(ref(db,'amorim/financeiro/lancamentos/${x.id}'))"><i class="fa-solid fa-trash"></i></button></div>`).join('') : '<div class="loading">Sem custos no período.</div>'; }
+            if (recEl) { const r = entries.filter(e => e.tipo === 'receita'); recEl.innerHTML = r.length ? r.map(x => `<div class="entry-row"><div class="entry-main"><div class="entry-title">${x.descricao || x.categoria}</div><div class="entry-meta"><span class="entry-badge badge-receita">Receita</span>${x.dateStr || ''}</div></div><div class="entry-amount amount-receita">+${formatMoeda(x.valor)}</div><button class="action-btn delete-btn" onclick="remove(ref(db,'amorim/financeiro/lancamentos/${x.id}'))"><i class="fa-solid fa-trash"></i></button></div>`).join('') : '<div class="loading">Sem receitas extras no período.</div>'; }
         }
 
-        window.calcularSimulacaoPeca = function() {
-            const peso = parseFloat(document.getElementById('pecaPesoGramas')?.value) || 0;
-            const v10kg = parseMoeda(document.getElementById('pecaValor10kg')?.value);
-            const argila = (peso / 10000) * v10kg;
-            const horas = parseFloat(document.getElementById('pecaTempoHoras')?.value) || 0;
-            const vHora = parseMoeda(document.getElementById('pecaValorHora')?.value);
-            const mao = horas * vHora;
-            const queima = parseMoeda(document.getElementById('pecaQueima')?.value);
-            const insumos = parseMoeda(document.getElementById('pecaInsumos')?.value);
-            const margem = parseFloat(document.getElementById('pecaMargem')?.value) || 0;
-            const total = argila + mao + queima + insumos;
-            const sugerido = total * (1 + margem / 100);
+        window.calcularSimulacaoPeca = () => {
+            const argila = ((parseFloat(document.getElementById('pecaPesoGramas')?.value) || 0) / 10000) * parseMoeda(document.getElementById('pecaValor10kg')?.value);
+            const mao = (parseFloat(document.getElementById('pecaTempoHoras')?.value) || 0) * parseMoeda(document.getElementById('pecaValorHora')?.value);
+            const total = argila + mao + parseMoeda(document.getElementById('pecaQueima')?.value) + parseMoeda(document.getElementById('pecaInsumos')?.value);
+            const sugerido = total * (1 + (parseFloat(document.getElementById('pecaMargem')?.value) || 0) / 100);
             if (document.getElementById('pecaArgila')) document.getElementById('pecaArgila').value = formatMoeda(argila);
             if (document.getElementById('pecaMaoDeObra')) document.getElementById('pecaMaoDeObra').value = formatMoeda(mao);
             if (document.getElementById('simCustoTotal')) document.getElementById('simCustoTotal').textContent = formatMoeda(total);
             if (document.getElementById('simPrecoSugerido')) document.getElementById('simPrecoSugerido').textContent = formatMoeda(sugerido);
         };
 
-        window.salvarFichaPeca = function(e) {
-            e.preventDefault();
-            push(ref(db, 'amorim/financeiro/pecas_custo'), {
-                nome: document.getElementById('pecaNome').value.trim(),
-                custoTotal: parseMoeda(document.getElementById('simCustoTotal').textContent),
-                precoSugerido: parseMoeda(document.getElementById('simPrecoSugerido').textContent)
-            }).then(() => { document.getElementById('custoPecaForm').reset(); calcularSimulacaoPeca(); mostrarAvisoModal('Salvo', 'Ficha de custo salva.'); });
-        };
+        window.salvarFichaPeca = (e) => { e.preventDefault(); push(ref(db, 'amorim/financeiro/pecas_custo'), { nome: document.getElementById('pecaNome').value.trim(), custoTotal: parseMoeda(document.getElementById('simCustoTotal').textContent), precoSugerido: parseMoeda(document.getElementById('simPrecoSugerido').textContent) }).then(() => { document.getElementById('custoPecaForm').reset(); calcularSimulacaoPeca(); }); };
+        function renderizarFichas() { const el = document.getElementById('listaFichasPeca'); if (!el) return; const items = Object.entries(fichasObj || {}); el.innerHTML = items.length ? items.map(([id, f]) => `<div class="entry-row"><div class="entry-main"><div class="entry-title">${f.nome}</div><div class="entry-meta">Custo: ${formatMoeda(f.custoTotal)} • Sugerido: ${formatMoeda(f.precoSugerido)}</div></div><button class="action-btn delete-btn" onclick="remove(ref(db,'amorim/financeiro/pecas_custo/${id}'))"><i class="fa-solid fa-trash"></i></button></div>`).join('') : '<div class="loading">Nenhuma ficha salva.</div>'; }
 
-        function renderizarFichas() {
-            const el = document.getElementById('listaFichasPeca');
-            if (!el) return;
-            const items = Object.entries(fichasObj || {});
-            el.innerHTML = items.length ? items.map(([id, f]) => `<div class="entry-row"><div class="entry-main"><div class="entry-title">${f.nome}</div><div class="entry-meta">Custo: ${formatMoeda(f.custoTotal)} • Sugerido: ${formatMoeda(f.precoSugerido)}</div></div><button class="action-btn delete-btn" onclick="remove(ref(db,'amorim/financeiro/pecas_custo/${id}'))"><i class="fa-solid fa-trash"></i></button></div>`).join('') : '<div class="loading">Nenhuma ficha salva.</div>';
-        }
-
-        window.confirmarVendaPresencialCalculadora = async function(alvo) {
+        window.confirmarVendaPresencialCalculadora = async () => {
             if (!calcItemsRapido.length) return mostrarAvisoModal('Atenção', 'Adicione ao menos uma peça.');
-            const chkPix = document.getElementById('chkPixDinheiroRapido');
-            const descontoPct = chkPix?.checked ? (parseFloat(presencialConfig.descontoPixDinheiroPct) || 0) : 0;
-            const fator = 1 - descontoPct / 100;
-            const now = new Date();
-            const dateStr = now.toLocaleDateString('pt-BR');
-            const monthYear = `${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
-            const year = String(now.getFullYear());
-            const baseTs = now.getTime();
-            const promessas = [];
-            let totalLancado = 0, totalUnidades = 0;
-
+            const descPct = document.getElementById('chkPixDinheiroRapido')?.checked ? (parseFloat(presencialConfig.descontoPixDinheiroPct) || 0) : 0;
+            const fator = 1 - descPct / 100;
+            const now = new Date(), dateStr = now.toLocaleDateString('pt-BR'), monthYear = `${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`, year = String(now.getFullYear()), baseTs = now.getTime();
+            const promessas = []; let totalLancado = 0, totalUnidades = 0;
             calcItemsRapido.forEach((item, idx) => {
-                const unitPres = Math.ceil(Math.max(0, item.precoBaseOnline * (1 + (parseFloat(presencialConfig.ajustePresencialPct) || 0) / 100)));
-                const unitFinal = Math.ceil(Math.max(0, unitPres * fator));
-                for (let u = 0; u < item.qtd; u++) {
-                    totalLancado += unitFinal;
-                    totalUnidades += 1;
+                const u = Math.ceil(Math.max(0, item.precoBaseOnline * (1 + (parseFloat(presencialConfig.ajustePresencialPct) || 0) / 100) * fator));
+                for (let q = 0; q < item.qtd; q++) {
+                    totalLancado += u; totalUnidades += 1;
                     const saleRef = push(ref(db, 'amorim/presencial_sales'));
-                    promessas.push(set(saleRef, { productId: item.productId, title: item.title, code: item.code, price: formatMoeda(unitFinal), timestamp: baseTs + idx * 10 + u, dateStr, monthYear, year })
+                    promessas.push(set(saleRef, { productId: item.productId, title: item.title, code: item.code, price: formatMoeda(u), timestamp: baseTs + idx * 10 + q, dateStr, monthYear, year })
                         .then(() => descontarEstoquePorChave(`pres_${saleRef.key}`, [{ productId: item.productId, code: item.code, title: item.title, qtd: 1 }])));
                 }
             });
-
             await Promise.all(promessas);
-            calcItemsRapido = [];
-            atualizarResumoCalculadoraPresencial('rapido');
-            mostrarAvisoModal('Venda Presencial Lançada', `${totalUnidades} peça(s) descontada(s) do estoque • Total: ${formatMoeda(totalLancado)}`);
+            calcItemsRapido = []; atualizarResumoCalculadoraPresencial();
+            mostrarAvisoModal('Venda Presencial Lançada', `${totalUnidades} peça(s) • Total: ${formatMoeda(totalLancado)}`);
         };
 
         window.setModoFiltroPresencial = (m) => { modoFiltroPresencial = m; document.getElementById('btnFiltroPresencialMes')?.classList.toggle('active', m === 'mes'); document.getElementById('btnFiltroPresencialTodos')?.classList.toggle('active', m === 'todos'); renderizarListaVendasPresenciais(); };
-        window.renderizarListaVendasPresenciais = function() {
-            const el = document.getElementById('listaVendasPresenciais');
-            if (!el) return;
+        window.renderizarListaVendasPresenciais = () => {
+            const el = document.getElementById('listaVendasPresenciais'); if (!el) return;
             const { mes, ano } = obterPeriodoSelecionado();
-            const rows = Object.entries(allPresencialSales || {}).map(([id, s]) => ({ id, ...s })).filter(s => {
-                if (modoFiltroPresencial === 'todos') return true;
-                const d = extrairPeriodoEDataDeRegistro(s.dateStr, s.timestamp);
-                return d.mes === mes && d.ano === ano;
-            }).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-            el.innerHTML = rows.length ? rows.map(r => `<div class="entry-row"><div class="entry-main"><div class="entry-title">${r.title || 'Peça'}</div><div class="entry-meta">${r.code || ''} • ${r.dateStr || ''}</div></div><div class="entry-amount amount-receita">${r.price}</div><button class="action-btn delete-btn" onclick="remove(ref(db,'amorim/presencial_sales/${r.id}'))"><i class="fa-solid fa-trash"></i></button></div>`).join('') : '<div class="loading">Nenhuma venda presencial no período.</div>';
+            const rows = Object.entries(allPresencialSales || {}).map(([id, s]) => ({ id, ...s })).filter(s => modoFiltroPresencial === 'todos' || (extrairPeriodoEDataDeRegistro(s.dateStr, s.timestamp).mes === mes && extrairPeriodoEDataDeRegistro(s.dateStr, s.timestamp).ano === ano)).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+            el.innerHTML = rows.length ? rows.map(r => `<div class="entry-row"><div class="entry-main"><div class="entry-title">${r.title || 'Peça'}</div><div class="entry-meta">${r.code || ''} • ${r.dateStr || ''}</div></div><div class="entry-amount amount-receita">${r.price}</div><button class="action-btn delete-btn" onclick="remove(ref(db,'amorim/presencial_sales/${r.id}'))"><i class="fa-solid fa-trash"></i></button></div>`).join('') : '<div class="loading">Nenhuma venda presencial.</div>';
         };
 
-        window.atualizarStatusPedido = function(orderId, statusText, trackingText = null) {
+        window.atualizarStatusPedido = (orderId, statusText, trackingText = null) => {
             const updates = { status: statusText, hasProblem: false, originalTab: null };
             if (trackingText) updates.trackingStatus = trackingText;
-            const targetPath = rawOrders1[orderId] ? `amorim/orders/${orderId}` : `orders/${orderId}`;
-            update(ref(db, targetPath), updates).then(() => { sincronizarBaixasEstoquePedidosPagos(); mostrarAvisoModal('Atualizado', `Status: ${statusText}`); });
+            update(ref(db, `${rawOrders1[orderId] ? 'amorim/orders' : 'orders'}/${orderId}`), updates).then(() => { sincronizarBaixasEstoquePedidosPagos(); mostrarAvisoModal('Atualizado', `Status: ${statusText}`); });
         };
 
         window.mostrarAvisoModal = (t, m) => { document.getElementById('alertModalTitle').textContent = t; document.getElementById('alertModalMsg').textContent = m; document.getElementById('customAlertModal').style.display = 'flex'; };
         window.fecharModalEdicao = () => { document.getElementById('editProductModal').style.display = 'none'; };
-        window.abrirModalVendaPresencialRapida = () => { document.getElementById('quickPresencialModal').style.display = 'flex'; atualizarResumoCalculadoraPresencial('rapido'); };
+        window.abrirModalVendaPresencialRapida = () => { document.getElementById('quickPresencialModal').style.display = 'flex'; atualizarResumoCalculadoraPresencial(); };
         window.fecharModalVendaPresencialRapida = () => { document.getElementById('quickPresencialModal').style.display = 'none'; };
         window.abrirModalRegrasPresenciais = () => { document.getElementById('regrasPresenciaisModal').style.display = 'flex'; };
         window.fecharModalRegrasPresenciais = () => { document.getElementById('regrasPresenciaisModal').style.display = 'none'; };
-        window.salvarConfigPresencial = () => {
-            presencialConfig = { ajustePresencialPct: parseFloat(document.getElementById('configAjustePresencialPct').value) || 0, descontoPixDinheiroPct: parseFloat(document.getElementById('configDescontoPixDinheiroPct').value) || 0 };
-            set(ref(db, 'amorim/presencial_config'), presencialConfig).then(() => { fecharModalRegrasPresenciais(); mostrarAvisoModal('Salvo', 'Regras atualizadas.'); });
-        };
-        window.mascaraMoeda = (input) => {
-            const v = input.value.replace(/\D/g, '');
-            if (!v) { input.value = ''; return; }
-            const n = (parseInt(v, 10) / 100).toFixed(2).split('.');
-            input.value = `R$ ${n[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${n[1]}`;
-        };
-        window.filtrarSugestoesPresencial = () => {
-            const input = document.getElementById('inputCodigoPresencialRapido');
-            const sug = document.getElementById('sugestoesPresencialRapido');
-            const termo = normalizarTexto(input?.value || '');
-            if (!sug || !termo) { sug?.classList.remove('active'); return; }
-            const matches = allProducts.filter(p => normalizarTexto(p.title).includes(termo) || normalizarTexto(p.code).includes(termo)).slice(0, 8);
-            sug.innerHTML = matches.map(p => `<button type="button" class="calc-suggestion-item" onclick="selecionarProdutoSugeridoPresencial('${p.id}')"><span><b>${p.title}</b> (${p.code || ''})</span><span>${p.price}</span></button>`).join('');
-            sug.classList.add('active');
-        };
-        window.selecionarProdutoSugeridoPresencial = (id) => {
-            const p = allProducts.find(x => x.id === id);
-            if (!p) return;
-            const ex = calcItemsRapido.find(i => i.productId === p.id);
-            if (ex) ex.qtd += 1; else calcItemsRapido.push({ productId: p.id, title: p.title, code: p.code || '', precoBaseOnline: parseMoeda(p.price), qtd: 1 });
-            document.getElementById('sugestoesPresencialRapido')?.classList.remove('active');
-            atualizarResumoCalculadoraPresencial('rapido');
-        };
-        window.limparCalculadoraPresencial = () => { calcItemsRapido = []; atualizarResumoCalculadoraPresencial('rapido'); };
+        window.salvarConfigPresencial = () => { presencialConfig = { ajustePresencialPct: parseFloat(document.getElementById('configAjustePresencialPct').value) || 0, descontoPixDinheiroPct: parseFloat(document.getElementById('configDescontoPixDinheiroPct').value) || 0 }; set(ref(db, 'amorim/presencial_config'), presencialConfig).then(() => { fecharModalRegrasPresenciais(); mostrarAvisoModal('Salvo', 'Regras atualizadas.'); }); };
+        window.mascaraMoeda = (input) => { const v = input.value.replace(/\D/g, ''); if (!v) { input.value = ''; return; } const n = (parseInt(v, 10) / 100).toFixed(2).split('.'); input.value = `R$ ${n[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.')},${n[1]}`; };
+        window.filtrarSugestoesPresencial = () => { const t = normalizarTexto(document.getElementById('inputCodigoPresencialRapido')?.value || ''), s = document.getElementById('sugestoesPresencialRapido'); if (!s || !t) { s?.classList.remove('active'); return; } s.innerHTML = allProducts.filter(p => normalizarTexto(p.title).includes(t) || normalizarTexto(p.code).includes(t)).slice(0, 8).map(p => `<button type="button" class="calc-suggestion-item" onclick="selecionarProdutoSugeridoPresencial('${p.id}')"><span><b>${p.title}</b> (${p.code || ''})</span><span>${p.price}</span></button>`).join(''); s.classList.add('active'); };
+        window.selecionarProdutoSugeridoPresencial = (id) => { const p = allProducts.find(x => x.id === id); if (!p) return; const ex = calcItemsRapido.find(i => i.productId === p.id); if (ex) ex.qtd += 1; else calcItemsRapido.push({ productId: p.id, title: p.title, code: p.code || '', precoBaseOnline: parseMoeda(p.price), qtd: 1 }); document.getElementById('sugestoesPresencialRapido')?.classList.remove('active'); atualizarResumoCalculadoraPresencial(); };
+        window.limparCalculadoraPresencial = () => { calcItemsRapido = []; atualizarResumoCalculadoraPresencial(); };
         window.atualizarResumoCalculadoraPresencial = () => {
-            const box = document.getElementById('calcItemsRapido');
-            const chk = document.getElementById('chkPixDinheiroRapido');
-            const descPct = chk?.checked ? (parseFloat(presencialConfig.descontoPixDinheiroPct) || 0) : 0;
+            const box = document.getElementById('calcItemsRapido'), descPct = document.getElementById('chkPixDinheiroRapido')?.checked ? (parseFloat(presencialConfig.descontoPixDinheiroPct) || 0) : 0;
             let sub = 0;
-            if (box) {
-                box.innerHTML = calcItemsRapido.length ? calcItemsRapido.map(i => {
-                    const u = Math.ceil(Math.max(0, i.precoBaseOnline * (1 + (parseFloat(presencialConfig.ajustePresencialPct) || 0) / 100)));
-                    sub += u * i.qtd;
-                    return `<div class="calc-item-row"><b>${i.title}</b><span>${i.qtd}x • ${formatMoeda(u * i.qtd)}</span></div>`;
-                }).join('') : '<div style="text-align:center;font-size:0.76rem;color:var(--accent-purple);">Nenhuma peça adicionada.</div>';
-            }
+            if (box) box.innerHTML = calcItemsRapido.length ? calcItemsRapido.map(i => { const u = Math.ceil(Math.max(0, i.precoBaseOnline * (1 + (parseFloat(presencialConfig.ajustePresencialPct) || 0) / 100))); sub += u * i.qtd; return `<div class="calc-item-row"><b>${i.title}</b><span>${i.qtd}x • ${formatMoeda(u * i.qtd)}</span></div>`; }).join('') : '<div style="text-align:center;font-size:0.76rem;color:var(--accent-purple);">Nenhuma peça.</div>';
             const total = Math.ceil(sub * (1 - descPct / 100));
             if (document.getElementById('calcSubtotalRapido')) document.getElementById('calcSubtotalRapido').textContent = formatMoeda(sub);
             if (document.getElementById('calcDescontoRapido')) document.getElementById('calcDescontoRapido').textContent = `- ${formatMoeda(Math.max(0, sub - total))}`;
             if (document.getElementById('calcTotalRapido')) document.getElementById('calcTotalRapido').textContent = formatMoeda(total);
         };
-        window.renderAdminProductsList = () => {
-            const listEl = document.getElementById('adminProductsList');
-            if (!listEl) return;
-            const termo = normalizarTexto(document.getElementById('inputBuscaPeca')?.value || '');
-            const filtered = allProducts.filter(p => !termo || normalizarTexto(p.title).includes(termo) || normalizarTexto(p.code).includes(termo));
-            listEl.innerHTML = filtered.map(p => `<div class="admin-row"><div class="admin-row-info"><div class="admin-thumb-container"><img src="${p.image || ''}" class="admin-thumb"></div><div><b>${p.title}</b><div style="font-size:0.73rem;color:var(--accent-purple);">${p.price} • Estoque: <b>${getStockNumber(p)} un.</b> • ${p.code || ''}</div></div></div><div class="admin-actions"><button class="action-btn edit-btn" onclick="abrirModalEdicao('${p.id}')"><i class="fa-solid fa-pen"></i></button><button class="action-btn delete-btn" onclick="remove(ref(db,'amorim/products/${p.id}'))"><i class="fa-solid fa-trash"></i></button></div></div>`).join('');
-        };
-        window.processarEAtualizarEncomendas = () => {
-            const c = document.getElementById('ordersListContainer');
-            if (!c) return;
-            const busca = normalizarTexto(document.getElementById('inputBuscaEncomendaGlobal')?.value || '');
-            const orders = Object.keys(cachedOrders).map(k => ({ id: k, ...cachedOrders[k] })).filter(o => !busca || normalizarTexto(o.id).includes(busca) || normalizarTexto(o.clientName).includes(busca));
-            c.innerHTML = orders.length ? orders.map(o => `<div class="order-card"><div class="order-header-row"><b>#${o.id.slice(-6).toUpperCase()}</b><span>${o.status || 'Aguardando'}</span></div><div><b>${o.clientName || 'Cliente'}</b></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn-mini-action" onclick="atualizarStatusPedido('${o.id}','Pedido Enviado','Em Trânsito')">Marcar Enviado (Baixa Estoque)</button></div></div>`).join('') : '<div class="loading">Nenhuma encomenda.</div>';
-        };
-        window.salvarLogo = () => update(ref(db, 'amorim'), { logo: document.getElementById('inputLogoUrl').value }).then(() => mostrarAvisoModal('Sucesso', 'Logo atualizada.'));
-        window.toggleMaintenanceMode = () => update(ref(db, 'amorim'), { maintenanceMode: document.getElementById('inputMaintenanceMode').checked });
-        window.setTransparentPhotoBg = () => update(ref(db, 'amorim'), { photoBgColor: 'transparent' }).then(() => mostrarAvisoModal('Sucesso', 'Fundo transparente ativado.'));
-        window.salvarCorFundoFotos = () => update(ref(db, 'amorim'), { photoBgColor: document.getElementById('adminPhotoBgColor').value }).then(() => mostrarAvisoModal('Sucesso', 'Cor de fundo salva.'));
-        window.salvarTelefoneMarca = () => update(ref(db, 'amorim'), { brandPhone: document.getElementById('inputBrandPhone').value }).then(() => mostrarAvisoModal('Sucesso', 'WhatsApp salvo.'));
+        window.renderAdminProductsList = () => { const l = document.getElementById('adminProductsList'); if (!l) return; const t = normalizarTexto(document.getElementById('inputBuscaPeca')?.value || ''); l.innerHTML = allProducts.filter(p => !t || normalizarTexto(p.title).includes(t) || normalizarTexto(p.code).includes(t)).map(p => `<div class="admin-row"><div class="admin-row-info"><div class="admin-thumb-container"><img src="${p.image || ''}" class="admin-thumb" loading="lazy"></div><div><b>${p.title}</b><div style="font-size:0.73rem;color:var(--accent-purple);">${p.price} • Estoque: <b>${getStockNumber(p)} un.</b> • ${p.code || ''}</div></div></div><div class="admin-actions"><button class="action-btn edit-btn" onclick="abrirModalEdicao('${p.id}')"><i class="fa-solid fa-pen"></i></button><button class="action-btn delete-btn" onclick="remove(ref(db,'amorim/products/${p.id}'))"><i class="fa-solid fa-trash"></i></button></div></div>`).join(''); };
+        window.processarEAtualizarEncomendas = () => { const c = document.getElementById('ordersListContainer'); if (!c) return; const b = normalizarTexto(document.getElementById('inputBuscaEncomendaGlobal')?.value || ''); const orders = Object.keys(cachedOrders).map(k => ({ id: k, ...cachedOrders[k] })).filter(o => !b || normalizarTexto(o.id).includes(b) || normalizarTexto(o.clientName).includes(b)); c.innerHTML = orders.length ? orders.map(o => `<div class="order-card"><div class="order-header-row"><b>#${o.id.slice(-6).toUpperCase()}</b><span>${o.status || 'Aguardando'}</span></div><div><b>${o.clientName || 'Cliente'}</b></div><button class="btn-mini-action" onclick="atualizarStatusPedido('${o.id}','Pedido Enviado','Em Trânsito')">Marcar Enviado</button></div>`).join('') : '<div class="loading">Nenhuma encomenda.</div>'; };
+        window.salvarLogo = () => update(ref(db, 'amorim'), { logo: document.getElementById('inputLogoUrl').value });
+        window.toggleMaintenanceMode = () => set(ref(db, 'amorim/maintenanceMode'), document.getElementById('inputMaintenanceMode').checked);
+        window.setTransparentPhotoBg = () => set(ref(db, 'amorim/photoBgColor'), 'transparent');
+        window.salvarCorFundoFotos = () => set(ref(db, 'amorim/photoBgColor'), document.getElementById('adminPhotoBgColor').value);
+        window.salvarTelefoneMarca = () => set(ref(db, 'amorim/brandPhone'), document.getElementById('inputBrandPhone').value);
         window.converterArquivoParaBase64 = (inp, tipo) => { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = e => { if (tipo === 'logo') { document.getElementById('inputLogoUrl').value = e.target.result; document.getElementById('logoPreview').src = e.target.result; } else { document.getElementById('prodImage').value = e.target.result; document.getElementById('mainImgPreview').src = e.target.result; document.getElementById('mainImgContainer').style.display = 'flex'; } }; r.readAsDataURL(f); };
         window.converterArquivoParaBase64Modal = (inp) => { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = e => { document.getElementById('modalProdImage').value = e.target.result; document.getElementById('modalMainImgPreview').src = e.target.result; document.getElementById('modalMainImgContainer').style.display = 'flex'; }; r.readAsDataURL(f); };
-        window.gerarPortfolioPDF = () => window.print();
-        window.baixarPdfEtiquetasCodigoBarras = () => window.print();
-        window.imprimirEtiquetasCodigoBarras = () => { document.body.classList.add('printing-labels'); window.print(); document.body.classList.remove('printing-labels'); };
-        window.abrirLeitorCameraRapido = () => { document.getElementById('cameraScannerRapidoWrapper').style.display = 'block'; };
+        window.gerarPortfolioPDF = async () => { await window.loadScriptOnce('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'); window.print(); };
+        window.baixarPdfEtiquetasCodigoBarras = async () => { await window.loadScriptOnce('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'); window.print(); };
+        window.imprimirEtiquetasCodigoBarras = async () => { await window.loadScriptOnce('https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js'); document.body.classList.add('printing-labels'); window.print(); document.body.classList.remove('printing-labels'); };
+        window.abrirLeitorCameraRapido = async () => { await window.loadScriptOnce('https://unpkg.com/html5-qrcode'); document.getElementById('cameraScannerRapidoWrapper').style.display = 'block'; };
         window.fecharLeitorCameraRapido = () => { document.getElementById('cameraScannerRapidoWrapper').style.display = 'none'; };
     </script>
 </body>
