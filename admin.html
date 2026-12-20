@@ -120,9 +120,8 @@
         .kpi-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
         @media (min-width: 600px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (min-width: 820px) { .kpi-grid-4 { grid-template-columns: repeat(4, 1fr); } .kpi-grid-3 { grid-template-columns: repeat(3, 1fr); } }
-        .kpi-card { background: var(--bg-yellow); border-radius: 12px; padding: 12px 14px; border: 1px solid rgba(74, 58, 99, 0.14); display: flex; flex-direction: column; gap: 3px; }
-        .section-box .kpi-card { background: var(--bg-yellow); }
-        #tab-resumo .kpi-card { background: var(--white); box-shadow: var(--shadow); }
+        .kpi-card { background: var(--white); border-radius: 12px; padding: 12px 14px; border: 1px solid rgba(74, 58, 99, 0.14); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 3px; }
+        .section-box .kpi-card { background: var(--bg-yellow); box-shadow: none; }
         .kpi-label { font-size: 0.73rem; font-weight: 700; color: var(--accent-purple); text-transform: uppercase; letter-spacing: 0.4px; }
         .kpi-value { font-size: 1.22rem; font-weight: 700; color: var(--primary-purple); }
         .kpi-sub { font-size: 0.73rem; color: var(--text-dark); opacity: 0.82; }
@@ -155,9 +154,6 @@
         .stock-step-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.25); background: var(--white); color: var(--primary-purple); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
         .stock-step-btn:hover { background: var(--primary-purple); color: var(--white); }
         .stock-qty-input { width: 54px; text-align: center; padding: 4px 4px; border-radius: 8px; border: 1px solid rgba(74, 58, 99, 0.25); background: var(--white); color: var(--primary-purple); font-weight: 700; font-size: 0.82rem; }
-
-        .sub-panel { margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(74, 58, 99, 0.18); }
-        .sub-panel-title { font-size: 0.86rem; font-weight: 700; color: var(--primary-purple); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
         .order-sub-tabs { display: flex; gap: 6px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; }
         .order-sub-btn { background: var(--white); border: 1px solid rgba(74, 58, 99, 0.2); padding: 6px 12px; border-radius: 10px; font-size: 0.78rem; font-weight: 600; color: var(--primary-purple); cursor: pointer; white-space: nowrap; }
@@ -205,7 +201,7 @@
         .btn-modal-thin, .btn-modal-cancel { padding: 9px 14px; font-size: 0.82rem; border-radius: 10px; font-weight: 700; cursor: pointer; border: 1px solid rgba(74, 58, 99, 0.14); background: var(--bg-yellow); color: var(--primary-purple); width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; }
         .btn-secondary-modern { background: var(--accent-purple); color: white; border: none; padding: 12px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; box-shadow: var(--shadow); }
 
-        .portfolio-top-bar { background: var(--white); border: 1px solid rgba(74, 58, 99, 0.15); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow); gap: 12px; }
+        .portfolio-top-bar { background: var(--white); border: 1px solid rgba(74, 58, 99, 0.15); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow); gap: 12px; }
         .portfolio-top-title { font-size: 0.9rem; font-weight: 700; color: var(--primary-purple); font-family: 'Playfair Display', serif; }
         .portfolio-top-desc { font-size: 0.73rem; color: var(--accent-purple); }
         .btn-portfolio-elegant { background: transparent; color: var(--primary-purple); border: 1.5px solid rgba(74, 58, 99, 0.3); padding: 8px 14px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
@@ -373,6 +369,12 @@
                     <button class="btn-portfolio-elegant" onclick="gerarPortfolioPDF()"><i class="fa-solid fa-download"></i> Gerar PDF</button>
                 </div>
 
+                <div class="kpi-grid kpi-grid-3">
+                    <div class="kpi-card"><span class="kpi-label">Unidades em Estoque</span><span id="kpiEstoqueTotalUnidades" class="kpi-value">0 un.</span><span class="kpi-sub">Soma de todas as peças</span></div>
+                    <div class="kpi-card"><span class="kpi-label">Peças Disponíveis</span><span id="kpiEstoqueItensDisponiveis" class="kpi-value">0</span><span class="kpi-sub">Com saldo maior que zero</span></div>
+                    <div class="kpi-card"><span class="kpi-label">Zeradas / Críticas</span><span id="kpiEstoqueCriticos" class="kpi-value" style="color: var(--danger-text);">0</span><span class="kpi-sub">Saldo 0 ou até 2 un.</span></div>
+                </div>
+
                 <button class="section-accordion-btn" onclick="toggleSection('cadastrarPecaContent', this)">
                     <span><i class="fa-solid fa-plus-circle" style="margin-right: 8px;"></i> Cadastrar Peça</span>
                     <i class="fa-solid fa-chevron-down"></i>
@@ -402,13 +404,13 @@
                 </div>
 
                 <button class="section-accordion-btn" onclick="toggleSection('pecasCadastradasContent', this)">
-                    <span><i class="fa-solid fa-boxes-stacked" style="margin-right: 8px;"></i> Peças Cadastradas & Ajuste de Estoque</span>
+                    <span><i class="fa-solid fa-boxes-stacked" style="margin-right: 8px;"></i> Ajuste de Estoque</span>
                     <i class="fa-solid fa-chevron-down"></i>
                 </button>
                 <div id="pecasCadastradasContent" class="section-accordion-content open">
                     <div class="section-box" style="margin-bottom: 0;">
                         <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
-                            <h2 class="section-title" style="margin-bottom: 0;"><i class="fa-solid fa-boxes-stacked"></i> Peças Cadastradas</h2>
+                            <h2 class="section-title" style="margin-bottom: 0;"><i class="fa-solid fa-boxes-stacked"></i> Ajuste de Estoque</h2>
                             <div style="display: flex; gap: 6px; flex-wrap: wrap;">
                                 <button type="button" id="btnFiltroEstoqueTodos" class="btn-mini-action active" onclick="setFiltroEstoque('todos')">Todas</button>
                                 <button type="button" id="btnFiltroEstoqueAlerta" class="btn-mini-action" onclick="setFiltroEstoque('alerta')">Baixo / Zerado</button>
@@ -420,36 +422,6 @@
                             <input type="text" id="inputBuscaPeca" class="search-input" placeholder="Buscar por nome, grupo ou código..." oninput="renderAdminProductsList()">
                         </div>
                         <div class="admin-list" id="adminProductsList"><div class="loading">A carregar peças...</div></div>
-                    </div>
-                </div>
-
-                <button class="section-accordion-btn" onclick="toggleSection('controleEstoqueContent', this)">
-                    <span><i class="fa-solid fa-warehouse" style="margin-right: 8px;"></i> Controle de Estoque</span>
-                    <i class="fa-solid fa-chevron-down"></i>
-                </button>
-                <div id="controleEstoqueContent" class="section-accordion-content open">
-                    <div class="section-box" style="margin-bottom: 0;">
-                        <h2 class="section-title"><i class="fa-solid fa-warehouse"></i> Controle de Estoque</h2>
-                        <div class="kpi-grid kpi-grid-3">
-                            <div class="kpi-card"><span class="kpi-label">Unidades em Estoque</span><span id="kpiEstoqueTotalUnidades" class="kpi-value">0 un.</span><span class="kpi-sub">Soma de todas as peças</span></div>
-                            <div class="kpi-card"><span class="kpi-label">Peças Disponíveis</span><span id="kpiEstoqueItensDisponiveis" class="kpi-value">0</span><span class="kpi-sub">Com saldo maior que zero</span></div>
-                            <div class="kpi-card"><span class="kpi-label">Zeradas / Críticas</span><span id="kpiEstoqueCriticos" class="kpi-value" style="color: var(--danger-text);">0</span><span class="kpi-sub">Saldo 0 ou até 2 un.</span></div>
-                        </div>
-                        <p class="field-helper">Vendas presenciais e pedidos online confirmados descontam automaticamente deste saldo.</p>
-
-                        <div class="sub-panel">
-                            <div class="sub-panel-title">
-                                <span><i class="fa-solid fa-scale-balanced"></i> Saldo por Peça</span>
-                                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                                    <button type="button" id="btnSubEstoqueAlerta" class="btn-mini-action active" onclick="setSubSaldoFiltro('alerta')">Baixo / Zerado</button>
-                                    <button type="button" id="btnSubEstoqueOk" class="btn-mini-action" onclick="setSubSaldoFiltro('ok')">Em estoque</button>
-                                    <button type="button" id="btnSubEstoqueTodos" class="btn-mini-action" onclick="setSubSaldoFiltro('todos')">Todos</button>
-                                </div>
-                            </div>
-                            <div id="estoqueSaldoSubList" class="entry-list" style="max-height: 280px;">
-                                <div class="loading">A carregar saldo...</div>
-                            </div>
-                        </div>
                     </div>
                 </div>
 
@@ -872,7 +844,6 @@
         let currentOrderSubTab = sessionStorage.getItem('amorim_subtab') || 'aguardando_pagamento';
         let modoFiltroPresencial = 'mes';
         let filtroEstoqueAtual = 'todos';
-        let filtroSubSaldoAtual = 'alerta';
 
         let chartFinanceInstance = null;
         let cachedOrders = {}, rawOrders1 = {}, rawOrders2 = {};
@@ -1070,41 +1041,15 @@
             renderAdminProductsList();
         };
 
-        window.setSubSaldoFiltro = (f) => {
-            filtroSubSaldoAtual = f;
-            document.getElementById('btnSubEstoqueAlerta')?.classList.toggle('active', f === 'alerta');
-            document.getElementById('btnSubEstoqueOk')?.classList.toggle('active', f === 'ok');
-            document.getElementById('btnSubEstoqueTodos')?.classList.toggle('active', f === 'todos');
-            renderControleEstoque();
-        };
-
         window.ajustarEstoqueDelta = (id, delta) => runTransaction(ref(db, `amorim/products/${id}/stock`), (c) => Math.max(0, (parseInt(c, 10) || 0) + delta));
         window.definirEstoqueExato = (id, val) => update(ref(db, `amorim/products/${id}`), { stock: Math.max(0, parseInt(val, 10) || 0) });
 
-        window.renderControleEstoque = function() {
+        window.renderKpisEstoqueCatalogo = function() {
             let totalUnidades = 0, disponiveis = 0, criticos = 0;
             allProducts.forEach(p => { const s = getStockNumber(p); totalUnidades += s; if (s > 0) disponiveis += 1; if (s <= 2) criticos += 1; });
             if (document.getElementById('kpiEstoqueTotalUnidades')) document.getElementById('kpiEstoqueTotalUnidades').textContent = `${totalUnidades} un.`;
             if (document.getElementById('kpiEstoqueItensDisponiveis')) document.getElementById('kpiEstoqueItensDisponiveis').textContent = String(disponiveis);
             if (document.getElementById('kpiEstoqueCriticos')) document.getElementById('kpiEstoqueCriticos').textContent = String(criticos);
-
-            const subEl = document.getElementById('estoqueSaldoSubList');
-            if (!subEl) return;
-            const lista = allProducts
-                .filter(p => {
-                    const s = getStockNumber(p);
-                    if (filtroSubSaldoAtual === 'alerta') return s <= 2;
-                    if (filtroSubSaldoAtual === 'ok') return s > 2;
-                    return true;
-                })
-                .sort((a, b) => getStockNumber(a) - getStockNumber(b));
-
-            subEl.innerHTML = lista.length ? lista.map(p => {
-                const s = getStockNumber(p);
-                const cls = s === 0 ? 'zero' : (s <= 2 ? 'low' : '');
-                const lbl = s === 0 ? 'Zerado' : (s <= 2 ? `${s} un. (baixo)` : `${s} un. em estoque`);
-                return `<div class="entry-row"><div class="entry-main"><div class="entry-title">${p.title || 'Peça'}</div><div class="entry-meta">${p.category || 'Sem grupo'} • ${p.code || 'S/C'}</div></div><span class="stock-badge ${cls}">${lbl}</span></div>`;
-            }).join('') : '<div class="loading">Nenhuma peça nesta faixa de saldo.</div>';
         };
 
         window.renderAdminProductsList = () => {
@@ -1190,8 +1135,8 @@
             onValue(ref(db, 'amorim/products'), (s) => {
                 const d = s.val() || {};
                 allProducts = Object.keys(d).map(k => ({ id: k, ...d[k] }));
+                renderKpisEstoqueCatalogo();
                 renderAdminProductsList();
-                renderControleEstoque();
                 sincronizarBaixasEstoquePedidosPagos();
             });
             onValue(ref(db, 'amorim/presencial_config'), (s) => {
@@ -1233,9 +1178,8 @@
             atualizarLabelsPeriodo();
             if (tabName === 'catalogo') {
                 document.getElementById('pecasCadastradasContent')?.classList.add('open');
-                document.getElementById('controleEstoqueContent')?.classList.add('open');
+                renderKpisEstoqueCatalogo();
                 renderAdminProductsList();
-                renderControleEstoque();
             }
             if (tabName === 'encomendas') processarEAtualizarEncomendas();
             if (tabName === 'custos') renderizarLancamentos();
